@@ -1,23 +1,23 @@
 {
- "capturedAt": 1796116876517,
+ "capturedAt": 1796119116090,
  "states": {
   "nsw": {
    "state": "NSW",
    "name": "New South Wales",
-   "count": 297,
-   "customers": 13496,
-   "unplannedCount": 33,
-   "unplannedCustomers": 1021,
+   "count": 296,
+   "customers": 14949,
+   "unplannedCount": 32,
+   "unplannedCustomers": 2474,
    "plannedCount": 264,
    "plannedCustomers": 12475,
    "networks": [
     {
      "name": "Ausgrid",
      "ok": true,
-     "count": 22,
+     "count": 21,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "staleDropped": 1,
      "sourceUrl": "https://www.ausgrid.com.au/outages-list",
      "columns": [
@@ -33,7 +33,7 @@
      "count": 215,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "staleDropped": 81,
      "sourceUrl": "https://data.endeavourenergy.com.au/api/explore/v2.1/catalog/datasets/outagecustomerlive/exports/geojson",
      "columns": [
@@ -54,7 +54,12 @@
       "customers_affected",
       "uid",
       "updated_at"
-     ]
+     ],
+     "reported": {
+      "outages": 6,
+      "customers": 122
+     },
+     "reportedAt": 1796119108570
     },
     {
      "name": "Essential Energy",
@@ -62,7 +67,7 @@
      "count": 60,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://poa-outages-api.sk-9b3.workers.dev/outages",
      "columns": [
       "id",
@@ -220,15 +225,6 @@
     },
     {
      "network": "Ausgrid",
-     "location": "Adamstown",
-     "towns": [
-      "Adamstown"
-     ],
-     "customers": 11,
-     "start": "30/11/2026"
-    },
-    {
-     "network": "Ausgrid",
      "location": "Lovedale",
      "towns": [
       "Lovedale"
@@ -274,18 +270,18 @@
     },
     {
      "network": "Ausgrid",
-     "location": "Hurstville",
-     "towns": [
-      "Hurstville"
-     ],
-     "customers": null,
-     "start": "30/11/2026"
-    },
-    {
-     "network": "Ausgrid",
      "location": "Bulga",
      "towns": [
       "Bulga"
+     ],
+     "customers": null,
+     "start": "01/12/2026"
+    },
+    {
+     "network": "Ausgrid",
+     "location": "Muswellbrook",
+     "towns": [
+      "Muswellbrook"
      ],
      "customers": null,
      "start": "01/12/2026"
@@ -443,8 +439,7 @@
      "restoreIso": "2026-12-01T17:00:00.000Z",
      "lon": 150.89718357003989,
      "lat": -34.389391419911504,
-     "premises": 175,
-     "upcoming": true
+     "premises": 175
     },
     {
      "network": "Endeavour Energy",
@@ -4411,6 +4406,22 @@
     },
     {
      "network": "Essential Energy",
+     "id": "essential:INCD-306912-q",
+     "location": "Narrabri",
+     "towns": [
+      "Narrabri"
+     ],
+     "cause": "Powerlines down",
+     "kind": "unplanned",
+     "customers": 1482,
+     "start": "2026-12-01T09:14:00.000Z",
+     "startIso": "2026-12-01T09:14:00.000Z",
+     "lon": 149.77547,
+     "lat": -30.33813,
+     "via": "Power Outages Australia"
+    },
+    {
+     "network": "Essential Energy",
      "id": "essential:INCD-138779-r",
      "location": "Barry, Bowling Alley Point, Crawney, Duncans Creek, Dungowan, Garoo, Hanging Rock, Loomberah, Niangala, Nundle, Ogunbil, Weabonga, Woolomin",
      "towns": [
@@ -4990,24 +5001,6 @@
     },
     {
      "network": "Essential Energy",
-     "id": "essential:INCD-306903-q",
-     "location": "Weemelah",
-     "towns": [
-      "Weemelah"
-     ],
-     "cause": "Wires down",
-     "kind": "unplanned",
-     "customers": 18,
-     "start": "2026-12-01T05:11:00.000Z",
-     "startIso": "2026-12-01T05:11:00.000Z",
-     "restore": "2026-12-01T10:30:00.000Z",
-     "restoreIso": "2026-12-01T10:30:00.000Z",
-     "lon": 149.25486,
-     "lat": -29.01547,
-     "via": "Power Outages Australia"
-    },
-    {
-     "network": "Essential Energy",
      "id": "essential:INCD-44676-w",
      "location": "West Wyalong, Wyalong",
      "towns": [
@@ -5533,19 +5526,19 @@
    "state": "QLD",
    "name": "Queensland",
    "count": 400,
-   "customers": 15037,
+   "customers": 15077,
    "unplannedCount": 7,
-   "unplannedCustomers": 116,
+   "unplannedCustomers": 150,
    "plannedCount": 393,
-   "plannedCustomers": 14921,
+   "plannedCustomers": 14927,
    "networks": [
     {
      "name": "Energex",
      "ok": true,
-     "count": 152,
+     "count": 155,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
      "columns": [
       "OBJECTID",
@@ -5580,10 +5573,10 @@
     {
      "name": "Ergon Energy",
      "ok": true,
-     "count": 270,
+     "count": 269,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
      "columns": [
       "OBJECTID",
@@ -6311,7 +6304,7 @@
       "AUSTINVILLE"
      ],
      "status": "Awaiting",
-     "cause": "Emergency Repairs",
+     "cause": "Trees on powerlines",
      "kind": "unplanned",
      "customers": 64,
      "start": "1796116064433",
@@ -6361,6 +6354,25 @@
      "lat": -26.4672890073186,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003615-g",
+     "location": "TALLEBUDGERA",
+     "towns": [
+      "TALLEBUDGERA"
+     ],
+     "status": "Awaiting",
+     "cause": "Under Investigation",
+     "kind": "unplanned",
+     "customers": 55,
+     "start": "1796117663017",
+     "startIso": "2026-12-01T09:34:23.017Z",
+     "restore": "1796122800000",
+     "restoreIso": "2026-12-01T11:00:00.000Z",
+     "lon": 153.433638084159,
+     "lat": -28.1473133812039,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -6857,14 +6869,13 @@
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 34,
-     "start": "1796248800000",
-     "startIso": "2026-12-02T22:00:00.000Z",
-     "restore": "1796272200000",
-     "restoreIso": "2026-12-03T04:30:00.000Z",
-     "lon": 153.09860764768,
-     "lat": -27.4935027764422,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "start": "1796077800000",
+     "startIso": "2026-11-30T22:30:00.000Z",
+     "restore": "1796095800000",
+     "restoreIso": "2026-12-01T03:30:00.000Z",
+     "lon": 153.096994551406,
+     "lat": -27.4929498337038,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -7579,7 +7590,7 @@
      "towns": [
       "WEST END"
      ],
-     "status": "Restoration Delayed",
+     "status": "Completed",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 13,
@@ -8131,6 +8142,48 @@
      "lon": 152.688944480567,
      "lat": -27.4866956082537,
      "via": "ArcGIS Online"
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994740-g",
+     "location": "ARCHERFIELD, ROCKLEA",
+     "towns": [
+      "ARCHERFIELD",
+      "ROCKLEA"
+     ],
+     "status": "Cancelled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 5,
+     "start": "1796549400000",
+     "startIso": "2026-12-06T09:30:00.000Z",
+     "restore": "1796578200000",
+     "restoreIso": "2026-12-06T17:30:00.000Z",
+     "lon": 152.99551502837,
+     "lat": -27.5726511242473,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994870-g",
+     "location": "ARCHERFIELD, ROCKLEA",
+     "towns": [
+      "ARCHERFIELD",
+      "ROCKLEA"
+     ],
+     "status": "Cancelled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 5,
+     "start": "1796549400000",
+     "startIso": "2026-12-06T09:30:00.000Z",
+     "restore": "1796578200000",
+     "restoreIso": "2026-12-06T17:30:00.000Z",
+     "lon": 152.99551502837,
+     "lat": -27.5726511242473,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
@@ -10244,26 +10297,6 @@
     },
     {
      "network": "Ergon Energy",
-     "id": "26MK7799",
-     "location": "OORALEA, WEST MACKAY",
-     "towns": [
-      "OORALEA",
-      "WEST MACKAY"
-     ],
-     "status": "Outage reported",
-     "cause": "The loss of supply is due to damage requiring emergency repairs.",
-     "kind": "unplanned",
-     "customers": 21,
-     "start": "1796109401000",
-     "startIso": "2026-12-01T07:16:41.000Z",
-     "restore": "1796121000000",
-     "restoreIso": "2026-12-01T10:30:00.000Z",
-     "lon": 149.150071800601,
-     "lat": -21.1659258782784,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Ergon Energy",
      "id": "26WB11563",
      "location": "KINGAROY, KUMBIA",
      "towns": [
@@ -10639,7 +10672,7 @@
      "towns": [
       "BYFIELD"
      ],
-     "status": "Outage reported",
+     "status": "Crews working on-site",
      "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
      "kind": "unplanned",
      "customers": 15,
@@ -13730,46 +13763,6 @@
      "lat": -28.6412093255948,
      "via": "ArcGIS Online",
      "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26NQ12858",
-     "location": "KIRWAN",
-     "towns": [
-      "KIRWAN"
-     ],
-     "status": "Work scheduled",
-     "cause": "The loss of supply is to allow maintenance of the electricity network",
-     "kind": "planned",
-     "customers": 2,
-     "start": "1796248800000",
-     "startIso": "2026-12-02T22:00:00.000Z",
-     "restore": "1796281200000",
-     "restoreIso": "2026-12-03T07:00:00.000Z",
-     "lon": 146.740070501455,
-     "lat": -19.2962606628721,
-     "via": "ArcGIS Online",
-     "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26MK6924",
-     "location": "MACKAY",
-     "towns": [
-      "MACKAY"
-     ],
-     "status": "Work scheduled",
-     "cause": "The loss of supply is to replace power poles and improve the electricity network",
-     "kind": "planned",
-     "customers": 2,
-     "start": "1796245200000",
-     "startIso": "2026-12-02T21:00:00.000Z",
-     "restore": "1796279400000",
-     "restoreIso": "2026-12-03T06:30:00.000Z",
-     "lon": 149.190708585126,
-     "lat": -21.1472332413598,
-     "via": "ArcGIS Online",
-     "upcoming": true
     }
    ]
   },
@@ -13777,19 +13770,19 @@
    "state": "VIC",
    "name": "Victoria",
    "count": 137,
-   "customers": 8013,
+   "customers": 6258,
    "unplannedCount": 24,
-   "unplannedCustomers": 1938,
+   "unplannedCustomers": 183,
    "plannedCount": 113,
    "plannedCustomers": 6075,
    "networks": [
     {
      "name": "AusNet Services",
      "ok": true,
-     "count": 117,
+     "count": 116,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://poa-outages-api.sk-9b3.workers.dev/outages",
      "columns": [
       "id",
@@ -13817,10 +13810,10 @@
     {
      "name": "Powercor",
      "ok": true,
-     "count": 16,
+     "count": 17,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://s3-ap-southeast-2.amazonaws.com/cppc-outage/outages.json",
      "columns": [
       "ORDER_ID",
@@ -13834,7 +13827,12 @@
       "CAUSE",
       "START_TIME",
       "PRIVATISED"
-     ]
+     ],
+     "reported": {
+      "outages": null,
+      "customers": 44
+     },
+     "reportedAt": 1796119108570
     },
     {
      "name": "CitiPower",
@@ -13842,7 +13840,7 @@
      "count": 2,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://s3-ap-southeast-2.amazonaws.com/cppc-outage/outages.json",
      "columns": [
       "ORDER_ID",
@@ -13856,7 +13854,12 @@
       "CAUSE",
       "START_TIME",
       "PRIVATISED"
-     ]
+     ],
+     "reported": {
+      "outages": null,
+      "customers": 44
+     },
+     "reportedAt": 1796119108570
     },
     {
      "name": "United Energy",
@@ -13864,7 +13867,7 @@
      "count": 2,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://poa-outages-api.sk-9b3.workers.dev/outages",
      "columns": [
       "id",
@@ -13891,7 +13894,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://poa-outages-api.sk-9b3.workers.dev/outages",
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena",
@@ -13904,25 +13907,6 @@
     }
    ],
    "outages": [
-    {
-     "network": "AusNet Services",
-     "id": "an-INCD-226744-U",
-     "location": "Bright",
-     "towns": [
-      "Bright"
-     ],
-     "status": "Emergency Repair",
-     "cause": "Not specified",
-     "kind": "unplanned",
-     "customers": 1764,
-     "start": "2026-11-30T21:47:00.000Z",
-     "startIso": "2026-11-30T21:47:00.000Z",
-     "restore": "2026-12-01T13:30:00.000Z",
-     "restoreIso": "2026-12-01T13:30:00.000Z",
-     "lon": 146.96999,
-     "lat": -36.72662,
-     "via": "Power Outages Australia"
-    },
     {
      "network": "AusNet Services",
      "id": "an-INCD-223910-U",
@@ -14330,7 +14314,7 @@
      "towns": [
       "Lyndhurst"
      ],
-     "status": "Awaiting",
+     "status": "In Progress",
      "cause": "Not specified",
      "kind": "unplanned",
      "customers": 92,
@@ -15521,6 +15505,8 @@
      "customers": 2,
      "start": "2026-12-01T08:03:00.000Z",
      "startIso": "2026-12-01T08:03:00.000Z",
+     "restore": "2026-12-01T14:00:00.000Z",
+     "restoreIso": "2026-12-01T14:00:00.000Z",
      "lon": 146.17817,
      "lat": -38.20988,
      "via": "Power Outages Australia"
@@ -16048,7 +16034,7 @@
      "towns": [
       "NYAH"
      ],
-     "status": "Outage Reported",
+     "status": "Crews Attending",
      "cause": "Under investigation",
      "customers": 3,
      "start": "19:34 01-12-2026",
@@ -16058,18 +16044,18 @@
     },
     {
      "network": "Powercor",
-     "id": "2422795-1",
-     "location": "MURCHISON",
+     "id": "2423307-1",
+     "location": "STRATHTULLOH",
      "towns": [
-      "MURCHISON"
+      "STRATHTULLOH"
      ],
-     "status": "Crews Attending",
+     "status": "Outage Reported",
      "cause": "Under investigation",
-     "customers": 2,
-     "start": "09:16 01-12-2026",
-     "restore": "20:30 01-12-2026",
-     "lon": 145.2251091637989,
-     "lat": -36.5776458448973
+     "customers": 1,
+     "start": "20:44 01-12-2026",
+     "restore": "01:00 02-12-2026",
+     "lon": 144.6004835286629,
+     "lat": -37.7214930064317
     },
     {
      "network": "Powercor",
@@ -16108,13 +16094,11 @@
      "towns": [
       "YARROWEYAH"
      ],
-     "status": "Crews Attending",
-     "cause": "Under investigation",
+     "status": "Partially Restored",
+     "cause": "Bird/Bat",
      "customers": 1,
      "start": "19:30 01-12-2026",
-     "restore": "23:30 01-12-2026",
-     "lon": 145.5635752596599,
-     "lat": -35.9217680674304
+     "restore": "21:00 01-12-2026"
     },
     {
      "network": "Powercor",
@@ -16157,9 +16141,24 @@
      "cause": "Under investigation",
      "customers": 1,
      "start": "18:09 01-12-2026",
-     "restore": "23:30 01-12-2026",
+     "restore": "01:00 02-12-2026",
      "lon": 144.5355253230739,
      "lat": -38.2642853888771
+    },
+    {
+     "network": "Powercor",
+     "id": "2423306-1",
+     "location": "OCEAN GROVE",
+     "towns": [
+      "OCEAN GROVE"
+     ],
+     "status": "Outage Reported",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "20:43 01-12-2026",
+     "restore": "01:00 02-12-2026",
+     "lon": 144.5218749283839,
+     "lat": -38.270857100658
     },
     {
      "network": "Powercor",
@@ -16173,21 +16172,6 @@
      "customers": 1,
      "start": "13:15 01-12-2026",
      "restore": "Unknown"
-    },
-    {
-     "network": "Powercor",
-     "id": "2423286-1",
-     "location": "HEYWOOD",
-     "towns": [
-      "HEYWOOD"
-     ],
-     "status": "Crews Attending",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "19:25 01-12-2026",
-     "restore": "23:30 01-12-2026",
-     "lon": 141.620480206183,
-     "lat": -38.1886231494535
     },
     {
      "network": "Powercor",
@@ -16215,9 +16199,24 @@
      "cause": "Under investigation",
      "customers": 1,
      "start": "16:59 01-12-2026",
-     "restore": "21:00 01-12-2026",
+     "restore": "01:00 02-12-2026",
      "lon": 144.6926866096169,
      "lat": -37.7177841014299
+    },
+    {
+     "network": "Powercor",
+     "id": "2423305-1",
+     "location": "FRASER RISE",
+     "towns": [
+      "FRASER RISE"
+     ],
+     "status": "Outage Reported",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "20:30 01-12-2026",
+     "restore": "01:00 02-12-2026",
+     "lon": 144.7156408966039,
+     "lat": -37.7139708180592
     },
     {
      "network": "Powercor",
@@ -16271,28 +16270,28 @@
      "towns": [
       "HAWTHORN"
      ],
-     "status": "Outage Reported",
+     "status": "Partially Restored",
      "cause": "Under investigation",
-     "customers": 1,
+     "customers": 10,
      "start": "20:15 01-12-2026",
-     "restore": "00:30 02-12-2026",
+     "restore": "Unknown",
      "lon": 145.045454283006,
      "lat": -37.8215281685002
     },
     {
      "network": "CitiPower",
-     "id": "2423241-1",
-     "location": "MELBOURNE",
+     "id": "2423309-1",
+     "location": "TOORAK",
      "towns": [
-      "MELBOURNE"
+      "TOORAK"
      ],
-     "status": "Crews Attending",
+     "status": "Outage Reported",
      "cause": "Under investigation",
      "customers": 1,
-     "start": "17:17 01-12-2026",
-     "restore": "21:30 01-12-2026",
-     "lon": 144.9669230312339,
-     "lat": -37.8144673387602
+     "start": "20:49 01-12-2026",
+     "restore": "01:00 02-12-2026",
+     "lon": 145.009478646267,
+     "lat": -37.8485256345211
     },
     {
      "network": "United Energy",
@@ -16322,8 +16321,8 @@
      "cause": "Under investigation",
      "kind": "unplanned",
      "customers": 7,
-     "restore": "2026-12-01T13:00:00.000Z",
-     "restoreIso": "2026-12-01T13:00:00.000Z",
+     "restore": "2026-12-01T14:00:00.000Z",
+     "restoreIso": "2026-12-01T14:00:00.000Z",
      "lon": 144.9839,
      "lat": -37.88218,
      "via": "Power Outages Australia"
@@ -16333,20 +16332,20 @@
   "sa": {
    "state": "SA",
    "name": "South Australia",
-   "count": 88,
-   "customers": 2497,
-   "unplannedCount": 0,
-   "unplannedCustomers": 0,
+   "count": 89,
+   "customers": 2571,
+   "unplannedCount": 1,
+   "unplannedCustomers": 74,
    "plannedCount": 88,
    "plannedCustomers": 2497,
    "networks": [
     {
      "name": "SA Power Networks",
      "ok": true,
-     "count": 88,
+     "count": 89,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://poa-outages-api.sk-9b3.workers.dev/outages",
      "columns": [
       "id",
@@ -16363,11 +16362,11 @@
      "attempts": [
       {
        "url": "https://outage.apps.sapowernetworks.com.au/OutageReport/OutageList",
-       "error": "HTTP 403 — Request unsuccessful. Incapsula incident ID: 1007000210014008659-14431966353884530"
+       "error": "HTTP 403 — Request unsuccessful. Incapsula incident ID: 2101000880232245511-334817414102717966"
       },
       {
        "url": "https://outage.apps.sapowernetworks.com.au/OutageReport/api/outages",
-       "error": "HTTP 403 — Request unsuccessful. Incapsula incident ID: 1007000210014008659-14432211167020402"
+       "error": "HTTP 403 — Request unsuccessful. Incapsula incident ID: 2101000880232245511-232901993402013196"
       },
       {
        "url": "https://www.sapowernetworks.com.au/outages/",
@@ -16548,6 +16547,28 @@
      "lat": -35.5065,
      "via": "Power Outages Australia",
      "upcoming": true
+    },
+    {
+     "network": "SA Power Networks",
+     "id": "sapn-160114595",
+     "location": "Coonalpyn, Culburra, Geranium, Tintinara",
+     "towns": [
+      "Coonalpyn",
+      "Culburra",
+      "Geranium",
+      "Tintinara"
+     ],
+     "status": "Our crews are travelling to this area",
+     "cause": "Under investigation",
+     "kind": "unplanned",
+     "customers": 74,
+     "start": "2026-12-01T09:46:00.000Z",
+     "startIso": "2026-12-01T09:46:00.000Z",
+     "restore": "2026-12-01T16:00:00.000Z",
+     "restoreIso": "2026-12-01T16:00:00.000Z",
+     "lon": 140.09182,
+     "lat": -35.75035,
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -17999,20 +18020,20 @@
   "wa": {
    "state": "WA",
    "name": "Western Australia",
-   "count": 206,
-   "customers": 16726,
-   "unplannedCount": 5,
-   "unplannedCustomers": 224,
-   "plannedCount": 201,
-   "plannedCustomers": 16502,
+   "count": 208,
+   "customers": 16996,
+   "unplannedCount": 6,
+   "unplannedCustomers": 472,
+   "plannedCount": 202,
+   "plannedCustomers": 16524,
    "networks": [
     {
      "name": "Western Power",
      "ok": true,
-     "count": 192,
+     "count": 194,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "staleDropped": 2,
      "sourceUrl": "https://services2.arcgis.com/tBLxde4cxSlNUxsM/ArcGIS/rest/services/WP_Outage_Prod/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
      "columns": [
@@ -18038,7 +18059,7 @@
      "count": 14,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://poa-outages-api.sk-9b3.workers.dev/outages",
      "columns": [
       "id",
@@ -18313,7 +18334,7 @@
      "kind": "planned",
      "customers": 322,
      "start": "01/12/2026 08:09 AM",
-     "restore": "01/12/2026 06:00 PM",
+     "restore": "01/12/2026 08:00 PM",
      "lon": 115.754869606763,
      "lat": -32.3537386533703
     },
@@ -18399,6 +18420,23 @@
      "lat": -32.0030656601083,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2205151-U",
+     "location": "JELCOBINE,DALE,WESTDALE,BROOKTON",
+     "towns": [
+      "JELCOBINE",
+      "DALE",
+      "WESTDALE",
+      "BROOKTON"
+     ],
+     "kind": "unplanned",
+     "customers": 248,
+     "start": "01/12/2026 05:47 PM",
+     "restore": "02/12/2026 12:30 AM",
+     "lon": 116.490444398292,
+     "lat": -32.3266016207414
     },
     {
      "network": "Western Power",
@@ -19042,7 +19080,7 @@
      "kind": "unplanned",
      "customers": 87,
      "start": "01/12/2026 01:35 PM",
-     "restore": "01/12/2026 06:00 PM",
+     "restore": "01/12/2026 08:00 PM",
      "lon": 115.585950259103,
      "lat": -31.3397167696753
     },
@@ -19742,7 +19780,7 @@
      "kind": "unplanned",
      "customers": 33,
      "start": "01/12/2026 04:54 PM",
-     "restore": "01/12/2026 10:00 PM",
+     "restore": "01/12/2026 10:30 PM",
      "lon": 115.842252555284,
      "lat": -32.022267912845
     },
@@ -20010,6 +20048,22 @@
      "restore": "07/12/2026 03:30 PM",
      "lon": 116.066772492645,
      "lat": -31.919135325546,
+     "upcoming": true,
+     "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2205141-U",
+     "location": "MUNSTER",
+     "towns": [
+      "MUNSTER"
+     ],
+     "kind": "planned",
+     "customers": 22,
+     "start": "10/12/2026 07:30 AM",
+     "restore": "10/12/2026 02:00 PM",
+     "lon": 115.808713760115,
+     "lat": -32.1460453040365,
      "upcoming": true,
      "kindReported": "unplanned"
     },
@@ -21337,24 +21391,6 @@
     },
     {
      "network": "Horizon Power",
-     "id": "hz-2789",
-     "location": "Esperance",
-     "towns": [
-      "Esperance"
-     ],
-     "kind": "planned",
-     "customers": 11,
-     "start": "2026-12-02T01:00:00.000Z",
-     "startIso": "2026-12-02T01:00:00.000Z",
-     "restore": "2026-12-02T07:00:00.000Z",
-     "restoreIso": "2026-12-02T07:00:00.000Z",
-     "lon": 121.86,
-     "lat": -33.83,
-     "via": "Power Outages Australia",
-     "upcoming": true
-    },
-    {
-     "network": "Horizon Power",
      "id": "hz-2790",
      "location": "Esperance",
      "towns": [
@@ -21368,6 +21404,24 @@
      "restoreIso": "2026-12-02T07:00:00.000Z",
      "lon": 121.85,
      "lat": -33.84,
+     "via": "Power Outages Australia",
+     "upcoming": true
+    },
+    {
+     "network": "Horizon Power",
+     "id": "hz-2789",
+     "location": "Esperance",
+     "towns": [
+      "Esperance"
+     ],
+     "kind": "planned",
+     "customers": 11,
+     "start": "2026-12-02T01:00:00.000Z",
+     "startIso": "2026-12-02T01:00:00.000Z",
+     "restore": "2026-12-02T07:00:00.000Z",
+     "restoreIso": "2026-12-02T07:00:00.000Z",
+     "lon": 121.86,
+     "lat": -33.83,
      "via": "Power Outages Australia",
      "upcoming": true
     },
@@ -21483,24 +21537,6 @@
     },
     {
      "network": "Horizon Power",
-     "id": "hz-2791",
-     "location": "Esperance",
-     "towns": [
-      "Esperance"
-     ],
-     "kind": "planned",
-     "customers": 1,
-     "start": "2026-12-02T01:00:00.000Z",
-     "startIso": "2026-12-02T01:00:00.000Z",
-     "restore": "2026-12-02T07:00:00.000Z",
-     "restoreIso": "2026-12-02T07:00:00.000Z",
-     "lon": 121.84,
-     "lat": -33.76,
-     "via": "Power Outages Australia",
-     "upcoming": true
-    },
-    {
-     "network": "Horizon Power",
      "id": "hz-2788",
      "location": "Esperance",
      "towns": [
@@ -21514,6 +21550,24 @@
      "restoreIso": "2026-12-02T07:00:00.000Z",
      "lon": 121.85,
      "lat": -33.83,
+     "via": "Power Outages Australia",
+     "upcoming": true
+    },
+    {
+     "network": "Horizon Power",
+     "id": "hz-2791",
+     "location": "Esperance",
+     "towns": [
+      "Esperance"
+     ],
+     "kind": "planned",
+     "customers": 1,
+     "start": "2026-12-02T01:00:00.000Z",
+     "startIso": "2026-12-02T01:00:00.000Z",
+     "restore": "2026-12-02T07:00:00.000Z",
+     "restoreIso": "2026-12-02T07:00:00.000Z",
+     "lon": 121.84,
+     "lat": -33.76,
      "via": "Power Outages Australia",
      "upcoming": true
     },
@@ -21554,7 +21608,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://www.tasnetworks.com.au/api/odata/GetPowerOutages"
     }
    ],
@@ -21575,7 +21629,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -21608,7 +21662,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796116876517,
+     "capturedAt": 1796119116090,
      "sourceUrl": "https://www.evoenergy.com.au/api/sitecore/Outage/ExportOutages",
      "columns": [
       "Outage Id",
