@@ -18,6 +18,7 @@ on:
           - gauge-coords
           - gauge-sources
           - road-flooding
+          - suncorp-news
 
 permissions:
   contents: write
@@ -64,10 +65,15 @@ jobs:
         if: ${{ inputs.probe == 'road-flooding' }}
         run: node scripts/probe-road-flooding.mjs
 
+      # Where Suncorp news is published, and which feeds would carry it.
+      - name: Suncorp news sources
+        if: ${{ inputs.probe == 'suncorp-news' }}
+        run: node scripts/probe-suncorp-news.mjs
+
       - name: Keep the findings
         if: always()
         run: |
           set -e
-          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/bom-samples/*.txt 2>/dev/null || true)
+          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/bom-samples/*.txt 2>/dev/null || true)
           [ -n "$files" ] || { echo "nothing to keep"; exit 0; }
           BRANCH="${{ github.ref_name }}" scripts/commit-data.sh "Record probe findings" $files
