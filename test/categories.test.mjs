@@ -15,6 +15,7 @@ const grab = (re, what) => {
   return m[0];
 };
 const base = [
+  grab(/const SUNCORP_GROUP=[\s\S]*?const insurerNamed=[^\n]*\n/, 'insurer names'),
   grab(/const CAT_KEYWORDS=\{[\s\S]*?\n  \};/, 'CAT_KEYWORDS'),
   grab(/const CRIME_VETO=[^\n]*\n/, 'CRIME_VETO'),
   grab(/const POLITICS_VETO=[^\n]*\n/, 'POLITICS_VETO'),
@@ -177,6 +178,38 @@ ck('Sharks is a shark attack', !cat('Shark attack closes Perth beach', 'sport'))
 ck('Magpies are birds in swooping season', !cat('Magpie swooping season begins', 'sport'));
 ck('Power is electricity', !cat('Power restored to 4,000 homes', 'sport'));
 ck('Blues is music', !cat('Blues festival returns to Byron', 'sport'));
+
+console.log('\n== insurers by name, and Suncorp Group ==');
+{
+  /* Reported: ABC's story about Suncorp never reached the list, and a
+     headline naming only the company was not an insurance story at all. */
+  const abc = "Suncorp accused of 'making a mockery' of people's pain as profit culture exposed";
+  ck('a headline naming Suncorp is insurance', classify(abc, 'abc.net.au', 'ABC News').includes('insurance'), classify(abc, 'abc.net.au', 'ABC News'));
+  ck('and insurance is its first tag', classify(abc + ' in parliament inquiry', 'abc.net.au', '')[0] === 'insurance',
+    classify(abc + ' in parliament inquiry', 'abc.net.au', ''));
+  ck('and it is Suncorp Group', subsFor(abc, '').includes('insurance:suncorp'), subsFor(abc, ''));
+  ck('AAMI and GIO are Suncorp Group', subsFor('AAMI raises premiums for Queensland drivers', '').includes('insurance:suncorp')
+    && subsFor('GIO pays out storm claims', '').includes('insurance:suncorp'));
+  ck('a Suncorp brand named only in the summary still counts',
+    classify('Whistleblower speaks out on claims culture', 'abc.net.au', '', 'The former AAMI assessor says targets were set.').includes('insurance'));
+  ck('a peer insurer is insurance, but not Suncorp Group',
+    classify('QBE lifts guidance after mild storm season', 'afr.com', '').includes('insurance')
+    && subsFor('QBE lifts guidance after mild storm season', '').includes('insurance:peers')
+    && !subsFor('QBE lifts guidance after mild storm season', '').includes('insurance:suncorp'));
+  ck('a regulator story is filed under regulators', subsFor('AFCA rulings rise as complaints surge', '').includes('insurance:regulators'));
+  /* Venues named after insurers are not insurance news. */
+  for (const h of ['Broncos thrash Titans at Suncorp Stadium', 'Victory win at AAMI Park', 'Raiders fall at GIO Stadium',
+    'Swifts top the Suncorp Super Netball ladder', 'Roosters return to Allianz Stadium']) {
+    const c = classify(h, 'abc.net.au', '');
+    ck(JSON.stringify(h) + ' is not insurance or Suncorp Group', !c.includes('insurance') && !subsFor(h, '').includes('insurance:suncorp'), [c, subsFor(h, '')]);
+  }
+  ck('but a story about the company at its stadium still is',
+    subsFor('Suncorp profit falls as Suncorp Stadium deal ends', '').includes('insurance:suncorp'));
+  /* Words that only look like insurer names. */
+  ck('"Apia" alone is Samoa, not Apia insurance', !classify('Cyclone threat for Apia as Samoa braces', 'abc.net.au', '').includes('insurance'));
+  ck('"bingle" alone is a car crash', !classify('Two-car bingle snarls traffic on M1', 'abc.net.au', '').includes('insurance'));
+  ck('the sub-filter lists Suncorp Group first', SUBCATS.insurance.options[0][0] === 'suncorp');
+}
 
 console.log('\n----------------------------------------');
 console.log('passed: ' + pass + '   failed: ' + fail);

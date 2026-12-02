@@ -46,9 +46,12 @@ console.log('picked: ' + picked.map((f) => f.name).join(', '));
 console.log('\n== the category with a single source is always fetched ==');
 ck('insuranceNEWS is in the bootstrap set',
   picked.some((f) => /insurancenews/.test(f.domain)), picked.map((f) => f.name));
-ck('and it is the only trade feed, which is why that matters',
-  NEWS_FEEDS.filter((f) => f.group === 'trade').length === 1,
-  NEWS_FEEDS.filter((f) => f.group === 'trade').map((f) => f.name));
+/* It was once the only trade feed; Insurance Business was added after a
+   Suncorp story reached neither. It stays the one a cold start always takes,
+   so Insurance is never empty while the rest fill in. */
+ck('and it is the trade feed marked to be taken first',
+  NEWS_FEEDS.filter((f) => f.group === 'trade' && f.bootstrapAlways).map((f) => f.name).join() === 'insuranceNEWS',
+  NEWS_FEEDS.filter((f) => f.group === 'trade').map((f) => f.name + (f.bootstrapAlways ? '*' : '')));
 
 console.log('\n== the dead feed does not hold a slot ==');
 /* Measured 404. Keeping the outlet is right; spending a quarter of the cold

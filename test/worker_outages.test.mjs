@@ -1926,8 +1926,35 @@ console.log('\n== the real Evoenergy export ==');
     !!holt && holt.kind === 'planned', holt);
   /* Planned Start and Actual Start are both filled on that row; empty cells
      are skipped, so the first non-empty column of a pair is what is kept. */
-  check('an unplanned row takes its actual start',
-    braddon && braddon.start === US_FIRST(-2), braddon && braddon.start);
+  /* Shown day-first, like every other feed: Evoenergy's "12/2/2026" is 2
+     December and must not reach the page reading as 12 February. */
+  const dayFirst = (s) => s.replace(/^(\d{1,2})\/(\d{1,2})\//, '$2/$1/');
+  check('an unplanned row takes its actual start, shown day-first',
+    braddon && braddon.start === dayFirst(US_FIRST(-2)), braddon && braddon.start);
+}
+
+console.log('\n== Evoenergy\'s month-first dates on the 1st to the 12th ==');
+{
+  /* Reported by the suite itself on 2 December: on any day of 12 or less a
+     month-first date is also a valid day-first one, so 2 December read as
+     12 February, months past its restoration -- and every current ACT
+     outage was dropped as stale. Pinned to such a day, whatever today is. */
+  reset();
+  const at = (ms) => { const d = new Date(ms); let h = d.getUTCHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '/' + d.getUTCFullYear() + ' ' + h + ':' + String(d.getUTCMinutes()).padStart(2, '0') + ':00 ' + ap; };
+  const realNow = Date.now;
+  const fixed = Date.UTC(2026, 11, 2, 5, 0);   // 2 December 2026
+  Date.now = () => fixed;
+  try {
+    upstream['ExportOutages'] = () => new Response(
+      'Outage Id,Type,Status Description,Planned Start,Planned Restoration,Actual Start,Expected Restoration,Actual End,Affected Customer Count,Affected Suburbs,Reason\n' +
+      'UP 9,unplanned,Our crews are on their way,,,' + at(fixed - 2 * 3600e3) + ',' + at(fixed + 3 * 3600e3) + ',,40,"BRADDON",Fault',
+      { status: 200, headers: { 'Content-Type': 'text/csv' } });
+    upstream['http'] = () => new Response('down', { status: 503 });
+    const b = await (await call('/api/outages/act')).json();
+    check('a current outage on 2 December is kept, not dropped as February', b.count === 1, [b.count, b.networks && b.networks[0] && b.networks[0].error]);
+    check('and its start reads 2 December', b.outages[0] && /^2\/12\/2026/.test(b.outages[0].start), b.outages[0] && b.outages[0].start);
+  } finally { Date.now = realNow; }
 }
 
 console.log('\n== an array of towns is a town list ==');

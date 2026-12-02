@@ -454,6 +454,24 @@ const NEWS_FEEDS = [
      Insurance is a primary category rather than a long-tail one. Observed
      live as "Insurance (3)" while 25 of 30 sources were returning articles. */
   { name: 'insuranceNEWS', domain: 'insurancenews.com.au', group: 'trade', url: 'https://www.insurancenews.com.au/rss/all', priority: true, bootstrapAlways: true },
+  /* Insurance Business Australia. VERIFIED (scripts/probe-suncorp-news.mjs,
+     2 Dec 2026): answers with 71 items, and carried "Whistleblower alleges
+     Suncorp rewarded staff for cutting claims payouts" -- a story none of the
+     general feeds had. Added because of that, as a second trade source. */
+  { name: 'Insurance Business', domain: 'insurancebusinessmag.com', group: 'trade', url: 'https://www.insurancebusinessmag.com/au/rss/' },
+
+  /* --- business sections ---
+     Reported: a major Suncorp story -- ABC's "Suncorp accused of 'making a
+     mockery' of people's pain as profit culture exposed" -- never reached
+     the list. Company and insurer stories are business-section news and are
+     often not in an outlet's general feed at all. All VERIFIED by the same
+     probe: each answers 200 with 20-25 items. */
+  { name: 'ABC Business', domain: 'abc.net.au', group: 'business', url: 'https://www.abc.net.au/news/feed/51892/rss.xml' },
+  { name: 'AFR', domain: 'afr.com', group: 'business', url: 'https://www.afr.com/rss/feed.xml' },
+  { name: 'SMH Business', domain: 'smh.com.au', group: 'business', url: 'https://www.smh.com.au/rss/business.xml' },
+  /* Suncorp is headquartered in Brisbane; its local masthead's business
+     section covers it most. */
+  { name: 'Brisbane Times Business', domain: 'brisbanetimes.com.au', group: 'business', url: 'https://www.brisbanetimes.com.au/rss/business.xml' },
 
   /* --- world --- */
   /* Exempt from the client's AU-relevance filter, same as under GDELT. */
@@ -465,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-11-15-refresh';
+const WORKER_BUILD = '2026-12-02-suncorp';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -585,7 +603,26 @@ function feedProbeUrls(feed) {
    rebuilt from those caches -- so the merged view always reflects every feed,
    regardless of which shard last ran. */
 const MAX_ITEMS_PER_FEED = 20;
-const NEWS_SHARDS = 4;
+/* How many of a feed's articles are kept between refreshes. Each refresh
+   reads only the feed's current top 20, and used to REPLACE what was kept
+   -- so a story that rolled out of a fast feed (ABC's moves within hours)
+   vanished from the dashboard while still well inside the 7-day window.
+   Reported: ABC's Suncorp story never reached the list. Now a refresh adds
+   to what the feed had, newest first, inside the window, up to this many. */
+export const FEED_HISTORY_MAX = 40;
+export function withFeedHistory(fresh, previous, now) {
+  const cutoff = (now || Date.now()) - NEWS_WINDOW_MS;
+  const seen = new Set();
+  const out = [];
+  for (const a of fresh.concat(previous || [])) {
+    if (!a || !a.url || seen.has(a.url) || !a.pubMs || a.pubMs < cutoff) continue;
+    seen.add(a.url);
+    out.push(a);
+  }
+  out.sort((x, y) => y.pubMs - x.pubMs);
+  return out.slice(0, FEED_HISTORY_MAX);
+}
+const NEWS_SHARDS = 5;
 
 /* Every feed's articles and the merged list live together in ONE record.
 
@@ -714,7 +751,7 @@ async function refreshOneFeed(feed, opts, previousEntry) {
          this run" -- once a resolved URL is stored it gets tried first and
          would otherwise look like an ordinary success, losing the very fact
          that makes it worth folding back into NEWS_FEEDS. */
-      return { articles: r.articles, resolvedUrl: url,
+      return { articles: withFeedHistory(r.articles, previous), resolvedUrl: url,
         discovered: url !== feed.url || undefined, fetchedAt: Date.now() };
     }
     if (r.ok) sawEmpty = true; else lastError = r.error;
@@ -731,7 +768,7 @@ async function refreshOneFeed(feed, opts, previousEntry) {
       tried.push(url);
       const r = await attempt(url);
       if (r.ok && r.articles.length) {
-        return { articles: r.articles, resolvedUrl: url, discovered: true, fetchedAt: Date.now() };
+        return { articles: withFeedHistory(r.articles, previous), resolvedUrl: url, discovered: true, fetchedAt: Date.now() };
       }
     }
   }
@@ -746,6 +783,19 @@ async function refreshOneFeed(feed, opts, previousEntry) {
     triedUrls: tried,
     checkedAt: Date.now()
   };
+}
+
+/* The merged list is capped, newest first -- which, with a week of history
+   per feed, is about the last day. Insurance stories are kept for the whole
+   window regardless: on a dashboard built for an insurer, a two-day-old
+   story about Suncorp or a peer is still the news, and the page shows it.
+   The test is deliberately broad; the page's own classifier decides what
+   each story is. */
+const INSURANCE_NEWS_RE = /insur|suncorp|\baami\b|\bgio\b|\bapia\b|shannons|bingle|\bvero\b|\biag\b|\bqbe\b|allianz|\byoui\b|hollard|budget direct|\bcgu\b|afca|policyholder|underwrit/i;
+export function capKeepingInsurance(articles, cap) {
+  const head = articles.slice(0, cap);
+  const extra = articles.slice(cap).filter((a) => INSURANCE_NEWS_RE.test(a.title + ' ' + (a.summary || '')));
+  return head.concat(extra);
 }
 
 /* Builds the merged, de-duplicated article list from the per-feed entries. */
@@ -793,7 +843,7 @@ function buildMergedNews(feedState) {
   return {
     build: WORKER_BUILD,
     feedCount: NEWS_FEEDS.length,
-    articles: articles.slice(0, 300),
+    articles: capKeepingInsurance(articles, 300),
     feeds: entries.map((e) => ({ name: e.name, url: e.url, group: e.group, ok: e.ok, count: e.count,
       pending: e.pending, error: e.error, resolvedUrl: e.resolvedUrl,
       discovered: e.discovered, triedUrls: e.triedUrls })),
@@ -3262,6 +3312,19 @@ function parseOutageCsv(text, opts) {
       if (rec[field] === undefined) rec[field] = cells[idx];
     });
     if (!Object.keys(rec).length) continue;
+    /* A file the operator writes month-first ("12/2/2026 6:05:00 AM" is 2
+       December) is turned day-first here, once, so everything after -- the
+       stale filter, the has-it-started check, the time shown on the page --
+       reads it the Australian way like every other feed. Left as it was,
+       any date with a day of 12 or less is a valid day-first date too:
+       2 December read as 12 February, ten months past its restoration, and
+       every current Evoenergy outage was dropped as stale on the 1st to the
+       12th of each month. */
+    if (opts && opts.monthFirst) {
+      for (const f of Object.keys(rec)) {
+        rec[f] = String(rec[f]).replace(/^(\d{1,2})([\/-])(\d{1,2})\2(\d{2,4})\b/, '$3$2$1$2$4');
+      }
+    }
     /* An export is not a list of what is out now. Evoenergy's file is 44 rows
        of cancelled, scheduled, in-progress and finished jobs while its own
        page says two outages affecting thirteen customers -- publishing the
@@ -3726,6 +3789,7 @@ export const OUTAGE_NETWORKS = {
                any other and is kept, so this excludes what has not begun,
                not planned work as a category. */
             parse: (t) => parseOutageCsv(t, {
+              monthFirst: true,
               keepRow: (r) => !!String(r['Actual Start'] || '').trim()
                 && !String(r['Actual End'] || '').trim()
             }) },

@@ -835,6 +835,28 @@ const check = (n, c, x) => {
     await p.close();
   }
 
+  console.log('\n== news about Suncorp reaches the page ==');
+  {
+    /* Reported: a big ABC story about Suncorp never reached the site. The
+       list shows the last 24 hours; a Suncorp Group story stays for a week,
+       marked, and a stadium that shares the name is not one. */
+    const p = await open('news=suncorp');
+    await p.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    const items = await p.$$eval('#feed .item', els => els.map(e => ({ text: e.innerText.replace(/\s+/g, ' '), suncorp: e.classList.contains('suncorp') })));
+    const find = (re) => items.find(i => re.test(i.text));
+    const story = find(/making a mockery/);
+    check('the two-day-old Suncorp story is listed', !!story, items.map(i => i.text.slice(0, 60)));
+    check('marked as Suncorp Group', story && story.suncorp && /Suncorp Group/i.test(story.text), story);
+    check('an ordinary story of the same age is not', !find(/Toowoomba/));
+    check('nor a Suncorp story older than a week', !find(/Suncorp shares fall/));
+    const stadium = find(/Suncorp Stadium/);
+    check('a game at Suncorp Stadium is listed, but not as Suncorp Group', stadium && !stadium.suncorp && !/Suncorp Group/i.test(stadium.text), stadium);
+    check('today\'s news is still there', !!find(/Storms lash/));
+    check('without breaking the page', p._errs.length === 0, p._errs);
+    await p.close();
+  }
+
   await b.close();
   console.log('\n----------------------------------------');
   console.log('passed: ' + pass + '   failed: ' + fail);

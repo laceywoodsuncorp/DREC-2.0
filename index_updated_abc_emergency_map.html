@@ -105,6 +105,10 @@
   .item .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
   .item .t{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:3px 8px;border-radius:6px;background:var(--off-white);color:var(--neutral-green)}
   .item .t.ins{background:#e6f4f1;color:var(--heritage-green)}
+  /* A story about Suncorp Group or one of its brands: badged, and marked
+     down its edge in the brand yellow, so it stands out in a long list. */
+  .item .t.sun{background:var(--primary-yellow);color:var(--heritage-green);font-weight:700}
+  .item.suncorp{box-shadow:inset 4px 0 0 var(--primary-yellow)}
   .item h4{font-size:.98rem;line-height:1.35;margin-bottom:5px;color:var(--ink)}
   .item p{font-size:.84rem;color:#4a5c5c}
   .item .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:.74rem;color:var(--neutral-green)}
@@ -816,6 +820,8 @@
      recent is available, older headlines are shown instead (clearly labelled)
      rather than leaving the feed empty -- see presentArticles(). */
   const MAX_ARTICLE_AGE_HOURS=24;
+  const SUNCORP_MAX_AGE_HOURS=7*24;
+  const isSuncorp=(a)=>(a.subs||[]).includes('insurance:suncorp');
   /* GDELT's DOC API rejects overly-long query strings ("Your query was too
      short or too long") -- an earlier 17-domain OR-clause plus a
      sourcecountry filter exceeded that limit. Kept to the highest-traffic AU
@@ -853,6 +859,24 @@
      instead: "polic" is replaced by police/policing, which keeps the police
      meaning and drops the policy collision, and "striker" is added to sport
      so the footballer lands somewhere right rather than merely not wrong. */
+  /* Insurers by name. Reported: a major ABC story about Suncorp never
+     reached the list, and "Suncorp", "AAMI" and "GIO" were not insurance
+     words at all, so a headline naming only the company was not tagged
+     Insurance even when it did arrive. Ambiguous names are matched only as
+     phrases: Apia is also Samoa's capital, a "bingle" is a car crash, and
+     "vero" is a word. */
+  const SUNCORP_GROUP=['suncorp','aami','gio','apia insurance','shannons','bingle insurance',
+    'vero insurance','terri scheer'];
+  const INSURER_PEERS=['iag','insurance australia group','nrma insurance','cgu','qbe','allianz','youi',
+    'hollard','budget direct','racq insurance','racv insurance','zurich insurance','medibank','nib','bupa'];
+  /* Stadiums, arenas and competitions named after insurers are not
+     insurance news -- "Broncos win at Suncorp Stadium", "AAMI Park",
+     "GIO Stadium", "Suncorp Super Netball". Removed before insurer names
+     are looked for, so the rest of the headline is still read. */
+  const INSURER_VENUE_RE=/\b(suncorp|aami|gio|allianz|qbe|youi|hollard|medibank)\s+(stadium|park|arena|oval|field|centre|center|super netball|netball|team girls|cup|series)\b/g;
+  const withoutInsurerVenues=(t)=>String(t||'').toLowerCase().replace(INSURER_VENUE_RE,' ');
+  const insurerNamed=(t,list)=>{const v=withoutInsurerVenues(t);return list.some(kw=>keywordHit(v,kw));};
+
   const CAT_KEYWORDS={
     /* 'claim*' is deliberately NOT here -- see CLAIM_RE below. Everything
        in this list is sufficient on its own. */
@@ -1101,6 +1125,16 @@
      by where, because a reader here is usually after one or the other and
      the feed carries plenty of both. */
   const SUBCATS={
+    /* Insurance split by whose story it is. Suncorp Group first: this is
+       Suncorp's dashboard, and a story about Suncorp or one of its brands
+       is the one a reader here most needs not to miss. Matched with
+       insurer-named venues removed (see INSURER_VENUE_RE). */
+    insurance:{label:'Insurer',options:[
+      ['suncorp','Suncorp Group',SUNCORP_GROUP],
+      ['peers','Other insurers',INSURER_PEERS],
+      ['regulators','Regulators & disputes',['asic','afca','apra','accc','class action*','ombudsman',
+        'royal commission','parliamentary inquiry','senate inquiry','whistleblower*']]
+    ]},
     peril:{label:'Peril',options:[
       ['storm','Storms',['storm*','thunderstorm*','supercell*','damaging winds','gale*','squall*','storm surge']],
       ['hail','Hail',['hail','hailstone*','hailstorm*']],
@@ -1134,7 +1168,7 @@
     /* Both, because a sub-filter is only consulted inside a category the
        article already matched -- so the question is which peril or which
        jurisdiction, not whether the story belongs at all. */
-    const t=(String(title||'')+' '+String(summary||'')).toLowerCase();
+    const t=withoutInsurerVenues((String(title||'')+' '+String(summary||'')).toLowerCase());
     const out=[];
     Object.keys(SUBCATS).forEach(cat=>{
       SUBCATS[cat].options.forEach(([key,,words])=>{
@@ -1192,7 +1226,7 @@
     }catch(e){}
   }
   selectedSources=readSourcePref();
-  const GROUP_LABEL={national:'National & wire',capital:'Capital city',regional:'Regional & rural',trade:'Trade press',world:'World',other:'Other'};
+  const GROUP_LABEL={national:'National & wire',capital:'Capital city',regional:'Regional & rural',business:'Business',trade:'Trade press',world:'World',other:'Other'};
   function sourceNameOf(a){return a.source||a.domain||'Unknown';}
   function matchesSource(a){
     if(selectedSources===null)return true;
@@ -1234,7 +1268,7 @@
   function buildSourcePanel(){
     if(!sourcePanelList)return;
     const {groups}=sourceInventory();
-    const order=['national','capital','regional','trade','world','other'];
+    const order=['national','capital','regional','business','trade','world','other'];
     const html=[];
     order.filter(g=>groups[g]&&groups[g].length).forEach(g=>{
       const names=groups[g].map(o=>o.name);
@@ -1319,7 +1353,10 @@
      it would silently mis-tag the next trade title added under that group,
      whatever its subject. The publisher is the fact we actually know. */
   const SOURCE_CATS=[
-    { hosts:['insurancenews.com.au'], names:/^insurancenews$/i, cat:'insurance' }
+    { hosts:['insurancenews.com.au'], names:/^insurancenews$/i, cat:'insurance' },
+    /* Insurance Business Australia: trade press whose whole output is
+       insurance, same as above. */
+    { hosts:['insurancebusinessmag.com'], names:/^insurance business$/i, cat:'insurance' }
   ];
   /* The domain arrives as a bare host from the RSS path and can carry a
      scheme or a www. prefix from the GDELT fallback, so it is normalised
@@ -1421,6 +1458,15 @@
        &&!CLAIM_FATALITY_RE.test(t)){
       cats.push('insurance');
     }
+    /* A story naming an insurer is an insurance story. Put first, so the
+       card's three tags cannot push it off a story that also matched
+       politics, economy and crime. The summary counts for Suncorp Group's
+       own brands only: a passing mention of a peer in a summary is not
+       enough, one of Suncorp's own is worth surfacing. */
+    if(cats.indexOf('insurance')===-1&&(insurerNamed(t,SUNCORP_GROUP)||insurerNamed(t,INSURER_PEERS)
+       ||(sum&&insurerNamed(sum,SUNCORP_GROUP)))){
+      cats.unshift('insurance');
+    }
     if(!cats.includes('fire')&&!cats.includes('bushfire')&&FIRE_REGEX.test(t))cats.push('fire');
     /* The summary, last and additive only. The same vetoes apply, so a
        summary about a tennis court or an air strike does not sneak in what
@@ -1456,7 +1502,7 @@
      hand, and a mismatch has repeatedly been mistaken for a code fault -- so
      the page checks and says so rather than silently running against an old
      Worker. */
-  const EXPECTED_WORKER_BUILD='2026-11-15-refresh';
+  const EXPECTED_WORKER_BUILD='2026-12-02-suncorp';
   /* Which of the two is behind, rather than assuming.
   
      Both the page and the Worker carry a build stamp and the page warns when
@@ -1657,7 +1703,7 @@
     const visible=currentArticles.filter(a=>matchesSource(a)&&matchesCat(a));
     feed.querySelectorAll('.item').forEach(el=>el.remove());
     visible.forEach(a=>{
-      const el=document.createElement('div');el.className='item';el.dataset.cat=a.cats.join(' ');
+      const el=document.createElement('div');el.className='item'+(isSuncorp(a)?' suncorp':'');el.dataset.cat=a.cats.join(' ');
       /* Articles that match none of CAT_KEYWORDS fall back to a "General"
          display tag -- they used to default to "World", which visually
          inflated the World tag on cards that had nothing to do with it and
@@ -1669,7 +1715,7 @@
       const safeUrl=/^https?:\/\//i.test(a.url||'')?escapeHtml(a.url):'#';
       const summaryHtml=a.summary?'<p>'+escapeHtml(a.summary)+'</p>':'';
       el.innerHTML='<div class="bar"></div><div class="body">'+
-        '<div class="tags">'+tagHtml+'</div>'+
+        '<div class="tags">'+(isSuncorp(a)?'<span class="t sun">Suncorp Group</span>':'')+tagHtml+'</div>'+
         '<h4><a class="headline-link" href="'+safeUrl+'" target="_blank" rel="noopener">'+escapeHtml(a.title)+'</a></h4>'+
         summaryHtml+
         '<div class="foot"><span class="src-pill">'+escapeHtml(a.source||a.domain||'source')+'</span><span>'+agoText(a.pubMs)+'</span></div></div>';
@@ -1702,7 +1748,11 @@
      Returns true if anything was displayed. */
   function presentArticles(pool,context){
     if(!pool||!pool.length)return false;
-    const recent=pool.filter(a=>(Date.now()-a.pubMs)/3600000<=MAX_ARTICLE_AGE_HOURS);
+    /* Suncorp Group stories stay for the whole week the server keeps: a
+       two-day-old story about Suncorp is still the one a reader here needs,
+       and its age is on the card. */
+    const recent=pool.filter(a=>{const h=(Date.now()-a.pubMs)/3600000;
+      return h<=MAX_ARTICLE_AGE_HOURS||(isSuncorp(a)&&h<=SUNCORP_MAX_AGE_HOURS);});
     const showingOlder=recent.length===0;
     currentArticles=showingOlder?pool:recent;
     if(showingOlder){

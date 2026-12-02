@@ -20,6 +20,7 @@ const grab = (re, what) => {
 };
 
 const classify = new Function([
+  grab(/const SUNCORP_GROUP=[\s\S]*?const insurerNamed=[^\n]*\n/, 'insurer names'),
   grab(/const CAT_KEYWORDS=\{[\s\S]*?\n  \};/, 'CAT_KEYWORDS'),
   grab(/const POLITICS_VETO=[^\n]*\n/, 'POLITICS_VETO'),
   grab(/const CRIME_VETO=[^\n]*\n/, 'CRIME_VETO'),
@@ -88,11 +89,17 @@ console.log('\n== host forms that must all match ==');
 ck('matched by source name when the domain is absent',
   classify('Board appoints director', '', 'insuranceNEWS').includes('insurance'));
 
+ck('Insurance Business is trade press whose whole output is insurance',
+  classify('Board appoints director', 'insurancebusinessmag.com', 'Insurance Business').includes('insurance'));
+
 console.log('\n== and hosts that must NOT match ==');
 /* Suffix-matched on a label boundary. A plain substring test would accept a
    lookalike host that merely contains ours. */
+/* insurancebusinessmag.com used to be here as "another outlet"; it is now
+   an insurance trade source on purpose (added after a Suncorp story reached
+   none of the general feeds), so it is tested as a match below. */
 ['notinsurancenews.com.au', 'insurancenews.com.au.example.com', 'abc.net.au',
- 'insurancebusinessmag.com'].forEach((d) => {
+ 'businessinsider.com.au', 'notinsurancebusinessmag.com'].forEach((d) => {
   const cats = classify('Board appoints director', d, '');
   ck(JSON.stringify(d) + ' is not tagged insurance', !cats.includes('insurance'), cats);
 });

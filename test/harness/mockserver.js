@@ -321,7 +321,24 @@ const server = http.createServer((req, res) => {
     }
     return send(200, snap);
   }
-  if (u.pathname === '/api/news') return send(200, { build: 'test', articles: [], feeds: [], warming: true });
+  if (u.pathname === '/api/news') {
+    /* ?news=suncorp: the reported miss. ABC's Suncorp story two days old,
+       beside an ordinary story of the same age and a stadium that only
+       shares the name. */
+    if (u.searchParams.get('news') === 'suncorp') {
+      const H = 3600e3, now = Date.now();
+      const a = (id, h, title, summary) => ({ title, url: 'https://www.abc.net.au/news/' + id, domain: 'abc.net.au', source: 'ABC News',
+        group: 'national', summary: summary || '', pubMs: now - h * H });
+      return send(200, { build: 'test', feeds: [{ name: 'ABC News', ok: true }], articles: [
+        a('fresh', 1, 'Storms lash south-east Queensland as warnings issued', 'Severe thunderstorms brought hail and damaging winds.'),
+        a('stadium', 2, 'Broncos thrash Titans at Suncorp Stadium', 'A big crowd watched the derby.'),
+        a('suncorp', 48, "Suncorp accused of 'making a mockery' of people's pain as profit culture exposed", 'A whistleblower says staff were rewarded for denying claims.'),
+        a('old', 48, 'Council approves new library for Toowoomba', 'The library opens next year.'),
+        a('older', 9 * 24, 'Suncorp shares fall', 'Out of the window.')
+      ] });
+    }
+    return send(200, { build: 'test', articles: [], feeds: [], warming: true });
+  }
   if (u.pathname.startsWith('/api/incidents')) return send(200, { states: [], builtAt: Date.now() });
   if (u.pathname === '/api/gdelt') return send(200, { articles: [] });
 
