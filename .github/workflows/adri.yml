@@ -1,0 +1,34 @@
+# Builds the disaster resilience suburb lookup (data/adri.json) from the
+# ADRI 2 report's scores (data/adri-scores.json) and the ABS's 2021 SA2
+# boundaries. Run it after updating data/adri-scores.json; nothing else
+# changes the result, so there is no schedule.
+name: Build resilience lookup
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/news-feed-loading-yx55qa]
+    paths: [data/adri-scores.json, scripts/build-adri.mjs, scripts/lib/adri.mjs]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adri
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: node scripts/build-adri.mjs
+      - name: Commit
+        run: |
+          BRANCH="${{ github.ref_name }}" \
+            scripts/commit-data.sh "Rebuild the disaster resilience lookup" data/adri.json
