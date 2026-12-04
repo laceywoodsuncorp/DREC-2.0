@@ -4,7 +4,7 @@
 
    Run: node test/adri.test.mjs */
 import { readFileSync } from 'node:fs';
-import { parseAdriReport, normName, matchAreas, pointInRings, bboxOf, assignLocalities, buildAdriData } from '../scripts/lib/adri.mjs';
+import { parseAdriReport, normName, matchAreas, pointInRings, bboxOf, assignLocalities, buildAdriData, cleanLocality, kmToRings, NEAREST_MAX_KM } from '../scripts/lib/adri.mjs';
 
 let pass = 0, fail = 0;
 const ck = (n, c, x) => {
@@ -74,6 +74,21 @@ console.log('\n== suburbs into the SA2 containing their centre ==');
   const r = assignLocalities([['FLYNN', 'ACT', -35.2, 149.04], ['QUEANBEYAN', 'NSW', -35.35, 150.2], ['NOWHERE', 'QLD', -20, 140]], polys);
   ck('each to the SA2 around it', r.bySa2.get('A')[0] === 'FLYNN' && r.bySa2.get('B')[0] === 'QUEANBEYAN', [...r.bySa2]);
   ck('one in no SA2 is listed, not forced', r.unplaced.join() === 'NOWHERE QLD', r.unplaced);
+
+  /* Palm Beach, Narrabeen, Stockton: the ABS centre of a coastal locality
+     can sit over the water. 0.02 degrees of longitude is about 2 km. */
+  const off = assignLocalities([['PALM BEACH', 'NSW', -35.5, 151.02], ['CORAL SEA', 'NSW', -35.5, 151.5]], polys);
+  ck('an offshore centre a few km out goes to the nearest SA2', off.bySa2.get('B')[0] === 'PALM BEACH', [...off.bySa2]);
+  ck('and is marked as placed that way', off.nearest.join() === 'PALM BEACH|NSW', off.nearest);
+  ck('one far out at sea stays unplaced', off.unplaced.join() === 'CORAL SEA NSW', off.unplaced);
+  ck('distance to an edge is in km', Math.abs(kmToRings(-35.5, 151.02, polys[1].rings) - 1.81) < 0.05, kmToRings(-35.5, 151.02, polys[1].rings));
+  ck('the limit is the documented one', NEAREST_MAX_KM === 4);
+  ck('a nearest match keeps to the locality\'s own state',
+    assignLocalities([['X', 'ACT', -35.5, 151.02]], polys).unplaced.length === 1);
+
+  ck('the state tag is dropped from a name', cleanLocality('RICHMOND (VIC.)') === 'RICHMOND' && cleanLocality('CROMER (NSW)') === 'CROMER');
+  ck('but the LGA that tells two apart in one state is kept', cleanLocality('RICHMOND (MACKAY - QLD)') === 'RICHMOND (MACKAY)');
+  ck('names are stored clean', assignLocalities([['FLYNN (ACT)', 'ACT', -35.2, 149.04]], polys).bySa2.get('A')[0] === 'FLYNN');
 
   const out = buildAdriData({
     report: { generated: '2026-12-04', bands: {}, rows: [{ name: 'Flynn (ACT)', state: 'ACT', remoteness: 'Metropolitan', score: 0.78, class: 'High' }] },

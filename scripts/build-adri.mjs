@@ -87,7 +87,7 @@ const out = buildAdriData({ report, sa2s, polys, gazetteer, source: {
   licence: scores.licence, attribution: scores.attribution,
   boundaries: layerUrl + ' (ASGS 2021 SA2, © Australian Bureau of Statistics, CC BY 4.0)',
   localities: 'data/gazetteer.json (' + gazetteer.edition + ' suburbs and localities)',
-  method: 'Each suburb is placed in the SA2 that contains its ABS centroid.'
+  method: 'Each suburb is placed in the SA2 that contains its ABS centroid; one whose centroid is offshore, in the nearest SA2 within 4 km.'
 } });
 out.builtAt = Date.now();
 writeFileSync('data/adri.json', JSON.stringify(out));

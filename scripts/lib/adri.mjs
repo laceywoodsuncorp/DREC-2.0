@@ -107,31 +107,82 @@ export function bboxOf(rings) {
   return [w, s, e, n];
 }
 
+/* The ABS tells same-named places apart with a bracket: "RICHMOND (VIC.)",
+   "RICHMOND (MACKAY - QLD)". The state is shown beside every name already,
+   so the state is dropped; the LGA is kept, because two Richmonds in one
+   state need it: "RICHMOND (MACKAY)". */
+export function cleanLocality(name) {
+  const ST = '(?:NSW|VIC|QLD|SA|WA|TAS|NT|ACT|OT)';
+  return String(name || '').trim()
+    .replace(new RegExp('\\s*\\(([^()]*?)\\s*-\\s*' + ST + '\\.?\\)$', 'i'), ' ($1)')
+    .replace(new RegExp('\\s*\\(' + ST + '\\.?\\)$', 'i'), '');
+}
+
+/* Kilometres from a point to a polygon's nearest edge. */
+export function kmToRings(lat, lon, rings) {
+  const kx = 111.32 * Math.cos(lat * Math.PI / 180), ky = 110.57;
+  let best = Infinity;
+  for (const ring of rings) {
+    for (let i = 1; i < ring.length; i++) {
+      const ax = (ring[i - 1][0] - lon) * kx, ay = (ring[i - 1][1] - lat) * ky;
+      const bx = (ring[i][0] - lon) * kx, by = (ring[i][1] - lat) * ky;
+      const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+      const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+      const px = ax + t * dx, py = ay + t * dy;
+      const d = Math.sqrt(px * px + py * py);
+      if (d < best) best = d;
+    }
+  }
+  return best;
+}
+
+/* How far offshore a centroid may sit and still be placed in the nearest
+   SA2. Coastal localities (Palm Beach, Narrabeen, Stockton, Coffin Bay)
+   are drawn over the water beside them, so their centre is in no SA2 at
+   all; a few kilometres takes them to the land they belong to, while an
+   island group or a sea ("Coral Sea", "Moreton Bay") stays unplaced. */
+export const NEAREST_MAX_KM = 4;
+
 /* Each locality to the SA2 whose boundary contains its centroid, looking at
-   the locality's own state first. polys: [{ code, state, rings, bbox }]. */
+   the locality's own state first; failing that, the nearest SA2 in its
+   state within NEAREST_MAX_KM, and it is marked as placed that way.
+   polys: [{ code, state, rings, bbox }]. */
 export function assignLocalities(items, polys) {
   const bySa2 = new Map();
   const unplaced = [];
+  const nearest = [];
   for (const it of items) {
-    const [name, state, lat, lon] = it;
+    const [raw, state, lat, lon] = it;
+    const name = cleanLocality(raw);
     const inBox = (p) => lon >= p.bbox[0] && lon <= p.bbox[2] && lat >= p.bbox[1] && lat <= p.bbox[3];
     let hit = null;
     for (const pass of [true, false]) {
       hit = polys.find((p) => (p.state === state) === pass && inBox(p) && pointInRings(lat, lon, p.rings));
       if (hit) break;
     }
+    if (!hit) {
+      const pad = NEAREST_MAX_KM / 80;
+      let bestKm = Infinity;
+      for (const p of polys) {
+        if (p.state !== state || lon < p.bbox[0] - pad || lon > p.bbox[2] + pad || lat < p.bbox[1] - pad || lat > p.bbox[3] + pad) continue;
+        const d = kmToRings(lat, lon, p.rings);
+        if (d < bestKm) { bestKm = d; hit = p; }
+      }
+      if (hit && bestKm <= NEAREST_MAX_KM) nearest.push(name + '|' + state);
+      else hit = null;
+    }
     if (!hit) { unplaced.push(name + ' ' + state); continue; }
     if (!bySa2.has(hit.code)) bySa2.set(hit.code, []);
     bySa2.get(hit.code).push(name);
   }
-  return { bySa2, unplaced };
+  return { bySa2, unplaced, nearest };
 }
 
 /* The file the page reads. Compact rows, with the field list written down
    beside them, and the provenance carried with the data. */
 export function buildAdriData({ report, sa2s, polys, gazetteer, source }) {
   const { matched, unmatched } = matchAreas(report.rows, sa2s);
-  const { bySa2, unplaced } = assignLocalities(gazetteer.items || [], polys);
+  const { bySa2, unplaced, nearest } = assignLocalities(gazetteer.items || [], polys);
   const scoredCodes = new Set(matched.map((r) => r.code));
   const areas = matched
     .sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name))
@@ -148,8 +199,11 @@ export function buildAdriData({ report, sa2s, polys, gazetteer, source }) {
     areas,
     unscoredFields: ['code', 'name', 'state', 'localities'],
     unscored,
+    /* "NAME|STATE" for localities whose centre is offshore and that were
+       placed in the nearest SA2 instead. */
+    nearest,
     counts: { scored: areas.length, reportRows: report.rows.length, unmatched: unmatched.length,
-      localitiesPlaced: (gazetteer.items || []).length - unplaced.length, localitiesUnplaced: unplaced.length },
+      localitiesPlaced: (gazetteer.items || []).length - unplaced.length, localitiesNearest: nearest.length, localitiesUnplaced: unplaced.length },
     unmatched: unmatched.map((r) => r.name + ' (' + r.state + ')'),
     unplacedSample: unplaced.slice(0, 50)
   };
