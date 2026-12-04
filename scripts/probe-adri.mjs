@@ -76,9 +76,12 @@ async function page(url, label, follow) {
 }
 
 /* 1. The map site and the research centre's pages. */
-const adriHome = await page('https://adri.bnhcrc.com.au/', 'ADRI map site', 15);
-await page('https://adri.bnhcrc.com.au/robots.txt', 'ADRI robots.txt', 0);
-for (const [label, url] of [
+/* The map site and the research centre's site answered the first run
+   with a bot challenge. An operator who challenges automated requests has
+   decided against them, so they are not asked again, by any route. */
+const SKIP_CHALLENGED = process.env.ADRI_SKIP_SITES !== '0';
+const adriHome = SKIP_CHALLENGED ? { finalUrl: 'https://adri.naturalhazards.com.au/' } : await page('https://adri.bnhcrc.com.au/', 'ADRI map site', 15);
+for (const [label, url] of SKIP_CHALLENGED ? [['AIDR knowledge hub search', 'https://knowledge.aidr.org.au/search/?q=australian+disaster+resilience+index']] : [
   ['NHRA ADRI project', 'https://www.naturalhazards.com.au/research/research-projects/australian-disaster-resilience-index'],
   ['NHRA site search', 'https://www.naturalhazards.com.au/search?search_api_fulltext=disaster%20resilience%20index'],
   ['BNHCRC ADRI page', 'https://www.bnhcrc.com.au/research/resilience-index'],
@@ -140,6 +143,35 @@ for (const [label, url] of [
   report.catalogues.push(row);
   console.log(String(r.status || r.error).padEnd(8) + label + ': ' + (row.count ?? '?') + ' results' +
     (row.results ? '  ' + row.results.slice(0, 5).map((x) => x.title + ' [' + x.licence + ']').join(' | ') : ''));
+  await sleep(600);
+}
+
+/* 2b. Public catalogues of hosted map layers: an owner who publishes a
+   layer there publicly, with its licence on the item, has published it. */
+report.arcgis = [];
+for (const q of ['"disaster resilience index"', 'ADRI resilience', 'adri sa2', 'bnhcrc resilience']) {
+  const url = 'https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=' + encodeURIComponent(q);
+  const r = await get(url, 'application/json');
+  let j = null; try { j = JSON.parse(r.text); } catch {}
+  const rows = ((j && j.results) || []).map((x) => ({ id: x.id, title: x.title, owner: x.owner, type: x.type, access: x.access,
+    url: x.url, licence: strip(x.licenseInfo).slice(0, 300), accessInfo: strip(x.accessInformation).slice(0, 200),
+    snippet: strip(x.snippet).slice(0, 200), modified: x.modified && new Date(x.modified).toISOString().slice(0, 10) }));
+  report.arcgis.push({ q, status: r.status, total: j && j.total, results: rows });
+  console.log('ArcGIS "' + q + '": ' + (j && j.total) + '  ' + rows.slice(0, 8).map((x) => x.title + ' (' + x.owner + ', ' + x.type + ')').join(' | '));
+  await sleep(600);
+}
+for (const [label, url] of [
+  ['data.gov.au (resilience index)', 'https://data.gov.au/data/api/3/action/package_search?q=resilience%20index&rows=20'],
+  ['AURIN catalogue API', 'https://data.aurin.org.au/api/datasets?q=disaster%20resilience'],
+  ['AURIN catalogue API (alt)', 'https://data.aurin.org.au/api/v1/datasets?search=disaster%20resilience']
+]) {
+  const r = await get(url, 'application/json');
+  let j = null; try { j = JSON.parse(r.text); } catch {}
+  report.catalogues.push({ label, url, status: r.status, type: r.type,
+    results: j && j.result ? (j.result.results || []).map((p) => ({ title: p.title, org: p.organization && p.organization.title, licence: p.license_title,
+      resources: (p.resources || []).map((x) => ({ name: x.name, format: x.format, url: x.url })) })) : undefined,
+    json: j && !j.result ? JSON.stringify(j).slice(0, 1500) : undefined, head: j ? undefined : String(r.text || '').slice(0, 200) });
+  console.log(String(r.status || r.error).padEnd(8) + label + '  ' + (j && j.result ? j.result.count + ' results: ' + j.result.results.slice(0, 6).map((p) => p.title).join(' | ') : (j ? 'json' : r.type)));
   await sleep(600);
 }
 
