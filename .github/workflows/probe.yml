@@ -19,6 +19,7 @@ on:
           - gauge-sources
           - road-flooding
           - suncorp-news
+          - adri
 
 permissions:
   contents: write
@@ -70,10 +71,16 @@ jobs:
         if: ${{ inputs.probe == 'suncorp-news' }}
         run: node scripts/probe-suncorp-news.mjs
 
+      # Where the Australian Disaster Resilience Index is published, its
+      # shape and its licence.
+      - name: Disaster resilience index sources
+        if: ${{ inputs.probe == 'adri' }}
+        run: node scripts/probe-adri.mjs
+
       - name: Keep the findings
         if: always()
         run: |
           set -e
-          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/bom-samples/*.txt 2>/dev/null || true)
+          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/adri-probe.json data/bom-samples/*.txt 2>/dev/null || true)
           [ -n "$files" ] || { echo "nothing to keep"; exit 0; }
           BRANCH="${{ github.ref_name }}" scripts/commit-data.sh "Record probe findings" $files
