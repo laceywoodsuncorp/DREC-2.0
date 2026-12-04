@@ -23,6 +23,7 @@ sed -e 's#https://unpkg.com/leaflet@[^/]*/dist/#/leaflet-pkg/dist/#g' \
     -e "s#'/data/gazetteer.json'#'/data/gazetteer.json'+location.search#g" \
     -e "s#'/data/rivers.json'#'/data/rivers.json'+location.search#g" \
     -e "s#'/data/road-flooding.json'#'/data/road-flooding.json'+location.search#g" \
+    -e "s#'/data/adri.json'#'/data/adri.json'+location.search#g" \
     -e "s#'/api/capture'#'/api/capture'+location.search#g" \
     -e "s#const NEWS_ROUTE='/api/news';#const NEWS_ROUTE='/api/news'+location.search;#" \
     -e "s#'/api/outages/'+st.toLowerCase()#'/api/outages/'+st.toLowerCase()+location.search#g" \

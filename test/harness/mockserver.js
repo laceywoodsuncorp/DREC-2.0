@@ -275,6 +275,12 @@ const server = http.createServer((req, res) => {
        roads=off     the file is missing
      The WA report is re-dated to three hours ago, updated twenty minutes
      ago, so the "time since report" on screen can be checked. */
+  /* The resilience lookup reads the real committed file: it is built
+     once, from a fixed report, so it does not drift under the test. */
+  if (u.pathname === '/data/adri.json') {
+    if (u.searchParams.get('adri') === 'off') return send(404, 'not found', 'text/plain');
+    return send(200, JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'adri.json'), 'utf8')));
+  }
   if (u.pathname === '/data/road-flooding.json') {
     const sc = u.searchParams.get('roads');
     if (sc === 'off') return send(404, 'not found', 'text/plain');

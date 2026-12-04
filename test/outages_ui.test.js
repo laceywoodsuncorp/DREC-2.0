@@ -835,6 +835,86 @@ const check = (n, c, x) => {
     await p.close();
   }
 
+  console.log('\n== disaster resilience, beside the census ==');
+  {
+    const p = await open('adri=on');
+    const tabs = await p.$$eval('#censusTabs [role=tab]', els => els.map(e => [e.innerText.trim(), e.getAttribute('aria-selected')]));
+    check('the town tile has a Census tab and a Disaster resilience tab', tabs.length === 2 && /Census/.test(tabs[0][0]) && /resilience/i.test(tabs[1][0]), tabs);
+    check('Census is open first, with CensusAtlas', tabs[0][1] === 'true' && await p.$eval('#censusPaneAtlas', e => !e.hidden && !!e.querySelector('#caFrame')));
+    check('and the lookup is hidden until asked for', await p.$eval('#censusPaneAdri', e => e.hidden));
+    await p.click('#ctab-adri');
+    await p.waitForFunction(() => /SA2 areas/.test(document.getElementById('adriResult').innerText), null, { timeout: 15000 }).catch(() => {});
+    check('opening the tab loads the index', /2,330 SA2 areas/.test(await p.$eval('#adriResult', e => e.innerText)), await p.$eval('#adriResult', e => e.innerText));
+    check('and hides the census', await p.$eval('#censusPaneAtlas', e => e.hidden));
+    check('the header credits the index, not CensusAtlas', await p.$eval('#townBadge', e => e.innerText) === 'ADRI 2'
+      && await p.$eval('#townSrcCensus', e => e.hidden) && !(await p.$eval('#townSrcAdri', e => e.hidden)));
+    const res = async () => p.$eval('#adriResult', e => e.innerText.replace(/\s+/g, ' '));
+
+    await p.fill('#adriInput', 'Lismore NSW');
+    await p.click('#adriForm button');
+    let t = await res();
+    check('a suburb shows its SA2, score and class', /Lismore, NSW/.test(t) && /In SA2 Lismore/.test(t) && /0\.6310/.test(t) && /Moderate resilience/i.test(t), t);
+    check('with the report\'s words for its class', /some capacity to use available resources/.test(t));
+    check('its rank in the state and nationally', /of 621 SA2s in NSW/.test(t) && /score lower/.test(t), t);
+    check('and says the score is the whole SA2\'s', /score is for the whole SA2/.test(t));
+    const mark = await p.$eval('.adri-scale .mark', e => e.style.left);
+    check('the marker sits at the score on the scale', mark === '63.1%', mark);
+
+    await p.fill('#adriInput', 'Mallacoota');
+    await p.click('#adriForm button');
+    t = await res();
+    check('a town is shown by the SA2 it sits in, by name', /Mallacoota, VIC/.test(t) && /In SA2 Orbost/.test(t), t);
+    const also = await p.$$eval('.adri-also [data-sub]', els => els.map(e => e.innerText));
+    check('with the other suburbs in that SA2', also.length === 30 && also.includes('Buchan') && !also.includes('Mallacoota'), also.slice(0, 8));
+    check('and a count of the rest', / and \d+ more/.test(await res()));
+    await p.click('.adri-also [data-sub]');
+    check('which can be opened from there', /In SA2 Orbost/.test(await res()) && !/Mallacoota, VIC/.test(await res()));
+
+    await p.fill('#adriInput', 'Richmond');
+    await p.click('#adriForm button');
+    t = await res();
+    check('a name in several states asks which', /More than one place matches/.test(t) && /Richmond, VIC/.test(t) && /Richmond, NSW/.test(t) && /Richmond, TAS/.test(t), t);
+    check('without the ABS\'s "(VIC.)" tags', !/\(Vic\.\)|\(VIC\.\)/.test(t), t);
+    await p.fill('#adriInput', 'Richmond VIC');
+    await p.click('#adriForm button');
+    t = await res();
+    check('adding the state answers it', /Richmond, VIC/.test(t) && /Cremorne/.test(t) && /High resilience/i.test(t), t);
+
+    await p.fill('#adriInput', 'Palm Beach NSW');
+    await p.click('#adriForm button');
+    t = await res();
+    check('a coastal suburb whose centre is offshore still finds its SA2, and says how', /Avalon - Palm Beach/.test(t) && /offshore/.test(t), t);
+
+    await p.fill('#adriInput', 'Port Kembla');
+    await p.click('#adriForm button');
+    t = await res();
+    check('a suburb in an SA2 the index does not score says so', /no score/.test(t), t);
+
+    await p.fill('#adriInput', 'Zzyzx');
+    await p.click('#adriForm button');
+    check('a name that is not found says so', /No suburb, town or SA2 called/.test(await res()));
+
+    await p.click('#adriSuggest [data-ex="Broome"]');
+    check('the example chips look up', /Broome, WA/.test(await res()) && /Low resilience/i.test(await res()), await res());
+    const foot = await p.$eval('#adriFoot', e => e.innerText);
+    check('the source, its licence and the ABS are credited', /Natural Hazards Research Australia/.test(foot) && /BY-NC-SA/.test(foot) && /Australian Bureau of Statistics/.test(foot), foot);
+
+    await p.focus('#ctab-adri');
+    await p.keyboard.press('ArrowLeft');
+    check('arrow keys move between the tabs', await p.$eval('#censusPaneAdri', e => e.hidden) && await p.$eval('#ctab-census', e => e === document.activeElement));
+    check('and the header goes back to CensusAtlas', await p.$eval('#townBadge', e => e.innerText) === 'CensusAtlas');
+    check('without breaking the page', p._errs.length === 0, p._errs);
+    await p.close();
+  }
+  {
+    const p = await open('adri=off');
+    await p.click('#ctab-adri');
+    await p.waitForTimeout(800);
+    const t = await p.$eval('#adriResult', e => e.innerText);
+    check('a missing file says so and links to the ADRI map', /could not be loaded/.test(t) && await p.$eval('#adriResult a', a => /adri\.naturalhazards\.com\.au/.test(a.href)), t);
+    await p.close();
+  }
+
   console.log('\n== news about Suncorp reaches the page ==');
   {
     /* Reported: a big ABC story about Suncorp never reached the site. The

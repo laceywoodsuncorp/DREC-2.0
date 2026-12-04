@@ -15,6 +15,10 @@
     --neutral-green:#0E7E74;
     --light-green:#12A791;
     --primary-yellow:#FFCD05;
+    /* The ADRI report's own three bands: purple low, green high. */
+    --adri-low:#762a83;
+    --adri-mod:#a6dba0;
+    --adri-high:#1b7837;
     --true-white:#FFFFFF;
     --off-white:#F2F2EE;
     --ink:#0a2a2b;
@@ -470,6 +474,32 @@
   .firms-launch .cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;background:var(--primary-yellow);color:#3a0d06;font-weight:800;font-size:1rem;text-decoration:none;padding:13px 24px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:.15s}
   .firms-launch .cta:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(0,0,0,.45)}
   .firms-launch .sub-note{font-size:.74rem;opacity:.72;position:relative;z-index:1}
+  /* Town tile: Census and Disaster resilience tabs */
+  .census-tabs{padding:12px 20px 10px;border-bottom:1px solid #eef0ed}
+  .census-pane{display:flex;flex-direction:column;flex-grow:1}
+  .census-pane[hidden]{display:none}
+  .adri-intro{padding:12px 20px 0;font-size:.78rem;color:#4a5c5c;line-height:1.5}
+  .adri-intro b{color:var(--heritage-green)}
+  .adri-score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
+  .adri-score .num{font-size:2.2rem;font-weight:800;color:var(--heritage-green);line-height:1}
+  .adri-class{display:inline-block;font-size:.78rem;font-weight:800;padding:5px 12px;border-radius:999px;color:#fff}
+  .adri-class.Low{background:var(--adri-low)}
+  .adri-class.Moderate{background:var(--adri-mod);color:#1d4a22}
+  .adri-class.High{background:var(--adri-high)}
+  .adri-scale{position:relative;height:14px;border-radius:7px;margin:8px 0 4px;
+    background:linear-gradient(90deg,#40004b 0%,#9970ab 30%,#e7d4e8 52%,#d9f0d3 52.2%,#a6dba0 62%,#5aae61 71.1%,#1b7837 85%,#00441b 100%)}
+  .adri-scale .mark{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;background:var(--heritage-green);border-radius:2px;box-shadow:0 0 0 2px #fff}
+  .adri-scale .cut{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.9)}
+  .adri-ticks{display:flex;justify-content:space-between;font-size:.66rem;color:#5a6a6a;margin-bottom:12px}
+  .adri-what{font-size:.8rem;color:#3d4e4e;line-height:1.5;margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--off-white);border-left:4px solid var(--adri-mod)}
+  .adri-what.Low{border-left-color:var(--adri-low)}
+  .adri-what.High{border-left-color:var(--adri-high)}
+  .adri-choices{padding:6px 20px 0}
+  .adri-choices .lbl{font-size:.74rem;color:#4a5c5c;margin-bottom:6px}
+  .adri-also{font-size:.76rem;color:#4a5c5c;margin-top:4px}
+  .adri-also span{display:inline-block;margin:3px 4px 0 0;font-size:.72rem;background:#e6f4f1;color:var(--heritage-green);padding:3px 8px;border-radius:999px;cursor:pointer}
+  .adri-also span:hover{background:var(--light-green);color:#fff}
+  .adri-foot{margin:auto 20px 14px}
   .ca-fallback{padding:10px 20px;font-size:.74rem;color:#5a6a6a;background:#fff}
   .ca-fallback a{color:var(--neutral-green);font-weight:600}
   .town-search{display:flex;gap:8px;padding:16px 20px 6px;background:#fff}
@@ -605,17 +635,42 @@
     <!-- ===== TOWN / CENSUSATLAS TILE ===== -->
     <section class="tile tile-census" id="section-census">
       <div class="tile-head">
-        <h2>🏘️ Learn About a Town <span class="ca-badge">CensusAtlas</span></h2>
-        <div class="src">Powered by <a href="https://censusatlas.au/" target="_blank" rel="noopener" style="color:var(--neutral-green)">CensusAtlas</a> — every suburb, town, council &amp; region across the 2011, 2016 &amp; 2021 ABS Census (CC BY 4.0).</div>
+        <h2>🏘️ Learn About a Town <span class="ca-badge" id="townBadge">CensusAtlas</span></h2>
+        <div class="src" id="townSrcAdri" hidden>From the <a href="https://adri.naturalhazards.com.au/" target="_blank" rel="noopener" style="color:var(--neutral-green)">Australian Disaster Resilience Index</a> (ADRI 2), Natural Hazards Research Australia — every scored SA2, with ABS suburb boundaries.</div>
+        <div class="src" id="townSrcCensus">Powered by <a href="https://censusatlas.au/" target="_blank" rel="noopener" style="color:var(--neutral-green)">CensusAtlas</a> — every suburb, town, council &amp; region across the 2011, 2016 &amp; 2021 ABS Census (CC BY 4.0).</div>
       </div>
 
-      <!-- Embedded CensusAtlas explorer (full height) -->
-      <div class="ca-embed-wrap">
-        <iframe id="caFrame" src="https://censusatlas.au/" title="CensusAtlas — explore Australia through the Census" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="flood-tabs census-tabs" id="censusTabs" role="tablist" aria-label="Town views">
+        <button type="button" role="tab" class="outage-tab" id="ctab-census" data-census-tab="census" aria-selected="true" aria-controls="censusPaneAtlas" tabindex="0">📊 Census</button>
+        <button type="button" role="tab" class="outage-tab" id="ctab-adri" data-census-tab="adri" aria-selected="false" aria-controls="censusPaneAdri" tabindex="-1">🛡️ Disaster resilience</button>
       </div>
-      <div class="ca-fallback">
-        Search any Australian area above. If the page appears blank, CensusAtlas may block embedding — just
-        <a href="https://censusatlas.au/" target="_blank" rel="noopener">open it in a new tab ↗</a>.
+
+      <div class="census-pane" id="censusPaneAtlas" role="tabpanel" aria-labelledby="ctab-census">
+        <!-- Embedded CensusAtlas explorer (full height) -->
+        <div class="ca-embed-wrap">
+          <iframe id="caFrame" src="https://censusatlas.au/" title="CensusAtlas — explore Australia through the Census" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="ca-fallback">
+          Search any Australian area above. If the page appears blank, CensusAtlas may block embedding — just
+          <a href="https://censusatlas.au/" target="_blank" rel="noopener">open it in a new tab ↗</a>.
+        </div>
+      </div>
+
+      <!-- Suburb lookup on the Australian Disaster Resilience Index (ADRI 2).
+           Scores by SA2 from Natural Hazards Research Australia's report;
+           each suburb is placed in the SA2 containing its centre. Built by
+           scripts/build-adri.mjs into data/adri.json, loaded on first open. -->
+      <div class="census-pane" id="censusPaneAdri" role="tabpanel" aria-labelledby="ctab-adri" hidden>
+        <div class="adri-intro">How well a community can <b>cope with</b> and <b>adapt to</b> natural hazards, from the
+          <b>Australian Disaster Resilience Index</b> (ADRI 2) by Natural Hazards Research Australia. Scores run from 0 to 1, by SA2 area.</div>
+        <form class="town-search" id="adriForm" role="search" autocomplete="off">
+          <input type="search" id="adriInput" placeholder="Search a suburb, town or SA2 — e.g. Lismore" aria-label="Suburb, town or SA2" list="adriNames">
+          <datalist id="adriNames"></datalist>
+          <button type="submit">Look up</button>
+        </form>
+        <div class="town-suggest" id="adriSuggest"></div>
+        <div id="adriResult" aria-live="polite"><div class="town-empty">Search a suburb to see its disaster resilience.</div></div>
+        <div class="town-note adri-foot" id="adriFoot"></div>
       </div>
     </section>
 
@@ -785,7 +840,7 @@
 </main>
 
 <footer>
-  <p><strong>About this dashboard:</strong> News headlines come live from each outlet’s own RSS feed — national and wire services (ABC, SBS, Nine, 7NEWS, news.com.au, The Australian, Guardian Australia, AAP, The New Daily, The Conversation), the capital-city mastheads (Sydney Morning Herald, The Age, Brisbane Times, WAtoday, The West Australian), regional and rural papers (Canberra Times, Newcastle Herald, Illawarra Mercury, The Examiner, The Advocate, The Border Mail, The Courier, Bendigo Advertiser, Northern Daily Leader, Daily Advertiser, Central Western Daily, The Land), insuranceNEWS.com.au for trade coverage, and Al Jazeera for world news — fetched server-side, merged and de-duplicated. The feed shows the last 24 hours, or the most recent available if it has been quieter than that; each headline carries its own age. Some mastheads (notably The Australian) are subscriber-only, so following those links may hit a paywall. The map uses NASA FIRMS for active-fire detections (free MAP_KEY required), plotted on an OpenStreetMap street basemap so town and road names stay visible; colour and opacity scale by time since detection. State emergency incident data is live for all eight states and territories, each from its own official agency feed (NSW RFS, QFES, VicEmergency, Emergency WA, SA CFS, Tasmania Fire Service, NT PFES, ACT ESA), proxied server-side with no API key; if a feed is temporarily unreachable that state says so and links through to its official current-incidents page rather than showing older data. The town explorer is <strong>powered by CensusAtlas</strong> (censusatlas.au), an independent visualisation of the 2011/2016/2021 ABS Census used under CC BY 4.0 — embedded and deep-linked here; the quick-snapshot figures are a small local sample (extendable via CSV import) for at-a-glance use. River heights and flood warnings come from the <strong>Bureau of Meteorology</strong>’s data service, captured about every half hour: every BOM river gauge with its latest reading and BOM’s own flood classification, organised by flood level. Flooded-road reports come from the state road authorities that publish them openly — Transport for NSW (Live Traffic NSW), SA Department for Infrastructure and Transport (Traffic SA), Main Roads Western Australia and the Northern Territory Government (Road Report NT) — listed by each authority’s stated severity, with the time since each report; Queensland and Victoria need API keys and are not connected yet. Styling uses the Suncorp brand colour palette.</p>
+  <p><strong>About this dashboard:</strong> News headlines come live from each outlet’s own RSS feed — national and wire services (ABC, SBS, Nine, 7NEWS, news.com.au, The Australian, Guardian Australia, AAP, The New Daily, The Conversation), the capital-city mastheads (Sydney Morning Herald, The Age, Brisbane Times, WAtoday, The West Australian), regional and rural papers (Canberra Times, Newcastle Herald, Illawarra Mercury, The Examiner, The Advocate, The Border Mail, The Courier, Bendigo Advertiser, Northern Daily Leader, Daily Advertiser, Central Western Daily, The Land), insuranceNEWS.com.au for trade coverage, and Al Jazeera for world news — fetched server-side, merged and de-duplicated. The feed shows the last 24 hours, or the most recent available if it has been quieter than that; each headline carries its own age. Some mastheads (notably The Australian) are subscriber-only, so following those links may hit a paywall. The map uses NASA FIRMS for active-fire detections (free MAP_KEY required), plotted on an OpenStreetMap street basemap so town and road names stay visible; colour and opacity scale by time since detection. State emergency incident data is live for all eight states and territories, each from its own official agency feed (NSW RFS, QFES, VicEmergency, Emergency WA, SA CFS, Tasmania Fire Service, NT PFES, ACT ESA), proxied server-side with no API key; if a feed is temporarily unreachable that state says so and links through to its official current-incidents page rather than showing older data. The town explorer is <strong>powered by CensusAtlas</strong> (censusatlas.au), an independent visualisation of the 2011/2016/2021 ABS Census used under CC BY 4.0 — embedded and deep-linked here; the quick-snapshot figures are a small local sample (extendable via CSV import) for at-a-glance use. Its <strong>Disaster resilience</strong> tab looks a suburb up on the <strong>Australian Disaster Resilience Index</strong> (ADRI 2, © Natural Hazards Research Australia, from its Disaster Resilience Data Report, Creative Commons BY-NC-SA as marked on the report): the index is published by SA2, and each suburb is shown by the SA2 that contains its centre, placed with the ABS’s 2021 boundaries. River heights and flood warnings come from the <strong>Bureau of Meteorology</strong>’s data service, captured about every half hour: every BOM river gauge with its latest reading and BOM’s own flood classification, organised by flood level. Flooded-road reports come from the state road authorities that publish them openly — Transport for NSW (Live Traffic NSW), SA Department for Infrastructure and Transport (Traffic SA), Main Roads Western Australia and the Northern Territory Government (Road Report NT) — listed by each authority’s stated severity, with the time since each report; Queensland and Victoria need API keys and are not connected yet. Styling uses the Suncorp brand colour palette.</p>
 </footer>
 
 <script>
@@ -4128,6 +4183,224 @@ window.addEventListener('resize',()=>map.invalidateSize());
   document.addEventListener('flooddata',load);
   load();
   setInterval(load,10*60*1000);
+})();
+
+/* ===== Town tile: Census | Disaster resilience =====
+
+   The second tab looks a suburb up on the Australian Disaster Resilience
+   Index (ADRI 2), Natural Hazards Research Australia. The index is
+   published by SA2; data/adri.json (scripts/build-adri.mjs) carries every
+   scored SA2 with the suburbs whose centre lies in it, so a suburb search
+   lands on the SA2 it belongs to and says which one that is. A suburb
+   large enough to span several SA2s is shown by the SA2 at its centre, and
+   the page says so rather than implying the score is the suburb's own.
+
+   The file is loaded the first time the tab is opened, not with the page:
+   most visits never open it. */
+(function(){
+  const tabsEl=document.getElementById('censusTabs');
+  const paneAtlas=document.getElementById('censusPaneAtlas');
+  const paneAdri=document.getElementById('censusPaneAdri');
+  const form=document.getElementById('adriForm');
+  const input=document.getElementById('adriInput');
+  const namesEl=document.getElementById('adriNames');
+  const suggestEl=document.getElementById('adriSuggest');
+  const resultEl=document.getElementById('adriResult');
+  const footEl=document.getElementById('adriFoot');
+  if(!tabsEl||!paneAdri||!resultEl)return;
+
+  const ADRI_SITE='https://adri.naturalhazards.com.au/';
+  /* The report's own words for each band. */
+  const CLASS_TEXT={
+    Low:'Communities in areas of low disaster resilience may be limited in their capacity to use available resources to cope with adverse events, and are limited in their capacity to adjust to change through learning, adaptation and transformation.',
+    Moderate:'Communities in areas of moderate disaster resilience have some capacity to use available resources to cope with adverse events, and some capacity to adjust to change through learning, adaptation and transformation.',
+    High:'Communities in areas of high disaster resilience have enhanced capacity to use available resources to cope with adverse events, and enhanced capacity to adjust to change through learning, adaptation and transformation.'
+  };
+  const EXAMPLES=['Lismore','Ipswich','Mallacoota','Broome','Launceston','Toowong'];
+  const esc=(x)=>escapeHtml(x);
+  const norm=(x)=>String(x||'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const title=(x)=>String(x||'').toLowerCase().replace(/(^|[\s\-(/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bMc([a-z])/g,(m,b)=>'Mc'+b.toUpperCase());
+
+  let data=null,loading=null,entries=[],rankIn={},nationalBelow=[],nearest=new Set();
+
+  /* ---- tabs ---- */
+  function selectTab(id,focus){
+    const adri=id==='adri';
+    tabsEl.querySelectorAll('[role=tab]').forEach(b=>{
+      const on=b.dataset.censusTab===id;
+      b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;
+      if(on&&focus)b.focus();
+    });
+    paneAtlas.hidden=adri;paneAdri.hidden=!adri;
+    /* The header credits whichever source the open tab shows. */
+    const badge=document.getElementById('townBadge'),sc=document.getElementById('townSrcCensus'),sa=document.getElementById('townSrcAdri');
+    if(badge)badge.textContent=adri?'ADRI 2':'CensusAtlas';
+    if(sc)sc.hidden=adri;if(sa)sa.hidden=!adri;
+    if(adri)load();
+  }
+  tabsEl.addEventListener('click',ev=>{const b=ev.target.closest('[data-census-tab]');if(b)selectTab(b.dataset.censusTab);});
+  tabsEl.addEventListener('keydown',ev=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
+    const cur=tabsEl.querySelector('[aria-selected="true"]');
+    ev.preventDefault();
+    selectTab(cur&&cur.dataset.censusTab==='census'&&ev.key!=='Home'||ev.key==='End'?'adri':'census',true);
+  });
+
+  /* ---- data ---- */
+  function index(d){
+    const F=d.fields,U=d.unscoredFields;
+    const area=(r)=>({code:r[F.indexOf('code')],name:r[F.indexOf('name')],state:r[F.indexOf('state')],remoteness:r[F.indexOf('remoteness')],
+      score:r[F.indexOf('score')],cls:r[F.indexOf('class')],localities:r[F.indexOf('localities')]||[]});
+    const areas=(d.areas||[]).map(area);
+    const unscored=(d.unscored||[]).map(r=>({code:r[U.indexOf('code')],name:r[U.indexOf('name')],state:r[U.indexOf('state')],
+      localities:r[U.indexOf('localities')]||[],unscored:true}));
+    nearest=new Set(d.nearest||[]);
+    entries=[];
+    areas.concat(unscored).forEach(a=>{
+      entries.push({kind:'sa2',label:a.name,key:norm(a.name),state:a.state,area:a});
+      a.localities.forEach(l=>entries.push({kind:'suburb',label:title(l),key:norm(l),state:a.state,area:a,raw:l}));
+    });
+    /* Rank 1 is the most resilient SA2 in its state. */
+    rankIn={};
+    const byState={};
+    areas.forEach(a=>(byState[a.state]=byState[a.state]||[]).push(a));
+    Object.values(byState).forEach(list=>{
+      list.sort((x,y)=>y.score-x.score);
+      list.forEach((a,i)=>{rankIn[a.code]={rank:i+1,of:list.length};});
+    });
+    nationalBelow=areas.map(a=>a.score).sort((x,y)=>x-y);
+  }
+  function load(){
+    if(data||loading)return loading;
+    resultEl.innerHTML='<div class="town-empty">Loading the disaster resilience index…</div>';
+    loading=fetch('/data/adri.json',{cache:'no-cache'}).then(r=>{
+      if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+    }).then(d=>{
+      if(!d||!Array.isArray(d.areas)||!d.areas.length)throw new Error('no areas in the file');
+      data=d;index(d);renderFoot();
+      resultEl.innerHTML='<div class="town-empty">Search a suburb, town or SA2 to see its disaster resilience. '+
+        d.areas.length.toLocaleString()+' SA2 areas, '+(d.counts&&d.counts.localitiesPlaced||0).toLocaleString()+' suburbs and localities.</div>';
+      if(input.value.trim())lookup(input.value);
+    }).catch(err=>{
+      loading=null;
+      resultEl.innerHTML='<div class="town-empty">The disaster resilience data could not be loaded ('+esc(err.message)+'). '+
+        'The index is also on <a href="'+ADRI_SITE+'" target="_blank" rel="noopener">Natural Hazards Research Australia’s ADRI map ↗</a>.</div>';
+    });
+    return loading;
+  }
+
+  /* ---- search ---- */
+  const STATE_RE=/[\s,]+(act|nsw|vic|qld|sa|wa|tas|nt)$/i;
+  function find(q){
+    let text=String(q||'').trim(),state=null;
+    const m=STATE_RE.exec(text);
+    if(m){state=m[1].toUpperCase();text=text.slice(0,m.index);}
+    const k=norm(text);
+    if(!k)return [];
+    const pool=entries.filter(e=>!state||e.state===state);
+    const rank=(e)=>e.key===k?(e.kind==='suburb'?0:1)
+      :(e.key.startsWith(k+' ')?(e.kind==='suburb'?2:3)
+      :(e.kind==='sa2'&&(' '+e.key+' ').includes(' '+k+' ')?4
+      :(e.key.startsWith(k)?5:9)));
+    const hits=pool.map(e=>[rank(e),e]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].label.localeCompare(b[1].label));
+    /* An SA2 named like a suburb already shown for the same area adds nothing. */
+    const seen=new Set(),out=[];
+    hits.forEach(([r,e])=>{
+      const id=e.kind+'|'+e.area.code+'|'+(e.kind==='suburb'?e.key:'');
+      const dupe=e.kind==='sa2'&&hits.some(([r2,o])=>o.kind==='suburb'&&o.area===e.area&&r2<=r);
+      if(seen.has(id)||dupe)return;seen.add(id);out.push([r,e]);
+    });
+    return out;
+  }
+  function lookup(q){
+    if(!data){input.value=q;load();return;}
+    const hits=find(q);
+    if(!hits.length){
+      resultEl.innerHTML='<div class="town-empty">No suburb, town or SA2 called “'+esc(String(q).trim())+'” was found. '+
+        'Try the suburb’s name alone, or add its state, e.g. “Richmond VIC”.</div>';
+      return;
+    }
+    const best=hits[0][0];
+    const top=hits.filter(h=>h[0]===best);
+    if(top.length===1&&best<=1){show(top[0][1]);return;}
+    choices(hits.slice(0,24).map(h=>h[1]),q);
+  }
+  function choices(list,q){
+    resultEl.innerHTML='<div class="adri-choices"><div class="lbl">More than one place matches “'+esc(String(q).trim())+'”. Choose one:</div>'+
+      '<div class="town-suggest" style="padding:0">'+list.map((e,i)=>'<span data-pick="'+i+'">'+esc(e.label)+', '+e.state+
+      (e.kind==='sa2'?' (SA2)':'')+'</span>').join('')+'</div></div>';
+    resultEl.querySelectorAll('[data-pick]').forEach(el=>el.addEventListener('click',()=>show(list[+el.dataset.pick])));
+  }
+  function updateNames(){
+    if(!data||!namesEl)return;
+    const v=input.value.trim();
+    if(norm(v).length<2){namesEl.innerHTML='';return;}
+    namesEl.innerHTML=find(v).slice(0,12).map(([r,e])=>'<option value="'+esc(e.label+' '+e.state)+'">'+(e.kind==='sa2'?'SA2':'')+'</option>').join('');
+  }
+
+  /* ---- the answer ---- */
+  function scale(score,bands){
+    const lo=bands&&bands.Moderate?bands.Moderate[0]:0.5216,hi=bands&&bands.High?bands.High[0]:0.7111;
+    const pct=(v)=>Math.max(0,Math.min(100,v*100)).toFixed(1)+'%';
+    return '<div class="adri-scale" role="img" aria-label="Score '+score.toFixed(4)+' on a scale of 0 to 1">'+
+      '<span class="cut" style="left:'+pct(lo)+'"></span><span class="cut" style="left:'+pct(hi)+'"></span>'+
+      '<span class="mark" style="left:'+pct(score)+'"></span></div>'+
+      '<div class="adri-ticks"><span>0 · Low</span><span>'+lo.toFixed(2)+'</span><span>Moderate</span><span>'+hi.toFixed(2)+'</span><span>High · 1</span></div>';
+  }
+  function show(e){
+    const a=e.area;
+    const place=e.kind==='suburb'?e.label+', '+a.state:a.name+' (SA2), '+a.state;
+    const others=a.localities.filter(l=>e.kind!=='suburb'||l!==e.raw);
+    const also=others.length?'<div class="adri-also">'+(e.kind==='suburb'?'Also in this SA2: ':'Suburbs in this SA2: ')+
+      others.slice(0,30).map(l=>'<span data-sub="'+esc(l)+'">'+esc(title(l))+'</span>').join('')+
+      (others.length>30?' and '+(others.length-30)+' more':'')+'</div>':'';
+    const offshore=e.kind==='suburb'&&nearest.has(e.raw+'|'+a.state);
+    let sub;
+    if(e.kind==='suburb'){
+      sub='In SA2 <b>'+esc(a.name)+'</b>'+(a.remoteness?' · '+esc(a.remoteness):'')+
+        (offshore?' · its ABS centre is offshore, so the nearest SA2 is used':'');
+    }else sub=(a.remoteness?esc(a.remoteness)+' · ':'')+a.localities.length+' suburb'+(a.localities.length===1?'':'s')+' centred here';
+    if(a.unscored){
+      resultEl.innerHTML='<div class="town-body"><h3>'+esc(place)+'</h3><div class="sub">'+sub+'</div>'+
+        '<p class="adri-what">ADRI 2 has no score for SA2 <b>'+esc(a.name)+'</b>. The SA2s it leaves unscored are mostly national parks, reserves, ports and industrial land, where few people live.</p>'+
+        also+'</div>';
+    }else{
+      const rk=rankIn[a.code]||{};
+      let below=0;while(below<nationalBelow.length&&nationalBelow[below]<a.score)below++;
+      const natPct=Math.round(100*below/nationalBelow.length);
+      resultEl.innerHTML='<div class="town-body"><h3>'+esc(place)+'</h3><div class="sub">'+sub+'</div>'+
+        '<div class="adri-score"><span class="num">'+a.score.toFixed(4)+'</span><span class="adri-class '+esc(a.cls)+'">'+esc(a.cls)+' resilience</span></div>'+
+        scale(a.score,data.bands)+
+        '<p class="adri-what '+esc(a.cls)+'">'+esc(CLASS_TEXT[a.cls]||'')+'</p>'+
+        '<div class="stat-grid">'+
+          '<div class="stat"><div class="num">'+(rk.rank?'#'+rk.rank:'—')+'</div><div class="lbl">of '+(rk.of||'?')+' SA2s in '+esc(a.state)+' (1 = most resilient)</div></div>'+
+          '<div class="stat"><div class="num">'+natPct+'%</div><div class="lbl">of Australia’s SA2s score lower</div></div>'+
+          '<div class="stat"><div class="num" style="font-size:1rem">'+esc(a.remoteness||'—')+'</div><div class="lbl">Remoteness</div></div>'+
+          '<div class="stat"><div class="num">'+a.localities.length+'</div><div class="lbl">suburb'+(a.localities.length===1?'':'s')+' centred in this SA2</div></div>'+
+        '</div>'+
+        (e.kind==='suburb'?'<div class="adri-also" style="margin-bottom:8px">The score is for the whole SA2. A suburb that spans several SA2s is shown by the one at its centre.</div>':'')+
+        also+'</div>';
+    }
+    resultEl.querySelectorAll('[data-sub]').forEach(el=>el.addEventListener('click',()=>{
+      const hit=entries.find(x=>x.kind==='suburb'&&x.raw===el.dataset.sub&&x.area===a);
+      if(hit){input.value=hit.label;show(hit);}
+    }));
+  }
+  function renderFoot(){
+    if(!footEl||!data)return;
+    const src=data.source||{};
+    const gen=data.generated?new Date(data.generated+'T00:00:00').toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):'';
+    footEl.innerHTML='Source: <b>Disaster Resilience Data Report – ADRI 2</b>, © Natural Hazards Research Australia'+(gen?' (generated '+gen+')':'')+
+      '. Citation, usage and reproduction as permitted on the <a href="'+ADRI_SITE+'" target="_blank" rel="noopener">ADRI site ↗</a>'+
+      (src.licence?' — '+esc(src.licence):'')+'. SA2 boundaries and suburb centres © Australian Bureau of Statistics (CC BY 4.0). '+
+      'Each suburb is placed in the SA2 that contains its centre. Open the <a href="'+ADRI_SITE+'" target="_blank" rel="noopener">ADRI map ↗</a> for coping and adaptive capacity and the themes behind each score.';
+  }
+
+  suggestEl.innerHTML=EXAMPLES.map(x=>'<span data-ex="'+esc(x)+'">'+esc(x)+'</span>').join('');
+  suggestEl.addEventListener('click',ev=>{const s=ev.target.closest('[data-ex]');if(s){input.value=s.dataset.ex;lookup(s.dataset.ex);}});
+  form.addEventListener('submit',ev=>{ev.preventDefault();lookup(input.value);});
+  input.addEventListener('input',updateNames);
+  input.addEventListener('focus',load,{once:true});
 })();
 </script>
 
