@@ -54,6 +54,23 @@ jobs:
       # per-datacentre cache, so a reader can hold an old page against a
       # current Worker. That is what the dashboard's mismatch warning is
       # about, and it was answered by guessing until now.
+      # Is the Worker starting the captures, and can its refresh buttons?
+      # GET only -- nothing here starts a run. The responses say whether a
+      # dispatch token is set (never anything about it) and GitHub's status
+      # for the Worker's recent dispatches.
+      - name: Capture dispatch and refresh buttons
+        run: |
+          base=https://drec-oncall-updates-site.lacey-wood.workers.dev
+          for path in /api/crons /api/capture /api/scrape; do
+            echo "--- GET $path"
+            curl -sS -m 25 -w "\n  -> HTTP %{http_code}\n" "$base$path" | head -c 3000 || true
+            echo
+          done
+          for f in outages rivers road-flooding; do
+            curl -sS -m 25 -o /tmp/$f.json "$base/data/$f.json" || true
+            node -e 'const f=process.argv[1];try{const j=JSON.parse(require("fs").readFileSync("/tmp/"+f+".json","utf8"));const t=j.capturedAt||j.builtAt;console.log("live /data/"+f+".json captured "+(t?Math.round((Date.now()-t)/60000)+" min ago ("+new Date(t).toISOString()+")":"(no time)"))}catch(e){console.log("live /data/"+f+".json unreadable: "+e.message)}' "$f"
+          done
+
       - name: What build is the served page on
         run: |
           set -e
