@@ -128,8 +128,11 @@ console.log('\n== the Worker starts the outage capture ==');
   ck('and every 2 hours overnight', nightTicks * periodMs === 120 * 60000, nightTicks);
   /* Only when there is something to capture for, and a credential to do it
      with -- and never in live mode, where the Worker fetches outages itself. */
-  ck('dispatch is gated on capture mode and the secret',
-    /!outageLiveFetch\(env\) && env && env\.GITHUB_DISPATCH_TOKEN && captureDue\(tick, nowMs\)/.test(code));
+  /* Either dispatch secret: with only SCRAPE_TOKEN set, the refresh
+     buttons worked while the cron never dispatched (December). */
+  ck('dispatch is gated on capture mode and a secret',
+    /!outageLiveFetch\(env\) && captureRefreshToken\(env\) && captureDue\(tick, nowMs\)/.test(code));
+  ck('either secret will do', /env\.GITHUB_DISPATCH_TOKEN \|\| env\.SCRAPE_TOKEN/.test(worker));
   ck('the token is a secret read from env, never a literal in the source',
     !/github_pat_[A-Za-z0-9_]{20,}/.test(worker) && !/ghp_[A-Za-z0-9]{20,}/.test(worker));
 }

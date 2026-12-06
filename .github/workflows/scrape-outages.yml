@@ -107,5 +107,6 @@ jobs:
           # and run 32 fetched every operator, wrote the snapshot, uploaded
           # its artifacts, committed -- and discarded all of it when the push
           # was rejected as a non-fast-forward.
+          # [skip ci]: read from the repository by the Worker, no rebuild needed.
           BRANCH="${{ github.ref_name }}" \
-            scripts/commit-data.sh "Update outage snapshot" data/
+            scripts/commit-data.sh "Update outage snapshot [skip ci]" data/

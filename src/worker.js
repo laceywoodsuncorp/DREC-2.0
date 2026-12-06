@@ -200,7 +200,7 @@ async function dispatchCapture(env, nowMs) {
     const res = await fetch(url, {
       method: 'POST',
       headers: {
-        Authorization: 'Bearer ' + env.GITHUB_DISPATCH_TOKEN,
+        Authorization: 'Bearer ' + captureRefreshToken(env),
         Accept: 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
         /* GitHub refuses API requests without a User-Agent. */
@@ -483,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-12-02-suncorp';
+const WORKER_BUILD = '2026-12-06-fresh-data';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -4241,6 +4241,61 @@ async function refreshOutageShard(shard) {
    figure captured three hours ago and one fetched a minute ago should not
    look alike on a screen people act on. */
 const SNAPSHOT_URL = 'https://assets.local/data/outages.json';
+
+/* ---------- captured data, without waiting for a deploy ----------
+   The captures commit data/outages.json, rivers.json and road-flooding.json
+   to the repository, and those files used to reach readers only as the
+   Worker's static assets -- that is, only when Cloudflare rebuilt the
+   Worker. From 4 December Cloudflare stopped building: every capture after
+   03:07 UTC was committed and none was deployed, and the dashboard showed
+   electricity and BOM data two days old while every capture "succeeded".
+
+   So the Worker reads the committed file itself. The repository is public,
+   and GitHub serves its raw files (cached about five minutes); the
+   deployed copy is read too, and whichever was captured later is served.
+   A capture now reaches the page within minutes, with or without a
+   deploy; if GitHub cannot be reached, the deployed copy still answers. */
+const FRESH_DATA_FILES = ['outages.json', 'rivers.json', 'road-flooding.json'];
+const FRESH_DATA_RAW_BASE = 'https://raw.githubusercontent.com/' + CAPTURE_DISPATCH.repo + '/' + CAPTURE_DISPATCH.ref + '/data/';
+const FRESH_DATA_MEMO_MS = 60000;
+const freshDataMemo = new WeakMap();
+/* capturedAt is the first key every capture writes, so this reads the head
+   of the file instead of parsing half a megabyte to compare two times. */
+export function capturedAtOf(text) {
+  const m = /"capturedAt"\s*:\s*(\d{10,})/.exec(String(text || '').slice(0, 400));
+  return m ? Number(m[1]) : 0;
+}
+async function fetchTextWithin(url, ms, init) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, Object.assign({ signal: ctrl.signal }, init || {}));
+    return res && res.ok ? await res.text() : null;
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+export async function readFreshData(name, env) {
+  if (FRESH_DATA_FILES.indexOf(name) === -1) return null;
+  let memo = env && freshDataMemo.get(env);
+  if (!memo && env) { memo = new Map(); freshDataMemo.set(env, memo); }
+  const hit = memo && memo.get(name);
+  if (hit && Date.now() - hit.at < FRESH_DATA_MEMO_MS) return hit.value;
+  const [repoText, deployText] = await Promise.all([
+    fetchTextWithin(FRESH_DATA_RAW_BASE + name, 8000, { cf: { cacheTtl: 60, cacheEverything: true } }),
+    (async () => {
+      try {
+        if (!env || !env.ASSETS) return null;
+        const res = await env.ASSETS.fetch(new Request('https://assets.local/data/' + name));
+        return res && res.ok ? await res.text() : null;
+      } catch (e) { return null; }
+    })()
+  ]);
+  const a = capturedAtOf(repoText), b = capturedAtOf(deployText);
+  const value = !a && !b ? null
+    : a > b ? { text: repoText, capturedAt: a, from: 'repository' }
+    : { text: deployText, capturedAt: b, from: 'deploy' };
+  if (memo) memo.set(name, { at: Date.now(), value });
+  return value;
+}
 /* Keyed on the binding rather than held in a module variable: the parse is
    worth caching for a minute, but a plain global would outlive whatever it
    was read from and hand one caller another's answer. */
@@ -4251,14 +4306,13 @@ async function readOutageSnapshot(env) {
   if (memo && Date.now() - memo.at < 60000) return memo.value;
   let value = null;
   try {
-    if (env && env.ASSETS) {
-      const res = await env.ASSETS.fetch(new Request(SNAPSHOT_URL));
-      if (res && res.ok) {
-        const parsed = await res.json();
-        /* capturedAt 0 is the placeholder committed with the workflow -- the
-           scraper has never run, which is not the same as an empty result. */
-        if (parsed && parsed.capturedAt) value = parsed;
-      }
+    /* The newer of the committed and the deployed copy -- see readFreshData. */
+    const fresh = await readFreshData('outages.json', env);
+    if (fresh) {
+      const parsed = JSON.parse(fresh.text);
+      /* capturedAt 0 is the placeholder committed with the workflow -- the
+         scraper has never run, which is not the same as an empty result. */
+      if (parsed && parsed.capturedAt) value = parsed;
     }
   } catch (e) { /* no snapshot is a normal state, not an error */ }
   if (env) snapshotMemo.set(env, { at: Date.now(), value });
@@ -4739,6 +4793,17 @@ async function handleApi(url, env, ctx, request) {
       : handleScrapeStatus(env);
   }
   if (url.pathname === '/api/capture') return handleCaptureRefresh(request, env);
+  /* The river and flooded-road snapshots, the newest copy (readFreshData).
+     The page reads these rather than the static files, which are only as
+     new as the last deploy. */
+  if (url.pathname.startsWith('/api/data/')) {
+    const name = url.pathname.slice('/api/data/'.length);
+    const fresh = FRESH_DATA_FILES.indexOf(name) !== -1 && name !== 'outages.json' ? await readFreshData(name, env) : null;
+    if (!fresh) return pageReply(404, { ok: false, error: 'No such data file, or none could be read.' });
+    return new Response(fresh.text, { status: 200, headers: {
+      'Content-Type': 'application/json', 'Cache-Control': 'no-store',
+      'X-Data-From': fresh.from, 'X-Captured-At': new Date(fresh.capturedAt).toISOString() } });
+  }
   /* What the cron has actually been doing in this datacentre. See
      recordCronFiring -- every other way of asking this measures the asker. */
   if (url.pathname === '/api/crons') {
@@ -4759,7 +4824,9 @@ async function handleApi(url, env, ctx, request) {
         const c = await readSharedCache(CAPTURE_DISPATCH_LOG_URL);
         let recent = null;
         if (c) { try { recent = await c.response.json(); } catch (e) { recent = null; } }
-        return { configured: !!(env && env.GITHUB_DISPATCH_TOKEN),
+        return { configured: !!captureRefreshToken(env),
+          /* Which secret is in use, by name -- never anything about it. */
+          token: env && env.GITHUB_DISPATCH_TOKEN ? 'GITHUB_DISPATCH_TOKEN' : env && env.SCRAPE_TOKEN ? 'SCRAPE_TOKEN' : null,
           everyMinutesDay: CAPTURE_DAY_EVERY_TICKS * CRON_PERIOD_MS / 60000,
           everyMinutesNight: CAPTURE_NIGHT_EVERY_TICKS * CRON_PERIOD_MS / 60000,
           recent };
@@ -4859,7 +4926,11 @@ export default {
 
     /* And this cron, which is reliable where GitHub's scheduler is not,
        starts that capture. Only in capture mode, only with the token. */
-    if (!outageLiveFetch(env) && env && env.GITHUB_DISPATCH_TOKEN && captureDue(tick, nowMs)) {
+    /* Either dispatch token. Only GITHUB_DISPATCH_TOKEN used to count, and
+       with only SCRAPE_TOKEN set (as on the live deployment, December) the
+       refresh buttons worked while this never ran -- leaving the capture to
+       GitHub's scheduler, which started 2 to 7 of its 35 runs a day. */
+    if (!outageLiveFetch(env) && captureRefreshToken(env) && captureDue(tick, nowMs)) {
       ctx.waitUntil(dispatchCapture(env, nowMs).catch(() => {}));
     }
 

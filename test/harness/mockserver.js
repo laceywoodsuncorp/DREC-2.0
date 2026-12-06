@@ -281,7 +281,7 @@ const server = http.createServer((req, res) => {
     if (u.searchParams.get('adri') === 'off') return send(404, 'not found', 'text/plain');
     return send(200, JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'adri.json'), 'utf8')));
   }
-  if (u.pathname === '/data/road-flooding.json') {
+  if (u.pathname === '/data/road-flooding.json' || u.pathname === '/api/data/road-flooding.json') {
     const sc = u.searchParams.get('roads');
     if (sc === 'off') return send(404, 'not found', 'text/plain');
     const snap = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'road-snapshot.json'), 'utf8'));
@@ -303,7 +303,7 @@ const server = http.createServer((req, res) => {
        rivers=quiet  nothing in flood, no warnings
        rivers=major  one gauge raised to major, to check the ordering
        rivers=off    the file is missing */
-  if (u.pathname === '/data/rivers.json') {
+  if (u.pathname === '/data/rivers.json' || u.pathname === '/api/data/rivers.json') {
     const sc = u.searchParams.get('rivers');
     if (sc === 'off') return send(404, 'not found', 'text/plain');
     const snap = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'rivers-snapshot.json'), 'utf8'));

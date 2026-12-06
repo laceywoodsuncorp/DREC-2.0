@@ -114,6 +114,9 @@ const readSharedCacheAge = async (key) => {
   if (!e) return Infinity;
   return (Date.now() - Number(e.headers['x-fetched-at'] || 0)) / 1000;
 };
+/* The committed snapshot is read from the repository as well as the
+   deployed copy (readFreshData). That is not a fetch to an operator. */
+const operatorFetches = () => fetchLog.filter((u) => !String(u).startsWith('https://raw.githubusercontent.com/'));
 const reset = () => { generation++; store.clear(); upstream = {}; fetchLog = [];
   workerModule.clearSharedSources(); };
 
@@ -589,7 +592,7 @@ console.log('\n== capture mode: the deployed default ==');
   fetchLog = [];
   const res = await hit('/api/outages/wa', capEnv(snapshot));
   const b = await res.json();
-  check('no fetch is made to any operator', fetchLog.length === 0, fetchLog);
+  check('no fetch is made to any operator', operatorFetches().length === 0, operatorFetches());
   check('the response says where it came from', res.headers.get('X-Outage-Source') === 'capture',
     res.headers.get('X-Outage-Source'));
   check('and carries the build', b.build && res.headers.get('X-Worker-Build') === b.build, b.build);
@@ -620,21 +623,21 @@ console.log('\n== capture mode: the deployed default ==');
   check('as is where it came from', aus && aus.origin === 'browser', aus && aus.origin);
   const cp = v.networks.find((n) => n.name === 'CitiPower');
   check('an operator missing from the capture says so', cp && !cp.ok && /Not in the latest capture/.test(cp.error || ''), cp);
-  check('still no fetch', fetchLog.length === 0, fetchLog);
+  check('still no fetch', operatorFetches().length === 0, operatorFetches());
 
   fetchLog = [];
   const none = await (await hit('/api/outages/nsw', capEnv(null))).json();
   check('with no capture published, the state says exactly that',
     /No outage capture has been published yet/.test(none.error || ''), none.error);
   check('every network reads as not reporting', none.networks.every((n) => !n.ok), none.networks);
-  check('and it still does not go and fetch', fetchLog.length === 0, fetchLog);
+  check('and it still does not go and fetch', operatorFetches().length === 0, operatorFetches());
 
   fetchLog = [];
   const agg = await (await hit('/api/outages', capEnv(snapshot))).json();
   check('the national route works from the capture', agg.outageSource === 'capture'
     && agg.states.length === 8 && agg.states.every((x) => x.outages === undefined), agg);
   check('WA is live in it', agg.liveStates.includes('WA'), agg.liveStates);
-  check('and it fetched nothing either', fetchLog.length === 0, fetchLog);
+  check('and it fetched nothing either', operatorFetches().length === 0, operatorFetches());
 
   /* The cron's odd tick used to run an outage shard -- up to ~450ms of CPU.
      In capture mode it must run news and nothing else. */

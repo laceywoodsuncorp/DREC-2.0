@@ -139,9 +139,13 @@ jobs:
           node scripts/capture-rivers.mjs || echo "river capture failed"
           wait || echo "road capture failed"
           cat roads.log
+      # "[skip ci]": the Worker reads this commit from the repository (see
+      # readFreshData in src/worker.js), so a capture no longer needs a
+      # Cloudflare rebuild to reach readers -- and 35 rebuilds a day of
+      # data alone is what this branch's build allowance went on.
       - name: Commit the snapshot
         if: steps.fresh.outputs.skip != '1'
         run: |
           BRANCH="${{ github.ref_name }}" \
-            scripts/commit-data.sh "Capture outage snapshot" data/outages.json \
+            scripts/commit-data.sh "Capture outage snapshot [skip ci]" data/outages.json \
               $(ls data/rivers.json data/road-flooding.json 2>/dev/null)
