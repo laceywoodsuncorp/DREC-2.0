@@ -1,15 +1,15 @@
 {
- "capturedAt": 1796589959440,
+ "capturedAt": 1796607475225,
  "states": {
   "nsw": {
    "state": "NSW",
    "name": "New South Wales",
-   "count": 283,
-   "customers": 13418,
-   "unplannedCount": 28,
-   "unplannedCustomers": 2695,
-   "plannedCount": 255,
-   "plannedCustomers": 10723,
+   "count": 288,
+   "customers": 15709,
+   "unplannedCount": 39,
+   "unplannedCustomers": 5114,
+   "plannedCount": 249,
+   "plannedCustomers": 10595,
    "networks": [
     {
      "name": "Ausgrid",
@@ -17,15 +17,40 @@
      "count": 11,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440
+     "capturedAt": 1796607475225
     },
     {
      "name": "Endeavour Energy",
      "ok": true,
-     "count": 228,
+     "count": 233,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440
+     "capturedAt": 1796607475225,
+     "sourceUrl": "https://data.endeavourenergy.com.au/api/explore/v2.1/catalog/datasets/outagecustomerlive/exports/geojson",
+     "columns": [
+      "street_name",
+      "start_date_time",
+      "postcode",
+      "outage_type",
+      "outage_cause_sub",
+      "outage_cause_main",
+      "incident_status",
+      "incident_id",
+      "longitude",
+      "latitude",
+      "est_restore_time",
+      "end_date_time",
+      "cityname",
+      "cause",
+      "customers_affected",
+      "uid",
+      "updated_at"
+     ],
+     "reported": {
+      "outages": 27,
+      "customers": 3079
+     },
+     "reportedAt": 1796607462853
     },
     {
      "name": "Essential Energy",
@@ -33,7 +58,7 @@
      "count": 44,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=essential-energy"
     }
@@ -140,6 +165,93 @@
     },
     {
      "network": "Endeavour Energy",
+     "id": "INC 1122144964",
+     "location": "MARAYLYA, GABLES, OAKVILLE, CATTAI, KENTHURST, PITT TOWN, SCHEYVILLE",
+     "towns": [
+      "MARAYLYA",
+      "GABLES",
+      "OAKVILLE",
+      "CATTAI",
+      "KENTHURST",
+      "PITT TOWN",
+      "SCHEYVILLE"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 702,
+     "start": "2026-12-07 00:19",
+     "startIso": "2026-12-07T00:19:00.000Z",
+     "restore": "2026-12-07 05:30",
+     "restoreIso": "2026-12-07T05:30:00.000Z",
+     "lon": 150.90842612016908,
+     "lat": -33.59783959971167,
+     "premises": 541
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144966",
+     "location": "MARAYLYA, OAKVILLE, VINEYARD, BOX HILL, MCGRATHS HILL, GABLES",
+     "towns": [
+      "MARAYLYA",
+      "OAKVILLE",
+      "VINEYARD",
+      "BOX HILL",
+      "MCGRATHS HILL",
+      "GABLES"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 647,
+     "start": "2026-12-07 00:20",
+     "startIso": "2026-12-07T00:20:00.000Z",
+     "restore": "2026-12-07 05:30",
+     "restoreIso": "2026-12-07T05:30:00.000Z",
+     "lon": 150.92217461951716,
+     "lat": -33.61977250032227,
+     "premises": 503
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144956",
+     "location": "GLENORIE",
+     "towns": [
+      "GLENORIE"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 482,
+     "start": "2026-12-07 00:07",
+     "startIso": "2026-12-07T00:07:00.000Z",
+     "restore": "2026-12-07 06:30",
+     "restoreIso": "2026-12-07T06:30:00.000Z",
+     "lon": 151.01251854035735,
+     "lat": -33.59702708970853,
+     "premises": 367
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144936",
+     "location": "YARRAMUNDI, CASTLEREAGH, GROSE VALE, AGNES BANKS, GROSE WOLD",
+     "towns": [
+      "YARRAMUNDI",
+      "CASTLEREAGH",
+      "GROSE VALE",
+      "AGNES BANKS",
+      "GROSE WOLD"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 427,
+     "start": "2026-12-06 23:38",
+     "startIso": "2026-12-06T23:38:00.000Z",
+     "restore": "2026-12-07 06:00",
+     "restoreIso": "2026-12-07T06:00:00.000Z",
+     "lon": 150.66224806958994,
+     "lat": -33.63263236986469,
+     "premises": 427
+    },
+    {
+     "network": "Endeavour Energy",
      "id": "SP 55002997",
      "location": "WOLLONGONG",
      "towns": [
@@ -152,8 +264,8 @@
      "startIso": "2026-12-20T21:00:00.000Z",
      "restore": "2026-12-21 04:00",
      "restoreIso": "2026-12-21T04:00:00.000Z",
-     "lon": 150.90056157982664,
-     "lat": -34.41881824969937,
+     "lon": 150.89863227020672,
+     "lat": -34.4189503401154,
      "premises": 326,
      "upcoming": true
     },
@@ -171,18 +283,18 @@
      "startIso": "2026-12-15T21:00:00.000Z",
      "restore": "2026-12-16 03:00",
      "restoreIso": "2026-12-16T03:00:00.000Z",
-     "lon": 151.01422672020018,
-     "lat": -33.838864290329475,
+     "lon": 151.01416318949668,
+     "lat": -33.83835139034452,
      "premises": 269,
      "upcoming": true
     },
     {
      "network": "Endeavour Energy",
      "id": "SP 55003121",
-     "location": "MINNAMURRA, KIAMA DOWNS",
+     "location": "KIAMA DOWNS, MINNAMURRA",
      "towns": [
-      "MINNAMURRA",
-      "KIAMA DOWNS"
+      "KIAMA DOWNS",
+      "MINNAMURRA"
      ],
      "cause": "Maintenance Work",
      "kind": "planned",
@@ -191,10 +303,30 @@
      "startIso": "2026-12-14T21:30:00.000Z",
      "restore": "2026-12-15 04:00",
      "restoreIso": "2026-12-15T04:00:00.000Z",
-     "lon": 150.85537311028776,
-     "lat": -34.63222400040984,
+     "lon": 150.85797797050614,
+     "lat": -34.63465765968674,
      "premises": 259,
      "upcoming": true
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144961",
+     "location": "SOUTH WINDSOR, WINDSOR, MULGRAVE",
+     "towns": [
+      "SOUTH WINDSOR",
+      "WINDSOR",
+      "MULGRAVE"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 239,
+     "start": "2026-12-07 00:17",
+     "startIso": "2026-12-07T00:17:00.000Z",
+     "restore": "2026-12-07 08:30",
+     "restoreIso": "2026-12-07T08:30:00.000Z",
+     "lon": 150.8162968395223,
+     "lat": -33.62018507036713,
+     "premises": 239
     },
     {
      "network": "Endeavour Energy",
@@ -210,8 +342,8 @@
      "startIso": "2026-12-12T21:30:00.000Z",
      "restore": "2026-12-13 04:30",
      "restoreIso": "2026-12-13T04:30:00.000Z",
-     "lon": 150.85200552987877,
-     "lat": -34.677214600218775,
+     "lon": 150.85337268971938,
+     "lat": -34.67515171971292,
      "premises": 228,
      "upcoming": true
     },
@@ -230,8 +362,8 @@
      "startIso": "2026-12-16T21:00:00.000Z",
      "restore": "2026-12-17 05:00",
      "restoreIso": "2026-12-17T05:00:00.000Z",
-     "lon": 150.82268723962702,
-     "lat": -33.7466325499296,
+     "lon": 150.82129772979994,
+     "lat": -33.74846804034088,
      "premises": 223,
      "upcoming": true
     },
@@ -249,8 +381,8 @@
      "startIso": "2026-12-16T21:00:00.000Z",
      "restore": "2026-12-17 06:00",
      "restoreIso": "2026-12-17T06:00:00.000Z",
-     "lon": 150.70861178022244,
-     "lat": -34.00873460020439,
+     "lon": 150.70759924977187,
+     "lat": -34.01439106027606,
      "premises": 218,
      "upcoming": true
     },
@@ -290,8 +422,8 @@
      "startIso": "2026-12-13T21:00:00.000Z",
      "restore": "2026-12-14 05:00",
      "restoreIso": "2026-12-14T05:00:00.000Z",
-     "lon": 150.89847250985704,
-     "lat": -33.7446038900031,
+     "lon": 150.8969826603348,
+     "lat": -33.7458340695818,
      "premises": 208,
      "upcoming": true
     },
@@ -309,19 +441,19 @@
      "startIso": "2026-12-08T21:00:00.000Z",
      "restore": "2026-12-09 05:00",
      "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 150.9738246503813,
-     "lat": -33.76297655044278,
+     "lon": 150.97645083958238,
+     "lat": -33.76718021007306,
      "premises": 190,
      "upcoming": true
     },
     {
      "network": "Endeavour Energy",
      "id": "SP 55003018",
-     "location": "EMERTON, WHALAN, TREGEAR",
+     "location": "TREGEAR, EMERTON, WHALAN",
      "towns": [
+      "TREGEAR",
       "EMERTON",
-      "WHALAN",
-      "TREGEAR"
+      "WHALAN"
      ],
      "cause": "Maintenance Work",
      "kind": "planned",
@@ -330,8 +462,8 @@
      "startIso": "2026-12-09T21:00:00.000Z",
      "restore": "2026-12-10 05:00",
      "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 150.80197482041305,
-     "lat": -33.75021708980136,
+     "lon": 150.79950285953163,
+     "lat": -33.751782299598894,
      "premises": 174,
      "upcoming": true
     },
@@ -349,8 +481,8 @@
      "startIso": "2026-12-09T20:30:00.000Z",
      "restore": "2026-12-10 04:00",
      "restoreIso": "2026-12-10T04:00:00.000Z",
-     "lon": 150.92913231954958,
-     "lat": -33.86811188970415,
+     "lon": 150.92865550989237,
+     "lat": -33.86944534035444,
      "premises": 174,
      "upcoming": true
     },
@@ -368,8 +500,8 @@
      "startIso": "2026-12-13T21:30:00.000Z",
      "restore": "2026-12-14 02:00",
      "restoreIso": "2026-12-14T02:00:00.000Z",
-     "lon": 150.47524679023812,
-     "lat": -35.329276679653766,
+     "lon": 150.47565193989112,
+     "lat": -35.32897886996559,
      "premises": 152,
      "upcoming": true
     },
@@ -395,24 +527,6 @@
     },
     {
      "network": "Endeavour Energy",
-     "id": "INC 1122144843",
-     "location": "KINGSWOOD",
-     "towns": [
-      "KINGSWOOD"
-     ],
-     "cause": "Defective equipment",
-     "kind": "unplanned",
-     "customers": 143,
-     "start": "2026-12-06 08:51",
-     "startIso": "2026-12-06T08:51:00.000Z",
-     "restore": "2026-12-06 13:30",
-     "restoreIso": "2026-12-06T13:30:00.000Z",
-     "lon": 150.73170004019323,
-     "lat": -33.76364374014478,
-     "premises": 143
-    },
-    {
-     "network": "Endeavour Energy",
      "id": "SP 55002730",
      "location": "BELLAMBI, CORRIMAL",
      "towns": [
@@ -426,8 +540,8 @@
      "startIso": "2026-12-14T21:00:00.000Z",
      "restore": "2026-12-15 04:00",
      "restoreIso": "2026-12-15T04:00:00.000Z",
-     "lon": 150.9089038697357,
-     "lat": -34.36436026034827,
+     "lon": 150.90867351976368,
+     "lat": -34.36510321963168,
      "premises": 130,
      "upcoming": true
     },
@@ -446,8 +560,8 @@
      "startIso": "2026-12-13T21:00:00.000Z",
      "restore": "2026-12-14 06:00",
      "restoreIso": "2026-12-14T06:00:00.000Z",
-     "lon": 150.74669793036458,
-     "lat": -33.607736800258,
+     "lon": 150.75065483030127,
+     "lat": -33.604761350040384,
      "premises": 126,
      "upcoming": true
     },
@@ -465,8 +579,8 @@
      "startIso": "2026-12-15T21:00:00.000Z",
      "restore": "2026-12-16 04:00",
      "restoreIso": "2026-12-16T04:00:00.000Z",
-     "lon": 150.93090027005633,
-     "lat": -33.63519959004788,
+     "lon": 150.93482227026965,
+     "lat": -33.638306230380664,
      "premises": 125,
      "upcoming": true
     },
@@ -484,8 +598,8 @@
      "startIso": "2026-12-16T21:00:00.000Z",
      "restore": "2026-12-17 05:00",
      "restoreIso": "2026-12-17T05:00:00.000Z",
-     "lon": 150.92642262045908,
-     "lat": -33.70179911988028,
+     "lon": 150.92840355026794,
+     "lat": -33.70284222001974,
      "premises": 124,
      "upcoming": true
     },
@@ -524,8 +638,8 @@
      "startIso": "2026-12-08T21:30:00.000Z",
      "restore": "2026-12-09 04:30",
      "restoreIso": "2026-12-09T04:30:00.000Z",
-     "lon": 150.60547215974853,
-     "lat": -34.85073769013201,
+     "lon": 150.60438383967465,
+     "lat": -34.85117638967535,
      "premises": 115,
      "upcoming": true
     },
@@ -543,8 +657,8 @@
      "startIso": "2026-12-13T21:00:00.000Z",
      "restore": "2026-12-14 06:00",
      "restoreIso": "2026-12-14T06:00:00.000Z",
-     "lon": 150.8917541901455,
-     "lat": -33.761650059724865,
+     "lon": 150.88835201014052,
+     "lat": -33.761852459743025,
      "premises": 112,
      "upcoming": true
     },
@@ -562,8 +676,8 @@
      "startIso": "2026-12-20T21:00:00.000Z",
      "restore": "2026-12-21 06:00",
      "restoreIso": "2026-12-21T06:00:00.000Z",
-     "lon": 151.00185999001127,
-     "lat": -33.728870829926215,
+     "lon": 151.00182689976438,
+     "lat": -33.727725789873354,
      "premises": 111,
      "upcoming": true
     },
@@ -581,28 +695,10 @@
      "startIso": "2026-12-16T21:00:00.000Z",
      "restore": "2026-12-17 06:00",
      "restoreIso": "2026-12-17T06:00:00.000Z",
-     "lon": 150.81542793011053,
-     "lat": -33.937179549606185,
+     "lon": 150.81592853014612,
+     "lat": -33.93792045027459,
      "premises": 111,
      "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "SP 55002756",
-     "location": "LEPPINGTON",
-     "towns": [
-      "LEPPINGTON"
-     ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
-     "customers": 110,
-     "start": "2026-12-06 20:30",
-     "startIso": "2026-12-06T20:30:00.000Z",
-     "restore": "2026-12-07 04:30",
-     "restoreIso": "2026-12-07T04:30:00.000Z",
-     "lon": 150.8000904595574,
-     "lat": -33.96367899993787,
-     "premises": 110
     },
     {
      "network": "Endeavour Energy",
@@ -618,8 +714,8 @@
      "startIso": "2026-12-08T21:00:00.000Z",
      "restore": "2026-12-09 04:00",
      "restoreIso": "2026-12-09T04:00:00.000Z",
-     "lon": 150.87454810004368,
-     "lat": -34.42364291007627,
+     "lon": 150.87495703021162,
+     "lat": -34.42296997960662,
      "premises": 109,
      "upcoming": true
     },
@@ -637,8 +733,8 @@
      "startIso": "2026-12-15T00:00:00.000Z",
      "restore": "2026-12-15 04:00",
      "restoreIso": "2026-12-15T04:00:00.000Z",
-     "lon": 150.74274326991969,
-     "lat": -34.05694936994875,
+     "lon": 150.74480337031267,
+     "lat": -34.05721067031436,
      "premises": 108,
      "upcoming": true
     },
@@ -676,8 +772,8 @@
      "startIso": "2026-12-14T21:30:00.000Z",
      "restore": "2026-12-15 02:30",
      "restoreIso": "2026-12-15T02:30:00.000Z",
-     "lon": 150.97525990952167,
-     "lat": -34.24461269024428,
+     "lon": 150.97655721004784,
+     "lat": -34.243133840426815,
      "premises": 104,
      "upcoming": true
     },
@@ -695,8 +791,8 @@
      "startIso": "2026-12-18T21:00:00.000Z",
      "restore": "2026-12-19 06:00",
      "restoreIso": "2026-12-19T06:00:00.000Z",
-     "lon": 150.84021111015684,
-     "lat": -34.066569679992185,
+     "lon": 150.83998742983127,
+     "lat": -34.06864317989625,
      "premises": 103,
      "upcoming": true
     },
@@ -714,8 +810,8 @@
      "startIso": "2026-12-20T21:00:00.000Z",
      "restore": "2026-12-21 06:00",
      "restoreIso": "2026-12-21T06:00:00.000Z",
-     "lon": 150.96416360983847,
-     "lat": -33.88529455993215,
+     "lon": 150.96400692946045,
+     "lat": -33.88423551002501,
      "premises": 100,
      "upcoming": true
     },
@@ -733,8 +829,8 @@
      "startIso": "2026-12-16T21:00:00.000Z",
      "restore": "2026-12-17 04:00",
      "restoreIso": "2026-12-17T04:00:00.000Z",
-     "lon": 150.8569299804233,
-     "lat": -34.434344279976706,
+     "lon": 150.85717952027775,
+     "lat": -34.43647386011353,
      "premises": 97,
      "upcoming": true
     },
@@ -790,8 +886,8 @@
      "startIso": "2026-12-15T21:00:00.000Z",
      "restore": "2026-12-16 05:00",
      "restoreIso": "2026-12-16T05:00:00.000Z",
-     "lon": 150.52588248018264,
-     "lat": -34.257632230139386,
+     "lon": 150.5281224402755,
+     "lat": -34.25793971036724,
      "premises": 94,
      "upcoming": true
     },
@@ -828,8 +924,8 @@
      "startIso": "2026-12-17T11:00:00.000Z",
      "restore": "2026-12-17 18:00",
      "restoreIso": "2026-12-17T18:00:00.000Z",
-     "lon": 150.86958686051818,
-     "lat": -34.57998969981864,
+     "lon": 150.8678319302307,
+     "lat": -34.58030952977757,
      "premises": 89,
      "upcoming": true
     },
@@ -850,8 +946,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 150.89486681949748,
      "lat": -33.73803568025599,
-     "premises": 87,
-     "upcoming": true
+     "premises": 87
     },
     {
      "network": "Endeavour Energy",
@@ -868,8 +963,8 @@
      "startIso": "2026-12-07T20:30:00.000Z",
      "restore": "2026-12-08 03:30",
      "restoreIso": "2026-12-08T03:30:00.000Z",
-     "lon": 150.89494774015475,
-     "lat": -33.76595594036227,
+     "lon": 150.89142874048147,
+     "lat": -33.76510987969686,
      "premises": 85,
      "upcoming": true
     },
@@ -887,8 +982,8 @@
      "startIso": "2026-12-19T21:00:00.000Z",
      "restore": "2026-12-20 05:30",
      "restoreIso": "2026-12-20T05:30:00.000Z",
-     "lon": 150.83097745005074,
-     "lat": -34.08824880025586,
+     "lon": 150.83204655981822,
+     "lat": -34.087593040408194,
      "premises": 84,
      "upcoming": true
     },
@@ -925,8 +1020,8 @@
      "startIso": "2026-12-07T22:00:00.000Z",
      "restore": "2026-12-08 04:30",
      "restoreIso": "2026-12-08T04:30:00.000Z",
-     "lon": 150.8381009004692,
-     "lat": -34.548364879973086,
+     "lon": 150.83778498969474,
+     "lat": -34.548993659824845,
      "premises": 81,
      "upcoming": true
     },
@@ -965,8 +1060,7 @@
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 150.92046178985314,
      "lat": -33.77460267962042,
-     "premises": 80,
-     "upcoming": true
+     "premises": 80
     },
     {
      "network": "Endeavour Energy",
@@ -982,8 +1076,8 @@
      "startIso": "2026-12-08T21:00:00.000Z",
      "restore": "2026-12-09 05:00",
      "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 150.95042235997636,
-     "lat": -33.707874320293655,
+     "lon": 150.95208633043032,
+     "lat": -33.71073529988178,
      "premises": 77,
      "upcoming": true
     },
@@ -1001,8 +1095,8 @@
      "startIso": "2026-12-07T21:00:00.000Z",
      "restore": "2026-12-08 01:00",
      "restoreIso": "2026-12-08T01:00:00.000Z",
-     "lon": 150.83640266023053,
-     "lat": -33.78175352965591,
+     "lon": 150.83946896971267,
+     "lat": -33.78195675036082,
      "premises": 74,
      "upcoming": true
     },
@@ -1039,8 +1133,8 @@
      "startIso": "2026-12-16T21:00:00.000Z",
      "restore": "2026-12-17 04:00",
      "restoreIso": "2026-12-17T04:00:00.000Z",
-     "lon": 150.8617363801231,
-     "lat": -34.01086853997534,
+     "lon": 150.86491493974953,
+     "lat": -34.00921139965401,
      "premises": 71,
      "upcoming": true
     },
@@ -1058,8 +1152,8 @@
      "startIso": "2026-12-08T21:00:00.000Z",
      "restore": "2026-12-09 05:00",
      "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 150.92414906954085,
-     "lat": -34.33249762998776,
+     "lon": 150.92450872964443,
+     "lat": -34.33143114989685,
      "premises": 71,
      "upcoming": true
     },
@@ -1097,8 +1191,8 @@
      "startIso": "2026-12-15T21:00:00.000Z",
      "restore": "2026-12-16 04:00",
      "restoreIso": "2026-12-16T04:00:00.000Z",
-     "lon": 150.36243167008348,
-     "lat": -33.70473325013028,
+     "lon": 150.3646378898718,
+     "lat": -33.7054519604285,
      "premises": 68,
      "upcoming": true
     },
@@ -1116,8 +1210,8 @@
      "startIso": "2026-12-07T21:30:00.000Z",
      "restore": "2026-12-08 05:00",
      "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 150.47179464033727,
-     "lat": -35.353514630277566,
+     "lon": 150.47078415952384,
+     "lat": -35.351244090319966,
      "premises": 68,
      "upcoming": true
     },
@@ -1135,8 +1229,27 @@
      "startIso": "2026-12-11T21:00:00.000Z",
      "restore": "2026-12-12 05:00",
      "restoreIso": "2026-12-12T05:00:00.000Z",
-     "lon": 151.0088436502443,
-     "lat": -33.60229366999184,
+     "lon": 151.01285523041958,
+     "lat": -33.59799319990668,
+     "premises": 66,
+     "upcoming": true
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "SP 2146030070",
+     "location": "GLENMORE PARK",
+     "towns": [
+      "GLENMORE PARK"
+     ],
+     "cause": "Maintenance Work",
+     "kind": "planned",
+     "customers": 66,
+     "start": "2026-12-07 05:00",
+     "startIso": "2026-12-07T05:00:00.000Z",
+     "restore": "2026-12-07 08:00",
+     "restoreIso": "2026-12-07T08:00:00.000Z",
+     "lon": 150.6904416303735,
+     "lat": -33.800215419948934,
      "premises": 66,
      "upcoming": true
     },
@@ -1173,8 +1286,8 @@
      "startIso": "2026-12-16T21:00:00.000Z",
      "restore": "2026-12-17 04:30",
      "restoreIso": "2026-12-17T04:30:00.000Z",
-     "lon": 150.74308311982765,
-     "lat": -33.64962380973755,
+     "lon": 150.73715355005126,
+     "lat": -33.648566310087986,
      "premises": 60,
      "upcoming": true
     },
@@ -1193,8 +1306,8 @@
      "startIso": "2026-12-17T21:00:00.000Z",
      "restore": "2026-12-18 05:00",
      "restoreIso": "2026-12-18T05:00:00.000Z",
-     "lon": 150.9175291795848,
-     "lat": -33.85486167017046,
+     "lon": 150.91787092961656,
+     "lat": -33.856459149631405,
      "premises": 56,
      "upcoming": true
     },
@@ -1212,8 +1325,8 @@
      "startIso": "2026-12-08T22:00:00.000Z",
      "restore": "2026-12-09 04:30",
      "restoreIso": "2026-12-09T04:30:00.000Z",
-     "lon": 150.296629539628,
-     "lat": -33.63549056010391,
+     "lon": 150.29783050946943,
+     "lat": -33.634147709749456,
      "premises": 54,
      "upcoming": true
     },
@@ -1239,10 +1352,10 @@
     {
      "network": "Endeavour Energy",
      "id": "SP 55002720",
-     "location": "JOADJA, HIGH RANGE",
+     "location": "HIGH RANGE, JOADJA",
      "towns": [
-      "JOADJA",
-      "HIGH RANGE"
+      "HIGH RANGE",
+      "JOADJA"
      ],
      "cause": "Maintenance Work",
      "kind": "planned",
@@ -1251,8 +1364,8 @@
      "startIso": "2026-12-13T21:00:00.000Z",
      "restore": "2026-12-14 05:00",
      "restoreIso": "2026-12-14T05:00:00.000Z",
-     "lon": 150.24321308992216,
-     "lat": -34.439092659570356,
+     "lon": 150.21008927013554,
+     "lat": -34.4196869599342,
      "premises": 52,
      "upcoming": true
     },
@@ -1289,8 +1402,8 @@
      "startIso": "2026-12-07T21:30:00.000Z",
      "restore": "2026-12-08 01:30",
      "restoreIso": "2026-12-08T01:30:00.000Z",
-     "lon": 150.6048801498998,
-     "lat": -34.843176629627436,
+     "lon": 150.60504254025466,
+     "lat": -34.84296497008748,
      "premises": 48,
      "upcoming": true
     },
@@ -1308,20 +1421,20 @@
      "startIso": "2026-12-17T20:30:00.000Z",
      "restore": "2026-12-18 03:30",
      "restoreIso": "2026-12-18T03:30:00.000Z",
-     "lon": 150.98223865034547,
-     "lat": -33.79246020975056,
+     "lon": 150.98134105023217,
+     "lat": -33.79150374998807,
      "premises": 47,
      "upcoming": true
     },
     {
      "network": "Endeavour Energy",
      "id": "SP 55002989",
-     "location": "PYANGLE, LUE, MONIVAE, CAMBOON",
+     "location": "PYANGLE, LUE, CAMBOON, MONIVAE",
      "towns": [
       "PYANGLE",
       "LUE",
-      "MONIVAE",
-      "CAMBOON"
+      "CAMBOON",
+      "MONIVAE"
      ],
      "cause": "Maintenance Work",
      "kind": "planned",
@@ -1406,8 +1519,8 @@
      "startIso": "2026-12-09T21:00:00.000Z",
      "restore": "2026-12-10 01:00",
      "restoreIso": "2026-12-10T01:00:00.000Z",
-     "lon": 150.72044074008073,
-     "lat": -33.706647489986004,
+     "lon": 150.7174578304201,
+     "lat": -33.70565218984475,
      "premises": 45,
      "upcoming": true
     },
@@ -1463,8 +1576,8 @@
      "startIso": "2026-12-08T21:00:00.000Z",
      "restore": "2026-12-09 05:00",
      "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 150.49633102038925,
-     "lat": -34.418173139793886,
+     "lon": 150.49847280015328,
+     "lat": -34.41803183020789,
      "premises": 43,
      "upcoming": true
     },
@@ -1527,25 +1640,6 @@
     },
     {
      "network": "Endeavour Energy",
-     "id": "SP 2133024323",
-     "location": "CASTLE HILL",
-     "towns": [
-      "CASTLE HILL"
-     ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
-     "customers": 38,
-     "start": "2026-12-14 21:30",
-     "startIso": "2026-12-14T21:30:00.000Z",
-     "restore": "2026-12-15 06:30",
-     "restoreIso": "2026-12-15T06:30:00.000Z",
-     "lon": 150.99278823950925,
-     "lat": -33.731638620155955,
-     "premises": 38,
-     "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
      "id": "SP 55003035",
      "location": "PICTON",
      "towns": [
@@ -1565,11 +1659,30 @@
     },
     {
      "network": "Endeavour Energy",
-     "id": "SP 55002583",
-     "location": "REGENTVILLE, MULGOA",
+     "id": "SP 2133024323",
+     "location": "CASTLE HILL",
      "towns": [
-      "REGENTVILLE",
-      "MULGOA"
+      "CASTLE HILL"
+     ],
+     "cause": "Maintenance Work",
+     "kind": "planned",
+     "customers": 37,
+     "start": "2026-12-14 21:30",
+     "startIso": "2026-12-14T21:30:00.000Z",
+     "restore": "2026-12-15 06:30",
+     "restoreIso": "2026-12-15T06:30:00.000Z",
+     "lon": 150.99278823950925,
+     "lat": -33.731638620155955,
+     "premises": 37,
+     "upcoming": true
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "SP 55002583",
+     "location": "MULGOA, REGENTVILLE",
+     "towns": [
+      "MULGOA",
+      "REGENTVILLE"
      ],
      "cause": "Maintenance Work",
      "kind": "planned",
@@ -1578,8 +1691,8 @@
      "startIso": "2026-12-13T21:00:00.000Z",
      "restore": "2026-12-14 05:00",
      "restoreIso": "2026-12-14T05:00:00.000Z",
-     "lon": 150.6609408396726,
-     "lat": -33.774230119950566,
+     "lon": 150.65843182035584,
+     "lat": -33.774704240256696,
      "premises": 35,
      "upcoming": true
     },
@@ -1597,29 +1710,28 @@
      "startIso": "2026-12-10T21:00:00.000Z",
      "restore": "2026-12-11 01:00",
      "restoreIso": "2026-12-11T01:00:00.000Z",
-     "lon": 150.74046980034504,
-     "lat": -33.60162185008876,
+     "lon": 150.74067584021483,
+     "lat": -33.60153620002739,
      "premises": 35,
      "upcoming": true
     },
     {
      "network": "Endeavour Energy",
-     "id": "SP 2133024623",
-     "location": "KEMPS CREEK",
+     "id": "INC 1122144986",
+     "location": "WINMALEE",
      "towns": [
-      "KEMPS CREEK"
+      "WINMALEE"
      ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
+     "cause": "None",
+     "kind": "unplanned",
      "customers": 35,
-     "start": "2026-12-08 21:00",
-     "startIso": "2026-12-08T21:00:00.000Z",
-     "restore": "2026-12-09 06:00",
-     "restoreIso": "2026-12-09T06:00:00.000Z",
-     "lon": 150.78198610044507,
-     "lat": -33.89692815988463,
-     "premises": 35,
-     "upcoming": true
+     "start": "2026-12-07 00:43",
+     "startIso": "2026-12-07T00:43:00.000Z",
+     "restore": "2026-12-07 04:00",
+     "restoreIso": "2026-12-07T04:00:00.000Z",
+     "lon": 150.6077374098044,
+     "lat": -33.67548939009042,
+     "premises": 35
     },
     {
      "network": "Endeavour Energy",
@@ -1636,8 +1748,8 @@
      "startIso": "2026-12-14T21:00:00.000Z",
      "restore": "2026-12-15 01:00",
      "restoreIso": "2026-12-15T01:00:00.000Z",
-     "lon": 150.7551152699349,
-     "lat": -33.56402773021755,
+     "lon": 150.7545158105285,
+     "lat": -33.564134589622434,
      "premises": 34,
      "upcoming": true
     },
@@ -1701,12 +1813,12 @@
     {
      "network": "Endeavour Energy",
      "id": "SP 55003257",
-     "location": "RYLSTONE, DABEE, NULLO MOUNTAIN, OLINDA, KELGOOLA",
+     "location": "RYLSTONE, OLINDA, DABEE, NULLO MOUNTAIN, KELGOOLA",
      "towns": [
       "RYLSTONE",
+      "OLINDA",
       "DABEE",
       "NULLO MOUNTAIN",
-      "OLINDA",
       "KELGOOLA"
      ],
      "cause": "Maintenance Work",
@@ -1754,8 +1866,8 @@
      "startIso": "2026-12-12T21:00:00.000Z",
      "restore": "2026-12-13 05:00",
      "restoreIso": "2026-12-13T05:00:00.000Z",
-     "lon": 150.6115537199918,
-     "lat": -34.85179877978108,
+     "lon": 150.6109010396834,
+     "lat": -34.852929510412615,
      "premises": 31,
      "upcoming": true
     },
@@ -1773,8 +1885,8 @@
      "startIso": "2026-12-10T20:00:00.000Z",
      "restore": "2026-12-11 00:00",
      "restoreIso": "2026-12-11T00:00:00.000Z",
-     "lon": 150.91529442005154,
-     "lat": -33.8554467196376,
+     "lon": 150.9151456004015,
+     "lat": -33.85484303019389,
      "premises": 31,
      "upcoming": true
     },
@@ -1799,6 +1911,44 @@
     },
     {
      "network": "Endeavour Energy",
+     "id": "SP 55002764",
+     "location": "AUSTRAL",
+     "towns": [
+      "AUSTRAL"
+     ],
+     "cause": "Maintenance Work",
+     "kind": "planned",
+     "customers": 30,
+     "start": "2026-12-07 20:30",
+     "startIso": "2026-12-07T20:30:00.000Z",
+     "restore": "2026-12-08 05:00",
+     "restoreIso": "2026-12-08T05:00:00.000Z",
+     "lon": 150.80894163025263,
+     "lat": -33.91039460028314,
+     "premises": 30,
+     "upcoming": true
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144940",
+     "location": "RYDALMERE, DUNDAS",
+     "towns": [
+      "RYDALMERE",
+      "DUNDAS"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 30,
+     "start": "2026-12-06 23:41",
+     "startIso": "2026-12-06T23:41:00.000Z",
+     "restore": "2026-12-07 04:00",
+     "restoreIso": "2026-12-07T04:00:00.000Z",
+     "lon": 151.04289499046587,
+     "lat": -33.80606154042716,
+     "premises": 30
+    },
+    {
+     "network": "Endeavour Energy",
      "id": "SP 55002858",
      "location": "MEADOW FLAT, MOUNT LAMBIE",
      "towns": [
@@ -1812,10 +1962,9 @@
      "startIso": "2026-12-06T21:30:00.000Z",
      "restore": "2026-12-07 03:30",
      "restoreIso": "2026-12-07T03:30:00.000Z",
-     "lon": 149.92329567023123,
-     "lat": -33.46677043964888,
-     "premises": 30,
-     "upcoming": true
+     "lon": 149.95304092973012,
+     "lat": -33.44863069032861,
+     "premises": 30
     },
     {
      "network": "Endeavour Energy",
@@ -1832,8 +1981,8 @@
      "startIso": "2026-12-20T21:30:00.000Z",
      "restore": "2026-12-21 05:00",
      "restoreIso": "2026-12-21T05:00:00.000Z",
-     "lon": 150.6288265902041,
-     "lat": -34.87287305032616,
+     "lon": 150.63057055027147,
+     "lat": -34.866745910227564,
      "premises": 29,
      "upcoming": true
     },
@@ -1852,8 +2001,8 @@
      "startIso": "2026-12-10T21:00:00.000Z",
      "restore": "2026-12-11 04:00",
      "restoreIso": "2026-12-11T04:00:00.000Z",
-     "lon": 150.6950265504568,
-     "lat": -34.09592789030672,
+     "lon": 150.69495357983467,
+     "lat": -34.094726409687006,
      "premises": 29,
      "upcoming": true
     },
@@ -1892,8 +2041,8 @@
      "startIso": "2026-12-07T21:00:00.000Z",
      "restore": "2026-12-08 02:30",
      "restoreIso": "2026-12-08T02:30:00.000Z",
-     "lon": 150.45066154047757,
-     "lat": -33.72701516992293,
+     "lon": 150.4507862795446,
+     "lat": -33.72642369971467,
      "premises": 29,
      "upcoming": true
     },
@@ -1912,27 +2061,8 @@
      "startIso": "2026-12-10T11:00:00.000Z",
      "restore": "2026-12-10 18:00",
      "restoreIso": "2026-12-10T18:00:00.000Z",
-     "lon": 150.84548910971176,
-     "lat": -34.452864799703356,
-     "premises": 28,
-     "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "SP 55002764",
-     "location": "AUSTRAL",
-     "towns": [
-      "AUSTRAL"
-     ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
-     "customers": 28,
-     "start": "2026-12-07 20:30",
-     "startIso": "2026-12-07T20:30:00.000Z",
-     "restore": "2026-12-08 05:00",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 150.80917229988844,
-     "lat": -33.9101545102166,
+     "lon": 150.8469984495479,
+     "lat": -34.452660910242685,
      "premises": 28,
      "upcoming": true
     },
@@ -1950,8 +2080,8 @@
      "startIso": "2026-12-16T21:00:00.000Z",
      "restore": "2026-12-17 04:00",
      "restoreIso": "2026-12-17T04:00:00.000Z",
-     "lon": 150.86092962964517,
-     "lat": -34.071008400183445,
+     "lon": 150.86096596047963,
+     "lat": -34.06956526966518,
      "premises": 26,
      "upcoming": true
     },
@@ -1988,8 +2118,8 @@
      "startIso": "2026-12-12T21:00:00.000Z",
      "restore": "2026-12-13 03:00",
      "restoreIso": "2026-12-13T03:00:00.000Z",
-     "lon": 150.98061017985984,
-     "lat": -34.19489028029445,
+     "lon": 150.9814239601604,
+     "lat": -34.19284882041663,
      "premises": 26,
      "upcoming": true
     },
@@ -2015,10 +2145,10 @@
     {
      "network": "Endeavour Energy",
      "id": "SP 55002547",
-     "location": "BERRY, JASPERS BRUSH",
+     "location": "JASPERS BRUSH, BERRY",
      "towns": [
-      "BERRY",
-      "JASPERS BRUSH"
+      "JASPERS BRUSH",
+      "BERRY"
      ],
      "cause": "Maintenance Work",
      "kind": "planned",
@@ -2027,8 +2157,8 @@
      "startIso": "2026-12-12T21:30:00.000Z",
      "restore": "2026-12-13 04:30",
      "restoreIso": "2026-12-13T04:30:00.000Z",
-     "lon": 150.6806117305379,
-     "lat": -34.78977009984462,
+     "lon": 150.67157624012492,
+     "lat": -34.80177695989865,
      "premises": 25,
      "upcoming": true
     },
@@ -2046,8 +2176,8 @@
      "startIso": "2026-12-08T21:00:00.000Z",
      "restore": "2026-12-09 01:00",
      "restoreIso": "2026-12-09T01:00:00.000Z",
-     "lon": 150.8217499102046,
-     "lat": -34.450359069937065,
+     "lon": 150.82283253049545,
+     "lat": -34.45040027995971,
      "premises": 25,
      "upcoming": true
     },
@@ -2065,8 +2195,8 @@
      "startIso": "2026-12-15T21:00:00.000Z",
      "restore": "2026-12-16 06:00",
      "restoreIso": "2026-12-16T06:00:00.000Z",
-     "lon": 150.81731588984192,
-     "lat": -33.49072600998614,
+     "lon": 150.82223549051457,
+     "lat": -33.49268749001495,
      "premises": 24,
      "upcoming": true
     },
@@ -2084,8 +2214,8 @@
      "startIso": "2026-12-09T01:00:00.000Z",
      "restore": "2026-12-09 05:00",
      "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 150.87496713029762,
-     "lat": -34.490693960117774,
+     "lon": 150.8747632996936,
+     "lat": -34.491032489830246,
      "premises": 24,
      "upcoming": true
     },
@@ -2105,25 +2235,6 @@
      "restoreIso": "2026-12-09T06:00:00.000Z",
      "lon": 150.7934088104411,
      "lat": -34.12077792009315,
-     "premises": 24,
-     "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "SP 55002661",
-     "location": "EMU PLAINS",
-     "towns": [
-      "EMU PLAINS"
-     ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
-     "customers": 24,
-     "start": "2026-12-07 21:00",
-     "startIso": "2026-12-07T21:00:00.000Z",
-     "restore": "2026-12-08 04:00",
-     "restoreIso": "2026-12-08T04:00:00.000Z",
-     "lon": 150.66830122035182,
-     "lat": -33.74916581007373,
      "premises": 24,
      "upcoming": true
     },
@@ -2201,8 +2312,8 @@
      "startIso": "2026-12-08T02:30:00.000Z",
      "restore": "2026-12-08 06:30",
      "restoreIso": "2026-12-08T06:30:00.000Z",
-     "lon": 150.66343244019018,
-     "lat": -34.76182379004007,
+     "lon": 150.65367609008248,
+     "lat": -34.765734110185996,
      "premises": 21,
      "upcoming": true
     },
@@ -2220,8 +2331,8 @@
      "startIso": "2026-12-07T21:00:00.000Z",
      "restore": "2026-12-08 05:30",
      "restoreIso": "2026-12-08T05:30:00.000Z",
-     "lon": 150.56823600980368,
-     "lat": -34.829838100313374,
+     "lon": 150.5672835496806,
+     "lat": -34.829723190216576,
      "premises": 21,
      "upcoming": true
     },
@@ -2242,8 +2353,7 @@
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 150.83933049968607,
      "lat": -33.92228546981819,
-     "premises": 21,
-     "upcoming": true
+     "premises": 21
     },
     {
      "network": "Endeavour Energy",
@@ -2355,8 +2465,8 @@
      "startIso": "2026-12-14T21:00:00.000Z",
      "restore": "2026-12-15 06:00",
      "restoreIso": "2026-12-15T06:00:00.000Z",
-     "lon": 150.84556297976368,
-     "lat": -33.962071940432914,
+     "lon": 150.84591076966137,
+     "lat": -33.96099904991971,
      "premises": 18,
      "upcoming": true
     },
@@ -2492,18 +2602,18 @@
      "startIso": "2026-12-08T21:00:00.000Z",
      "restore": "2026-12-09 04:00",
      "restoreIso": "2026-12-09T04:00:00.000Z",
-     "lon": 150.6337062404003,
-     "lat": -34.000064329949325,
+     "lon": 150.63853533030047,
+     "lat": -34.001916049755096,
      "premises": 17,
      "upcoming": true
     },
     {
      "network": "Endeavour Energy",
      "id": "SP 55003073",
-     "location": "BERRY, BROUGHTON VILLAGE",
+     "location": "BROUGHTON VILLAGE, BERRY",
      "towns": [
-      "BERRY",
-      "BROUGHTON VILLAGE"
+      "BROUGHTON VILLAGE",
+      "BERRY"
      ],
      "cause": "Maintenance Work",
      "kind": "planned",
@@ -2512,8 +2622,8 @@
      "startIso": "2026-12-15T21:30:00.000Z",
      "restore": "2026-12-16 04:30",
      "restoreIso": "2026-12-16T04:30:00.000Z",
-     "lon": 150.75287954014937,
-     "lat": -34.75899517028556,
+     "lon": 150.74943893971212,
+     "lat": -34.757455309898894,
      "premises": 16,
      "upcoming": true
     },
@@ -2569,8 +2679,8 @@
      "startIso": "2026-12-20T21:00:00.000Z",
      "restore": "2026-12-21 05:00",
      "restoreIso": "2026-12-21T05:00:00.000Z",
-     "lon": 150.60393964962347,
-     "lat": -34.84568590971068,
+     "lon": 150.60409808032776,
+     "lat": -34.84621470005048,
      "premises": 15,
      "upcoming": true
     },
@@ -2626,8 +2736,8 @@
      "startIso": "2026-12-13T10:00:00.000Z",
      "restore": "2026-12-13 17:00",
      "restoreIso": "2026-12-13T17:00:00.000Z",
-     "lon": 150.91258401049436,
-     "lat": -33.837611919825385,
+     "lon": 150.90985199006516,
+     "lat": -33.83635980996363,
      "premises": 15,
      "upcoming": true
     },
@@ -2683,19 +2793,19 @@
      "startIso": "2026-12-10T23:00:00.000Z",
      "restore": "2026-12-11 00:00",
      "restoreIso": "2026-12-11T00:00:00.000Z",
-     "lon": 150.44611042023257,
-     "lat": -35.34255449974034,
+     "lon": 150.4475608498921,
+     "lat": -35.341713120012294,
      "premises": 14,
      "upcoming": true
     },
     {
      "network": "Endeavour Energy",
      "id": "SP 55003057",
-     "location": "LIDSDALE, MARRANGAROO, SPRINGVALE",
+     "location": "LIDSDALE, SPRINGVALE, MARRANGAROO",
      "towns": [
       "LIDSDALE",
-      "MARRANGAROO",
-      "SPRINGVALE"
+      "SPRINGVALE",
+      "MARRANGAROO"
      ],
      "cause": "Maintenance Work",
      "kind": "planned",
@@ -2723,27 +2833,8 @@
      "startIso": "2026-12-09T21:30:00.000Z",
      "restore": "2026-12-10 05:00",
      "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 150.400205020133,
-     "lat": -35.43999289992462,
-     "premises": 14,
-     "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "SP 55003093",
-     "location": "ALBION PARK",
-     "towns": [
-      "ALBION PARK"
-     ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
-     "customers": 14,
-     "start": "2026-12-06 22:00",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "2026-12-07 00:00",
-     "restoreIso": "2026-12-07T00:00:00.000Z",
-     "lon": 150.7744108504031,
-     "lat": -34.5939321403091,
+     "lon": 150.3995084799558,
+     "lat": -35.44111843962824,
      "premises": 14,
      "upcoming": true
     },
@@ -2781,8 +2872,8 @@
      "startIso": "2026-12-14T20:30:00.000Z",
      "restore": "2026-12-15 03:30",
      "restoreIso": "2026-12-15T03:30:00.000Z",
-     "lon": 150.72221765015888,
-     "lat": -33.935647130416285,
+     "lon": 150.72735919999977,
+     "lat": -33.9362516298522,
      "premises": 12,
      "upcoming": true
     },
@@ -2820,18 +2911,18 @@
      "startIso": "2026-12-07T21:30:00.000Z",
      "restore": "2026-12-08 03:30",
      "restoreIso": "2026-12-08T03:30:00.000Z",
-     "lon": 150.09610541009582,
-     "lat": -32.35516327956465,
+     "lon": 150.07586603029736,
+     "lat": -32.34642353963256,
      "premises": 12,
      "upcoming": true
     },
     {
      "network": "Endeavour Energy",
      "id": "SP 55003114",
-     "location": "FOXGROUND, TOOLIJOOA, WILLOW VALE, GERRINGONG, BROUGHTON VILLAGE",
+     "location": "TOOLIJOOA, FOXGROUND, WILLOW VALE, GERRINGONG, BROUGHTON VILLAGE",
      "towns": [
-      "FOXGROUND",
       "TOOLIJOOA",
+      "FOXGROUND",
       "WILLOW VALE",
       "GERRINGONG",
       "BROUGHTON VILLAGE"
@@ -2843,8 +2934,8 @@
      "startIso": "2026-12-17T21:30:00.000Z",
      "restore": "2026-12-18 04:30",
      "restoreIso": "2026-12-18T04:30:00.000Z",
-     "lon": 150.7735897996935,
-     "lat": -34.74190286034423,
+     "lon": 150.77852203024486,
+     "lat": -34.748543190009464,
      "premises": 11,
      "upcoming": true
     },
@@ -2901,8 +2992,8 @@
      "startIso": "2026-12-08T21:00:00.000Z",
      "restore": "2026-12-09 05:00",
      "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 149.97031441983572,
-     "lat": -32.85113471980912,
+     "lon": 149.9705694198515,
+     "lat": -32.84850440016863,
      "premises": 11,
      "upcoming": true
     },
@@ -2959,8 +3050,8 @@
      "startIso": "2026-12-15T21:00:00.000Z",
      "restore": "2026-12-16 05:00",
      "restoreIso": "2026-12-16T05:00:00.000Z",
-     "lon": 150.8016932903229,
-     "lat": -33.40772353012212,
+     "lon": 150.79608055954094,
+     "lat": -33.415130289722256,
      "premises": 10,
      "upcoming": true
     },
@@ -2978,8 +3069,8 @@
      "startIso": "2026-12-10T21:00:00.000Z",
      "restore": "2026-12-11 04:00",
      "restoreIso": "2026-12-11T04:00:00.000Z",
-     "lon": 149.8619561398921,
-     "lat": -33.004190439852636,
+     "lon": 149.85515921008297,
+     "lat": -32.98491209956021,
      "premises": 10,
      "upcoming": true
     },
@@ -2997,8 +3088,8 @@
      "startIso": "2026-12-07T21:00:00.000Z",
      "restore": "2026-12-08 05:00",
      "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 150.8718355803749,
-     "lat": -33.6386530103059,
+     "lon": 150.87224938992418,
+     "lat": -33.63911913038032,
      "premises": 10,
      "upcoming": true
     },
@@ -3016,8 +3107,8 @@
      "startIso": "2026-12-17T11:00:00.000Z",
      "restore": "2026-12-17 18:00",
      "restoreIso": "2026-12-17T18:00:00.000Z",
-     "lon": 151.03284453983449,
-     "lat": -33.810755449905024,
+     "lon": 151.03262459970546,
+     "lat": -33.81035438958225,
      "premises": 9,
      "upcoming": true
     },
@@ -3074,8 +3165,8 @@
      "startIso": "2026-12-10T21:30:00.000Z",
      "restore": "2026-12-11 04:30",
      "restoreIso": "2026-12-11T04:30:00.000Z",
-     "lon": 150.5658883997114,
-     "lat": -34.93360247018736,
+     "lon": 150.56002029016813,
+     "lat": -34.92143720004103,
      "premises": 9,
      "upcoming": true
     },
@@ -3093,8 +3184,8 @@
      "startIso": "2026-12-09T22:30:00.000Z",
      "restore": "2026-12-10 02:30",
      "restoreIso": "2026-12-10T02:30:00.000Z",
-     "lon": 150.9495130596086,
-     "lat": -33.684148520036715,
+     "lon": 150.94967213017907,
+     "lat": -33.68392388976606,
      "premises": 9,
      "upcoming": true
     },
@@ -3154,10 +3245,9 @@
      "startIso": "2026-12-06T21:00:00.000Z",
      "restore": "2026-12-07 04:00",
      "restoreIso": "2026-12-07T04:00:00.000Z",
-     "lon": 150.65937710978184,
-     "lat": -33.998925370184175,
-     "premises": 9,
-     "upcoming": true
+     "lon": 150.65625845946792,
+     "lat": -33.992810380175506,
+     "premises": 9
     },
     {
      "network": "Endeavour Energy",
@@ -3192,8 +3282,8 @@
      "startIso": "2026-12-15T21:00:00.000Z",
      "restore": "2026-12-16 06:00",
      "restoreIso": "2026-12-16T06:00:00.000Z",
-     "lon": 150.7874897497018,
-     "lat": -34.128535759895165,
+     "lon": 150.78930135955895,
+     "lat": -34.12619930997558,
      "premises": 8,
      "upcoming": true
     },
@@ -3251,8 +3341,8 @@
      "startIso": "2026-12-07T20:30:00.000Z",
      "restore": "2026-12-08 03:30",
      "restoreIso": "2026-12-08T03:30:00.000Z",
-     "lon": 150.69630310996828,
-     "lat": -33.93933798029862,
+     "lon": 150.6978244795958,
+     "lat": -33.939569439729894,
      "premises": 8,
      "upcoming": true
     },
@@ -3348,26 +3438,6 @@
      "restoreIso": "2026-12-07T02:30:00.000Z",
      "lon": 150.41242768041425,
      "lat": -34.566328699709324,
-     "premises": 7,
-     "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 1122144845",
-     "location": "CAMDEN, COBBITTY",
-     "towns": [
-      "CAMDEN",
-      "COBBITTY"
-     ],
-     "cause": "None",
-     "kind": "unplanned",
-     "customers": 7,
-     "start": "2026-12-06 08:57",
-     "startIso": "2026-12-06T08:57:00.000Z",
-     "restore": "2026-12-06 17:30",
-     "restoreIso": "2026-12-06T17:30:00.000Z",
-     "lon": 150.6930753600648,
-     "lat": -34.04055890957921,
      "premises": 7
     },
     {
@@ -3423,8 +3493,8 @@
      "startIso": "2026-12-16T20:30:00.000Z",
      "restore": "2026-12-17 03:30",
      "restoreIso": "2026-12-17T03:30:00.000Z",
-     "lon": 150.66203009042826,
-     "lat": -33.889558510337515,
+     "lon": 150.66376274013223,
+     "lat": -33.8881040295634,
      "premises": 6,
      "upcoming": true
     },
@@ -3527,24 +3597,6 @@
     },
     {
      "network": "Endeavour Energy",
-     "id": "SP 55002694",
-     "location": "CARNES HILL",
-     "towns": [
-      "CARNES HILL"
-     ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
-     "customers": 6,
-     "start": "2026-12-06 08:00",
-     "startIso": "2026-12-06T08:00:00.000Z",
-     "restore": "2026-12-06 09:00",
-     "restoreIso": "2026-12-06T09:00:00.000Z",
-     "lon": 150.8458458499007,
-     "lat": -33.936259980151895,
-     "premises": 6
-    },
-    {
-     "network": "Endeavour Energy",
      "id": "SP 55003544",
      "location": "MENANGLE",
      "towns": [
@@ -3557,8 +3609,8 @@
      "startIso": "2026-12-20T21:00:00.000Z",
      "restore": "2026-12-21 02:00",
      "restoreIso": "2026-12-21T02:00:00.000Z",
-     "lon": 150.74320871010184,
-     "lat": -34.13287359018786,
+     "lon": 150.7445057194624,
+     "lat": -34.13794039025652,
      "premises": 5,
      "upcoming": true
     },
@@ -3691,8 +3743,8 @@
      "startIso": "2026-12-19T21:00:00.000Z",
      "restore": "2026-12-20 06:00",
      "restoreIso": "2026-12-20T06:00:00.000Z",
-     "lon": 150.83022318996908,
-     "lat": -34.08866136007562,
+     "lon": 150.83187468017877,
+     "lat": -34.088446730065044,
      "premises": 4,
      "upcoming": true
     },
@@ -3771,25 +3823,6 @@
      "restoreIso": "2026-12-08T03:30:00.000Z",
      "lon": 150.99450795964623,
      "lat": -33.77348340961832,
-     "premises": 4,
-     "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "SP 55002668",
-     "location": "RYLSTONE",
-     "towns": [
-      "RYLSTONE"
-     ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
-     "customers": 4,
-     "start": "2026-12-06 21:30",
-     "startIso": "2026-12-06T21:30:00.000Z",
-     "restore": "2026-12-07 01:00",
-     "restoreIso": "2026-12-07T01:00:00.000Z",
-     "lon": 150.02203321956335,
-     "lat": -32.781531279929226,
      "premises": 4,
      "upcoming": true
     },
@@ -3891,6 +3924,25 @@
     },
     {
      "network": "Endeavour Energy",
+     "id": "INC 1122144941",
+     "location": "KURMOND, NORTH RICHMOND",
+     "towns": [
+      "KURMOND",
+      "NORTH RICHMOND"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 3,
+     "start": "2026-12-06 23:43",
+     "startIso": "2026-12-06T23:43:00.000Z",
+     "restore": "2026-12-07 03:00",
+     "restoreIso": "2026-12-07T03:00:00.000Z",
+     "lon": 150.7198216798536,
+     "lat": -33.55265662005628,
+     "premises": 3
+    },
+    {
+     "network": "Endeavour Energy",
      "id": "SP 55002340",
      "location": "EMU PLAINS",
      "towns": [
@@ -3960,8 +4012,8 @@
      "startIso": "2026-12-14T20:30:00.000Z",
      "restore": "2026-12-15 03:30",
      "restoreIso": "2026-12-15T03:30:00.000Z",
-     "lon": 150.97627307989265,
-     "lat": -33.805025389776745,
+     "lon": 150.974095719647,
+     "lat": -33.80464632985358,
      "premises": 2,
      "upcoming": true
     },
@@ -4078,43 +4130,6 @@
      "lat": -33.85169123968756,
      "premises": 2,
      "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "SP 2133024693",
-     "location": "LAKE HEIGHTS",
-     "towns": [
-      "LAKE HEIGHTS"
-     ],
-     "cause": "Maintenance Work",
-     "kind": "planned",
-     "customers": 2,
-     "start": "2026-12-06 21:00",
-     "startIso": "2026-12-06T21:00:00.000Z",
-     "restore": "2026-12-07 02:00",
-     "restoreIso": "2026-12-07T02:00:00.000Z",
-     "lon": 150.87194135031987,
-     "lat": -34.485302060404095,
-     "premises": 2,
-     "upcoming": true
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 1122144862",
-     "location": "WEROMBI",
-     "towns": [
-      "WEROMBI"
-     ],
-     "cause": "None",
-     "kind": "unplanned",
-     "customers": 2,
-     "start": "2026-12-06 12:06",
-     "startIso": "2026-12-06T12:06:00.000Z",
-     "restore": "2026-12-06 16:30",
-     "restoreIso": "2026-12-06T16:30:00.000Z",
-     "lon": 150.5924075905133,
-     "lat": -33.98016062033054,
-     "premises": 2
     },
     {
      "network": "Endeavour Energy",
@@ -4352,6 +4367,227 @@
     },
     {
      "network": "Endeavour Energy",
+     "id": "INC 1122144998",
+     "location": "KINGSWOOD",
+     "towns": [
+      "KINGSWOOD"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-07 01:03",
+     "startIso": "2026-12-07T01:03:00.000Z",
+     "restore": "2026-12-07 04:30",
+     "restoreIso": "2026-12-07T04:30:00.000Z",
+     "lon": 150.72056386988024,
+     "lat": -33.76656854020587
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144994",
+     "location": "GABLES",
+     "towns": [
+      "GABLES"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-07 01:00",
+     "startIso": "2026-12-07T01:00:00.000Z",
+     "restore": "2026-12-07 04:30",
+     "restoreIso": "2026-12-07T04:30:00.000Z",
+     "lon": 150.90559574016686,
+     "lat": -33.61511629031104
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144974",
+     "location": "GLENORIE",
+     "towns": [
+      "GLENORIE"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-07 00:31",
+     "startIso": "2026-12-07T00:31:00.000Z",
+     "restore": "2026-12-07 04:30",
+     "restoreIso": "2026-12-07T04:30:00.000Z",
+     "lon": 150.95335933989762,
+     "lat": -33.598459490145544
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144970",
+     "location": "LALOR PARK",
+     "towns": [
+      "LALOR PARK"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-07 00:28",
+     "startIso": "2026-12-07T00:28:00.000Z",
+     "restore": "2026-12-07 04:00",
+     "restoreIso": "2026-12-07T04:00:00.000Z",
+     "lon": 150.928151350341,
+     "lat": -33.755101439585424
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144967",
+     "location": "GIRRAWEEN",
+     "towns": [
+      "GIRRAWEEN"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-07 00:24",
+     "startIso": "2026-12-07T00:24:00.000Z",
+     "restore": "2026-12-07 04:30",
+     "restoreIso": "2026-12-07T04:30:00.000Z",
+     "lon": 150.94710013948085,
+     "lat": -33.80424065025958
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144965",
+     "location": "ERMINGTON",
+     "towns": [
+      "ERMINGTON"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-07 00:20",
+     "startIso": "2026-12-07T00:20:00.000Z",
+     "restore": "2026-12-07 04:30",
+     "restoreIso": "2026-12-07T04:30:00.000Z",
+     "lon": 151.05453583969486,
+     "lat": -33.82034791043029
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144923",
+     "location": "GANBENANG",
+     "towns": [
+      "GANBENANG"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-06 22:39",
+     "startIso": "2026-12-06T22:39:00.000Z",
+     "restore": "2026-12-07 02:00",
+     "restoreIso": "2026-12-07T02:00:00.000Z",
+     "lon": 150.1277663896274,
+     "lat": -33.66221707008541
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144919",
+     "location": "MARAYONG",
+     "towns": [
+      "MARAYONG"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-06 22:33",
+     "startIso": "2026-12-06T22:33:00.000Z",
+     "restore": "2026-12-07 02:00",
+     "restoreIso": "2026-12-07T02:00:00.000Z",
+     "lon": 150.89679645029761,
+     "lat": -33.7389600897763
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144918",
+     "location": "INGLEBURN",
+     "towns": [
+      "INGLEBURN"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-06 22:28",
+     "startIso": "2026-12-06T22:28:00.000Z",
+     "restore": "2026-12-07 02:30",
+     "restoreIso": "2026-12-07T02:30:00.000Z",
+     "lon": 150.88090512047825,
+     "lat": -34.01262191034755
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144912",
+     "location": "WENTWORTHVILLE",
+     "towns": [
+      "WENTWORTHVILLE"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-06 22:04",
+     "startIso": "2026-12-06T22:04:00.000Z",
+     "restore": "2026-12-07 01:30",
+     "restoreIso": "2026-12-07T01:30:00.000Z",
+     "lon": 150.96567867984086,
+     "lat": -33.80652200009811
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144902",
+     "location": "BLACKTOWN",
+     "towns": [
+      "BLACKTOWN"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-06 21:24",
+     "startIso": "2026-12-06T21:24:00.000Z",
+     "restore": "2026-12-07 01:00",
+     "restoreIso": "2026-12-07T01:00:00.000Z",
+     "lon": 150.91953351990713,
+     "lat": -33.7760225099087
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144901",
+     "location": "GREENDALE",
+     "towns": [
+      "GREENDALE"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-06 21:23",
+     "startIso": "2026-12-06T21:23:00.000Z",
+     "restore": "2026-12-07 01:00",
+     "restoreIso": "2026-12-07T01:00:00.000Z",
+     "lon": 150.65248436034665,
+     "lat": -33.93199171039796
+    },
+    {
+     "network": "Endeavour Energy",
+     "id": "INC 1122144894",
+     "location": "COBBITTY",
+     "towns": [
+      "COBBITTY"
+     ],
+     "cause": "None",
+     "kind": "unplanned",
+     "customers": 1,
+     "start": "2026-12-06 21:07",
+     "startIso": "2026-12-06T21:07:00.000Z",
+     "restore": "2026-12-07 00:30",
+     "restoreIso": "2026-12-07T00:30:00.000Z",
+     "lon": 150.69555880974448,
+     "lat": -34.04029379995275
+    },
+    {
+     "network": "Endeavour Energy",
      "id": "SP 55002673",
      "location": "BOX HILL",
      "towns": [
@@ -4365,144 +4601,24 @@
      "restore": "2026-12-07 06:00",
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 150.90578026960196,
-     "lat": -33.66513319027992,
-     "upcoming": true
+     "lat": -33.66513319027992
     },
     {
      "network": "Endeavour Energy",
-     "id": "INC 1122144865",
-     "location": "LIVERPOOL",
+     "id": "INC 1122144884",
+     "location": "GRANVILLE",
      "towns": [
-      "LIVERPOOL"
+      "GRANVILLE"
      ],
      "cause": "None",
      "kind": "unplanned",
      "customers": 1,
-     "start": "2026-12-06 13:11",
-     "startIso": "2026-12-06T13:11:00.000Z",
-     "restore": "2026-12-06 20:30",
-     "restoreIso": "2026-12-06T20:30:00.000Z",
-     "lon": 150.9199408895306,
-     "lat": -33.92809648040035
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 1122144853",
-     "location": "ST CLAIR",
-     "towns": [
-      "ST CLAIR"
-     ],
-     "cause": "None",
-     "kind": "unplanned",
-     "customers": 1,
-     "start": "2026-12-06 10:50",
-     "startIso": "2026-12-06T10:50:00.000Z",
-     "restore": "2026-12-06 20:30",
-     "restoreIso": "2026-12-06T20:30:00.000Z",
-     "lon": 150.78415812011616,
-     "lat": -33.79723519976018
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 1122144851",
-     "location": "PARRAMATTA",
-     "towns": [
-      "PARRAMATTA"
-     ],
-     "cause": "None",
-     "kind": "unplanned",
-     "customers": 1,
-     "start": "2026-12-06 10:36",
-     "startIso": "2026-12-06T10:36:00.000Z",
-     "restore": "2026-12-06 20:00",
-     "restoreIso": "2026-12-06T20:00:00.000Z",
-     "lon": 151.01819282993353,
-     "lat": -33.80921489964502
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 1122144839",
-     "location": "BLACKHEATH",
-     "towns": [
-      "BLACKHEATH"
-     ],
-     "cause": "Defective equipment",
-     "kind": "unplanned",
-     "customers": 1,
-     "start": "2026-12-06 08:31",
-     "startIso": "2026-12-06T08:31:00.000Z",
-     "restore": "2026-12-06 13:00",
-     "restoreIso": "2026-12-06T13:00:00.000Z",
-     "lon": 150.27062262968758,
-     "lat": -33.65018080000847
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 1122144835",
-     "location": "COBBITTY",
-     "towns": [
-      "COBBITTY"
-     ],
-     "cause": "None",
-     "kind": "unplanned",
-     "customers": 1,
-     "start": "2026-12-06 07:59",
-     "startIso": "2026-12-06T07:59:00.000Z",
-     "restore": "2026-12-06 17:00",
-     "restoreIso": "2026-12-06T17:00:00.000Z",
-     "lon": 150.6578639496859,
-     "lat": -33.97694067018154
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 1122144832",
-     "location": "BOX HILL",
-     "towns": [
-      "BOX HILL"
-     ],
-     "cause": "None",
-     "kind": "unplanned",
-     "customers": 1,
-     "start": "2026-12-06 07:17",
-     "startIso": "2026-12-06T07:17:00.000Z",
-     "restore": "2026-12-06 21:00",
-     "restoreIso": "2026-12-06T21:00:00.000Z",
-     "lon": 150.87850623973745,
-     "lat": -33.65186476014016
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 1122144829",
-     "location": "NORTH ST MARYS",
-     "towns": [
-      "NORTH ST MARYS"
-     ],
-     "cause": "None",
-     "kind": "unplanned",
-     "customers": 1,
-     "start": "2026-12-06 07:06",
-     "startIso": "2026-12-06T07:06:00.000Z",
-     "restore": "2026-12-06 20:30",
-     "restoreIso": "2026-12-06T20:30:00.000Z",
-     "lon": 150.78741102023713,
-     "lat": -33.75443729956527
-    },
-    {
-     "network": "Endeavour Energy",
-     "id": "INC 48028298",
-     "location": "WOONONA",
-     "towns": [
-      "WOONONA"
-     ],
-     "cause": "None",
-     "kind": "unplanned",
-     "customers": 1,
-     "start": "2026-12-02 02:55",
-     "startIso": "2026-12-02T02:55:00.000Z",
-     "restore": "2026-12-06 11:30",
-     "restoreIso": "2026-12-06T11:30:00.000Z",
-     "lon": 150.90610528007122,
-     "lat": -34.346594399695384
+     "start": "2026-12-06 19:52",
+     "startIso": "2026-12-06T19:52:00.000Z",
+     "restore": "2026-12-06 23:30",
+     "restoreIso": "2026-12-06T23:30:00.000Z",
+     "lon": 151.01131756045706,
+     "lat": -33.83322914958692
     },
     {
      "network": "Essential Energy",
@@ -4547,8 +4663,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 150.61395,
      "lat": -28.37351,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4588,8 +4703,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 149.44161,
      "lat": -30.22722,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4607,8 +4721,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 153.25391,
      "lat": -28.35437,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4625,8 +4738,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 146.07981,
      "lat": -34.27186,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4643,8 +4755,7 @@
      "restoreIso": "2026-12-06T22:00:00.000Z",
      "lon": 153.52013,
      "lat": -28.20191,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4698,8 +4809,7 @@
      "restoreIso": "2026-12-07T00:00:00.000Z",
      "lon": 152.50696,
      "lat": -32.05258,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4717,8 +4827,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 147.35013,
      "lat": -35.13195,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4735,8 +4844,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 148.0696,
      "lat": -35.31152,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4757,8 +4865,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 148.70598,
      "lat": -30.87229,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4777,8 +4884,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 149.91878,
      "lat": -31.24259,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4814,8 +4920,7 @@
      "restoreIso": "2026-12-07T02:00:00.000Z",
      "lon": 146.99715,
      "lat": -36.05641,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4832,8 +4937,7 @@
      "restoreIso": "2026-12-07T04:45:00.000Z",
      "lon": 144.98538,
      "lat": -35.85386,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4850,8 +4954,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 151.99508,
      "lat": -29.04386,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4868,8 +4971,7 @@
      "restoreIso": "2026-12-07T01:00:00.000Z",
      "lon": 149.39364,
      "lat": -34.31845,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4888,8 +4990,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 146.84288,
      "lat": -31.78515,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4924,8 +5025,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 149.88716,
      "lat": -31.02833,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4944,8 +5044,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 149.5768,
      "lat": -35.75587,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4963,8 +5062,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 144.99395,
      "lat": -29.15269,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4981,8 +5079,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 153.3494,
      "lat": -28.90597,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -4999,8 +5096,7 @@
      "restoreIso": "2026-12-07T00:30:00.000Z",
      "lon": 145.71271,
      "lat": -33.97514,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5017,8 +5113,7 @@
      "restoreIso": "2026-12-07T05:30:00.000Z",
      "lon": 151.01172,
      "lat": -30.92536,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5038,8 +5133,7 @@
      "restoreIso": "2026-12-07T01:00:00.000Z",
      "lon": 146.91621,
      "lat": -35.20423,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5074,8 +5168,7 @@
      "restoreIso": "2026-12-07T03:00:00.000Z",
      "lon": 148.6522,
      "lat": -33.72616,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5092,8 +5185,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 149.42034,
      "lat": -32.02613,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5110,8 +5202,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 148.54729,
      "lat": -29.57456,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5128,8 +5219,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 152.98691,
      "lat": -28.90884,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5146,8 +5236,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 149.79659,
      "lat": -36.80822,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5164,8 +5253,7 @@
      "restoreIso": "2026-12-07T03:00:00.000Z",
      "lon": 149.24459,
      "lat": -36.8571,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5182,8 +5270,7 @@
      "restoreIso": "2026-12-07T00:30:00.000Z",
      "lon": 147.17288,
      "lat": -33.0337,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5200,8 +5287,7 @@
      "restoreIso": "2026-12-07T03:30:00.000Z",
      "lon": 147.86601,
      "lat": -35.67891,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5218,8 +5304,7 @@
      "restoreIso": "2026-12-07T03:30:00.000Z",
      "lon": 146.80385,
      "lat": -34.79705,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5233,8 +5318,7 @@
      "restoreIso": "2026-12-07T01:30:00.000Z",
      "lon": 147.19529,
      "lat": -32.21498,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5251,8 +5335,7 @@
      "restoreIso": "2026-12-07T01:15:00.000Z",
      "lon": 151.08875,
      "lat": -29.7325,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5269,8 +5352,7 @@
      "restoreIso": "2026-12-07T02:00:00.000Z",
      "lon": 148.81669,
      "lat": -31.52892,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5284,8 +5366,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 145.52186,
      "lat": -35.34517,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5302,8 +5383,7 @@
      "restoreIso": "2026-12-07T01:00:00.000Z",
      "lon": 151.07379,
      "lat": -29.72048,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Essential Energy",
@@ -5320,8 +5400,7 @@
      "restoreIso": "2026-12-07T00:30:00.000Z",
      "lon": 152.40962,
      "lat": -32.13335,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     }
    ]
   },
@@ -5330,10 +5409,10 @@
    "name": "Queensland",
    "count": 400,
    "customers": 19002,
-   "unplannedCount": 8,
-   "unplannedCustomers": 1192,
-   "plannedCount": 392,
-   "plannedCustomers": 17810,
+   "unplannedCount": 13,
+   "unplannedCustomers": 1389,
+   "plannedCount": 387,
+   "plannedCustomers": 17613,
    "networks": [
     {
      "name": "Energex",
@@ -5341,7 +5420,7 @@
      "count": 181,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635"
     },
@@ -5351,37 +5430,9 @@
      "count": 389,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
-     "sourceUrl": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
-     "columns": [
-      "OBJECTID",
-      "EVENT_ID",
-      "TYPE",
-      "STATUS",
-      "CUSTOMERS_AFFECTED",
-      "SUBURBS",
-      "STREETS",
-      "START",
-      "FINISH",
-      "EST_FIX_TIME",
-      "REASON",
-      "CRC",
-      "EXTRACTED",
-      "SHAPE__Area",
-      "SHAPE__Length"
-     ],
+     "capturedAt": 1796607475225,
      "via": "ArcGIS Online",
-     "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6",
-     "attempts": [
-      {
-       "url": "https://www.ergon.com.au/static/Ergon/ergon_po_current_unplanned.geojson",
-       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
-      },
-      {
-       "url": "https://www.ergon.com.au/static/Ergon/ergon_po_current_planned.geojson",
-       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
-      }
-     ]
+     "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6"
     }
    ],
    "outages": [
@@ -6028,8 +6079,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 152.869150613386,
      "lat": -27.1419695501517,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -6636,8 +6686,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 152.777531487278,
      "lat": -26.9520785494836,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -6806,8 +6855,7 @@
      "restoreIso": "2026-12-06T23:00:00.000Z",
      "lon": 152.530966047785,
      "lat": -27.878428181027,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -7105,8 +7153,7 @@
      "restoreIso": "2026-12-07T05:30:00.000Z",
      "lon": 153.065254183503,
      "lat": -27.5677151076155,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -7125,8 +7172,7 @@
      "restoreIso": "2026-12-07T05:30:00.000Z",
      "lon": 153.055837818018,
      "lat": -27.4272867051805,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -7227,8 +7273,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 153.002020373013,
      "lat": -26.4775760743899,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -7347,8 +7392,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 153.005082718816,
      "lat": -27.1632840601076,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -7486,8 +7530,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 153.056691641025,
      "lat": -27.4592892892058,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -7771,8 +7814,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 152.91450150962,
      "lat": -27.0551276040739,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -8049,8 +8091,7 @@
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 153.402193027795,
      "lat": -27.9794850674887,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -9888,7 +9929,7 @@
      ],
      "status": "On hold until further notice",
      "cause": "The loss of supply is to allow emergency maintenance of the electricity network",
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 52,
      "start": "1796594400000",
      "startIso": "2026-12-06T22:00:00.000Z",
@@ -9896,9 +9937,7 @@
      "restoreIso": "2026-12-07T00:00:00.000Z",
      "lon": 145.426248118069,
      "lat": -17.0138907660752,
-     "via": "ArcGIS Online",
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -9909,7 +9948,7 @@
      ],
      "status": "Work scheduled",
      "cause": "The loss of supply is to allow emergency maintenance of the electricity network",
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 52,
      "start": "1796594400000",
      "startIso": "2026-12-06T22:00:00.000Z",
@@ -9917,9 +9956,7 @@
      "restoreIso": "2026-12-07T00:00:00.000Z",
      "lon": 145.426248118069,
      "lat": -17.0138907660752,
-     "via": "ArcGIS Online",
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -9930,7 +9967,7 @@
      ],
      "status": "On hold until further notice",
      "cause": "The loss of supply is to allow emergency maintenance of the electricity network",
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 52,
      "start": "1796594400000",
      "startIso": "2026-12-06T22:00:00.000Z",
@@ -9938,9 +9975,7 @@
      "restoreIso": "2026-12-07T00:00:00.000Z",
      "lon": 145.426248118069,
      "lat": -17.0138907660752,
-     "via": "ArcGIS Online",
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -10465,8 +10500,7 @@
      "restoreIso": "2026-12-07T00:00:00.000Z",
      "lon": 150.7658672573,
      "lat": -23.1735359202991,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -11021,7 +11055,7 @@
      ],
      "status": "Work scheduled",
      "cause": "The loss of supply is to allow emergency maintenance of the electricity network",
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 27,
      "start": "1796596200000",
      "startIso": "2026-12-06T22:30:00.000Z",
@@ -11029,9 +11063,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 146.673886453926,
      "lat": -19.2487521713005,
-     "via": "ArcGIS Online",
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -11303,8 +11335,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 148.742986512508,
      "lat": -21.1671019348598,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -11653,8 +11684,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 147.117742493302,
      "lat": -19.5056866469321,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -11766,7 +11796,7 @@
      ],
      "status": "Work scheduled",
      "cause": "The loss of supply is to allow emergency maintenance of the electricity network",
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 14,
      "start": "1796596200000",
      "startIso": "2026-12-06T22:30:00.000Z",
@@ -11774,9 +11804,7 @@
      "restoreIso": "2026-12-07T03:00:00.000Z",
      "lon": 152.654525579059,
      "lat": -25.5589244070208,
-     "via": "ArcGIS Online",
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -12224,8 +12252,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 152.661824726091,
      "lat": -25.5068296767355,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -12366,8 +12393,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 143.286135155461,
      "lat": -12.7631532859863,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -12527,8 +12553,7 @@
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 151.929084696444,
      "lat": -28.6567882150942,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -12547,8 +12572,7 @@
      "restoreIso": "2026-12-07T07:00:00.000Z",
      "lon": 152.857544613423,
      "lat": -25.2935748108074,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -12567,8 +12591,7 @@
      "restoreIso": "2026-12-07T07:00:00.000Z",
      "lon": 152.846624707863,
      "lat": -25.294363767562,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -12648,8 +12671,7 @@
      "restoreIso": "2026-12-07T07:00:00.000Z",
      "lon": 152.842648154805,
      "lat": -25.2828942285508,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -12809,8 +12831,7 @@
      "restoreIso": "2026-12-07T00:00:00.000Z",
      "lon": 145.72467775213,
      "lat": -16.8056513268189,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -12829,8 +12850,7 @@
      "restoreIso": "2026-12-07T07:00:00.000Z",
      "lon": 152.679348187055,
      "lat": -25.5530383390072,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13110,8 +13130,7 @@
      "restoreIso": "2026-12-07T06:30:00.000Z",
      "lon": 149.162404846527,
      "lat": -21.1602555238955,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13414,8 +13433,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 150.298701905495,
      "lat": -26.677590899656,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13434,8 +13452,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 148.999735602693,
      "lat": -23.1350847134366,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13456,8 +13473,7 @@
      "restoreIso": "2026-12-07T03:00:00.000Z",
      "lon": 152.290645010534,
      "lat": -28.3087249720598,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13476,8 +13492,7 @@
      "restoreIso": "2026-12-07T07:00:00.000Z",
      "lon": 152.682368712814,
      "lat": -25.5544832550555,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13496,8 +13511,7 @@
      "restoreIso": "2026-12-07T06:30:00.000Z",
      "lon": 149.165959823778,
      "lat": -21.157024434103,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13516,8 +13530,7 @@
      "restoreIso": "2026-12-07T06:30:00.000Z",
      "lon": 149.168638244627,
      "lat": -21.1555997810748,
-     "via": "ArcGIS Online",
-     "upcoming": true
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13606,12 +13619,12 @@
   "vic": {
    "state": "VIC",
    "name": "Victoria",
-   "count": 97,
-   "customers": 4736,
-   "unplannedCount": 20,
-   "unplannedCustomers": 366,
-   "plannedCount": 77,
-   "plannedCustomers": 4370,
+   "count": 104,
+   "customers": 6263,
+   "unplannedCount": 21,
+   "unplannedCustomers": 1440,
+   "plannedCount": 83,
+   "plannedCustomers": 4823,
    "networks": [
     {
      "name": "AusNet Services",
@@ -13619,17 +13632,36 @@
      "count": 78,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=ausnet-services"
     },
     {
      "name": "Powercor",
      "ok": true,
-     "count": 12,
+     "count": 19,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440
+     "capturedAt": 1796607475225,
+     "sourceUrl": "https://s3-ap-southeast-2.amazonaws.com/cppc-outage/outages.json",
+     "columns": [
+      "ORDER_ID",
+      "BUSINESS",
+      "AREA",
+      "TOWN",
+      "POSTCODE",
+      "CUSTOMERS",
+      "ETR",
+      "CREW_STATUS",
+      "CAUSE",
+      "START_TIME",
+      "PRIVATISED"
+     ],
+     "reported": {
+      "outages": null,
+      "customers": 1181
+     },
+     "reportedAt": 1796607462853
     },
     {
      "name": "CitiPower",
@@ -13637,7 +13669,12 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440
+     "capturedAt": 1796607475225,
+     "reported": {
+      "outages": null,
+      "customers": 1181
+     },
+     "reportedAt": 1796607462853
     },
     {
      "name": "United Energy",
@@ -13645,7 +13682,7 @@
      "count": 4,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=united-energy"
     },
@@ -13655,7 +13692,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena"
     }
@@ -13682,8 +13719,7 @@
      "restoreIso": "2026-12-07T05:30:00.000Z",
      "lon": 145.14971,
      "lat": -36.80205,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -13756,8 +13792,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 145.9857,
      "lat": -36.54894,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -13774,8 +13809,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 145.55845,
      "lat": -37.78242,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -13792,8 +13826,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 145.26528,
      "lat": -37.87223,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -13870,8 +13903,7 @@
      "restoreIso": "2026-12-06T23:00:00.000Z",
      "lon": 145.04943,
      "lat": -37.69035,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -13888,8 +13920,7 @@
      "restoreIso": "2026-12-07T02:30:00.000Z",
      "lon": 145.08807,
      "lat": -37.69666,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14041,8 +14072,7 @@
      "restoreIso": "2026-12-07T03:30:00.000Z",
      "lon": 145.5236,
      "lat": -37.64626,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14059,8 +14089,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 145.11968,
      "lat": -37.69783,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14097,8 +14126,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 145.2175,
      "lat": -37.61762,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14115,8 +14143,7 @@
      "restoreIso": "2026-12-07T02:00:00.000Z",
      "lon": 145.58065,
      "lat": -38.1507,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14169,8 +14196,7 @@
      "restoreIso": "2026-12-06T23:00:00.000Z",
      "lon": 145.51723,
      "lat": -37.66253,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14223,8 +14249,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 145.39984,
      "lat": -38.0124,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14299,8 +14324,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 145.28303,
      "lat": -36.86136,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14353,8 +14377,7 @@
      "restoreIso": "2026-12-07T02:00:00.000Z",
      "lon": 145.27852,
      "lat": -37.79765,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14371,8 +14394,7 @@
      "restoreIso": "2026-12-07T01:30:00.000Z",
      "lon": 146.00202,
      "lat": -36.74851,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14389,8 +14411,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 145.98261,
      "lat": -36.54748,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14498,8 +14519,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 145.04378,
      "lat": -37.69493,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14516,8 +14536,7 @@
      "restoreIso": "2026-12-07T00:00:00.000Z",
      "lon": 145.04239,
      "lat": -37.69163,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14624,8 +14643,7 @@
      "restoreIso": "2026-12-07T03:00:00.000Z",
      "lon": 145.31034,
      "lat": -38.15948,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14642,8 +14660,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 147.07546,
      "lat": -38.10737,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14660,8 +14677,7 @@
      "restoreIso": "2026-12-07T01:00:00.000Z",
      "lon": 145.04378,
      "lat": -37.69493,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14678,8 +14694,7 @@
      "restoreIso": "2026-12-07T00:30:00.000Z",
      "lon": 145.33822,
      "lat": -38.21375,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14696,8 +14711,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 144.98136,
      "lat": -37.64988,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -14714,8 +14728,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 145.13339,
      "lat": -36.88281,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -15003,8 +15016,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 145.07881,
      "lat": -37.70567,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -15021,8 +15033,7 @@
      "restoreIso": "2026-12-07T02:00:00.000Z",
      "lon": 145.09524,
      "lat": -37.71509,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -15039,8 +15050,7 @@
      "restoreIso": "2026-12-07T00:30:00.000Z",
      "lon": 145.11001,
      "lat": -37.7179,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -15057,8 +15067,7 @@
      "restoreIso": "2026-12-07T00:00:00.000Z",
      "lon": 145.68953,
      "lat": -36.76036,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -15075,8 +15084,7 @@
      "restoreIso": "2026-12-07T02:00:00.000Z",
      "lon": 145.39842,
      "lat": -38.52316,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "AusNet Services",
@@ -15095,183 +15103,320 @@
     },
     {
      "network": "Powercor",
-     "id": "2426174-1",
-     "location": "BROWN HILL",
+     "id": "F-16065-i",
+     "location": "PYALONG, LANCEFIELD, HIGH CAMP, GOLDIE, NULLA VALE, BENLOCH, BAYNTON, GLENAROUA, WILLOWMAVIN, TANTARABOO, MORANDING",
      "towns": [
-      "BROWN HILL"
-     ],
-     "status": "Outage Reported",
-     "cause": "Under investigation",
-     "customers": 88,
-     "start": "17:29 06-12-2026",
-     "restore": "Unknown",
-     "lon": 143.90477525915,
-     "lat": -37.5538904433421
-    },
-    {
-     "network": "Powercor",
-     "id": "2426197-1",
-     "location": "BUNDALONG",
-     "towns": [
-      "BUNDALONG"
+      "PYALONG",
+      "LANCEFIELD",
+      "HIGH CAMP",
+      "GOLDIE",
+      "NULLA VALE",
+      "BENLOCH",
+      "BAYNTON",
+      "GLENAROUA",
+      "WILLOWMAVIN",
+      "TANTARABOO",
+      "MORANDING"
      ],
      "status": "Partially Restored",
      "cause": "Under investigation",
-     "customers": 7,
-     "start": "18:18 06-12-2026",
+     "customers": 692,
+     "start": "10:01 07-12-2026",
      "restore": "Unknown",
-     "lon": 146.147501524239,
-     "lat": -36.0252383400782
+     "lon": 144.778092157991,
+     "lat": -37.2724888202836,
+     "premises": 11
     },
     {
      "network": "Powercor",
-     "id": "2426170-1",
-     "location": "MURCHISON NORTH",
+     "id": "J-49432-m",
+     "location": "LAVERS HILL, JOHANNA, HORDERN VALE, WYELANGTA, GLENAIRE, YUULONG, WEEAPROINAH, FERGUSON, CAPE OTWAY, CARLISLE RIVER, BEECH FOREST",
      "towns": [
-      "MURCHISON NORTH"
+      "LAVERS HILL",
+      "JOHANNA",
+      "HORDERN VALE",
+      "WYELANGTA",
+      "GLENAIRE",
+      "YUULONG",
+      "WEEAPROINAH",
+      "FERGUSON",
+      "CAPE OTWAY",
+      "CARLISLE RIVER",
+      "BEECH FOREST"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 377,
+     "start": "08:45 07-12-2026",
+     "restore": "15:30 07-12-2026",
+     "lon": 143.522682191223,
+     "lat": -38.8544266235962,
+     "premises": 11
+    },
+    {
+     "network": "Powercor",
+     "id": "F-16062-i",
+     "location": "WARRNAMBOOL",
+     "towns": [
+      "WARRNAMBOOL"
+     ],
+     "status": "Partially Restored",
+     "cause": "Under investigation",
+     "customers": 260,
+     "start": "10:19 07-12-2026",
+     "restore": "14:30 07-12-2026",
+     "lon": 142.505886069502,
+     "lat": -38.3951619815443
+    },
+    {
+     "network": "Powercor",
+     "id": "F-16063-i",
+     "location": "INVERGORDON, YABBA NORTH, KATANDRA, KATANDRA WEST, MARUNGI, YOUANMITE",
+     "towns": [
+      "INVERGORDON",
+      "YABBA NORTH",
+      "KATANDRA",
+      "KATANDRA WEST",
+      "MARUNGI",
+      "YOUANMITE"
+     ],
+     "status": "Partially Restored",
+     "cause": "Under investigation",
+     "customers": 199,
+     "start": "09:45 07-12-2026",
+     "restore": "Unknown",
+     "lon": 145.675550047262,
+     "lat": -36.25379288252,
+     "premises": 6
+    },
+    {
+     "network": "Powercor",
+     "id": "J-49538-m",
+     "location": "ST ALBANS",
+     "towns": [
+      "ST ALBANS"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 47,
+     "start": "08:30 07-12-2026",
+     "restore": "14:30 07-12-2026",
+     "lon": 144.815420691339,
+     "lat": -37.7496677468252
+    },
+    {
+     "network": "Powercor",
+     "id": "J-49542-m",
+     "location": "DOOKIE",
+     "towns": [
+      "DOOKIE"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 22,
+     "start": "09:00 07-12-2026",
+     "restore": "15:00 07-12-2026",
+     "lon": 145.700887817966,
+     "lat": -36.3469777172397
+    },
+    {
+     "network": "Powercor",
+     "id": "2426312-1",
+     "location": "KARRAMOMUS, MIEPOLL",
+     "towns": [
+      "KARRAMOMUS",
+      "MIEPOLL"
      ],
      "status": "Crews Attending",
+     "cause": "Under investigation",
+     "customers": 15,
+     "start": "04:57 07-12-2026",
+     "restore": "09:30 07-12-2026",
+     "lon": 145.5111446024399,
+     "lat": -36.5792171778825,
+     "premises": 2
+    },
+    {
+     "network": "Powercor",
+     "id": "2426315-1",
+     "location": "STANHOPE",
+     "towns": [
+      "STANHOPE"
+     ],
+     "status": "Crews Attending",
+     "cause": "Under investigation",
+     "customers": 5,
+     "start": "05:10 07-12-2026",
+     "restore": "14:30 07-12-2026",
+     "lon": 144.9921313161759,
+     "lat": -36.4471916118532
+    },
+    {
+     "network": "Powercor",
+     "id": "J-49544-m",
+     "location": "TOOBORAC",
+     "towns": [
+      "TOOBORAC"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 3,
+     "start": "09:00 07-12-2026",
+     "restore": "16:00 07-12-2026",
+     "lon": 144.8196517772239,
+     "lat": -37.0488484587784
+    },
+    {
+     "network": "Powercor",
+     "id": "J-49419-m",
+     "location": "EPPALOCK",
+     "towns": [
+      "EPPALOCK"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 2,
+     "start": "11:00 07-12-2026",
+     "restore": "15:00 07-12-2026",
+     "lon": 144.4944015366139,
+     "lat": -36.8265225252228
+    },
+    {
+     "network": "Powercor",
+     "id": "J-49440-m",
+     "location": "GHERINGHAP",
+     "towns": [
+      "GHERINGHAP"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 2,
+     "start": "08:30 07-12-2026",
+     "restore": "12:30 07-12-2026",
+     "lon": 144.2450510298269,
+     "lat": -38.0891893600367
+    },
+    {
+     "network": "Powercor",
+     "id": "2426636-1",
+     "location": "KATANDRA WEST",
+     "towns": [
+      "KATANDRA WEST"
+     ],
+     "status": "Partially Restored",
      "cause": "Under investigation",
      "customers": 2,
-     "start": "17:24 06-12-2026",
-     "restore": "23:00 06-12-2026",
-     "lon": 145.2710929552559,
-     "lat": -36.5564045486091
+     "start": "12:31 07-12-2026",
+     "restore": "Unknown",
+     "lon": 145.558725967921,
+     "lat": -36.2178344561337
     },
     {
      "network": "Powercor",
-     "id": "2425722-1",
-     "location": "WANDELLA",
+     "id": "2426424-1",
+     "location": "TORQUAY",
      "towns": [
-      "WANDELLA"
+      "TORQUAY"
+     ],
+     "status": "Crews Attending",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "09:15 07-12-2026",
+     "restore": "13:30 07-12-2026",
+     "lon": 144.3220609180049,
+     "lat": -38.3248091989649
+    },
+    {
+     "network": "Powercor",
+     "id": "2426601-1",
+     "location": "NAPOLEONS",
+     "towns": [
+      "NAPOLEONS"
+     ],
+     "status": "Crews Attending",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "11:56 07-12-2026",
+     "restore": "16:00 07-12-2026",
+     "lon": 143.8368626531289,
+     "lat": -37.6739414404287
+    },
+    {
+     "network": "Powercor",
+     "id": "2426468-1",
+     "location": "CASTERTON",
+     "towns": [
+      "CASTERTON"
+     ],
+     "status": "Crews Attending",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "09:47 07-12-2026",
+     "restore": "14:00 07-12-2026",
+     "lon": 141.417507454558,
+     "lat": -37.5850618427792
+    },
+    {
+     "network": "Powercor",
+     "id": "2426531-1",
+     "location": "MUCKLEFORD",
+     "towns": [
+      "MUCKLEFORD"
+     ],
+     "status": "Crews Attending",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "10:34 07-12-2026",
+     "restore": "15:00 07-12-2026"
+    },
+    {
+     "network": "Powercor",
+     "id": "J-70373-i",
+     "location": "DAYLESFORD",
+     "towns": [
+      "DAYLESFORD"
      ],
      "status": "Partially Restored",
      "cause": "Under investigation",
      "customers": 1,
-     "start": "15:40 05-12-2026",
+     "start": "10:00 07-12-2026",
      "restore": "Unknown",
-     "lon": 143.8706699970529,
-     "lat": -35.7643496602327
+     "lon": 144.1558032034389,
+     "lat": -37.3431163328506
     },
     {
      "network": "Powercor",
-     "id": "2426149-1",
-     "location": "BELL POST HILL",
+     "id": "2426612-1",
+     "location": "KATANDRA WEST",
      "towns": [
-      "BELL POST HILL"
+      "KATANDRA WEST"
+     ],
+     "status": "Partially Restored",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "12:04 07-12-2026",
+     "restore": "Unknown",
+     "lon": 145.559118382612,
+     "lat": -36.2232798602921
+    },
+    {
+     "network": "Powercor",
+     "id": "2426521-1",
+     "location": "TIMBOON",
+     "towns": [
+      "TIMBOON"
      ],
      "status": "Crews Attending",
      "cause": "Under investigation",
      "customers": 1,
-     "start": "16:30 06-12-2026",
-     "restore": "21:00 06-12-2026",
-     "lon": 144.3247629130489,
-     "lat": -38.0900217779629
-    },
-    {
-     "network": "Powercor",
-     "id": "2426182-1",
-     "location": "TOL TOL",
-     "towns": [
-      "TOL TOL"
-     ],
-     "status": "Crews Attending",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "17:36 06-12-2026",
-     "restore": "22:00 06-12-2026",
-     "lon": 142.8451534835529,
-     "lat": -34.6544185045626
-    },
-    {
-     "network": "Powercor",
-     "id": "2426195-1",
-     "location": "BONNIE BROOK",
-     "towns": [
-      "BONNIE BROOK"
-     ],
-     "status": "Outage Reported",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "18:14 06-12-2026",
-     "restore": "22:30 06-12-2026",
-     "lon": 144.6611677599509,
-     "lat": -37.6860541592326
-    },
-    {
-     "network": "Powercor",
-     "id": "2426221-1",
-     "location": "KEILOR",
-     "towns": [
-      "KEILOR"
-     ],
-     "status": "Outage Reported",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "19:33 06-12-2026",
-     "restore": "00:00 07-12-2026",
-     "lon": 144.832332796015,
-     "lat": -37.7090199669253
-    },
-    {
-     "network": "Powercor",
-     "id": "2426189-1",
-     "location": "SWAN HILL",
-     "towns": [
-      "SWAN HILL"
-     ],
-     "status": "Crews Attending",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "18:01 06-12-2026",
-     "restore": "00:30 07-12-2026",
-     "lon": 143.5290632579809,
-     "lat": -35.3253238714225
-    },
-    {
-     "network": "Powercor",
-     "id": "2426210-1",
-     "location": "ALTONA NORTH",
-     "towns": [
-      "ALTONA NORTH"
-     ],
-     "status": "Outage Reported",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "18:50 06-12-2026",
-     "restore": "23:30 06-12-2026",
-     "lon": 144.857907170845,
-     "lat": -37.8328684008959
-    },
-    {
-     "network": "Powercor",
-     "id": "2426204-1",
-     "location": "POINT COOK",
-     "towns": [
-      "POINT COOK"
-     ],
-     "status": "Crews Attending",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "18:35 06-12-2026",
-     "restore": "23:00 06-12-2026",
-     "lon": 144.7739250003889,
-     "lat": -37.8975776887011
-    },
-    {
-     "network": "Powercor",
-     "id": "2426143-1",
-     "location": "TRUGANINA",
-     "towns": [
-      "TRUGANINA"
-     ],
-     "status": "Crews Attending",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "16:21 06-12-2026",
-     "restore": "20:30 06-12-2026",
-     "lon": 144.7440951648539,
-     "lat": -37.8385511365609
+     "start": "10:24 07-12-2026",
+     "restore": "14:30 07-12-2026"
     },
     {
      "network": "CitiPower",
@@ -15402,7 +15547,7 @@
      "count": 68,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks"
     }
@@ -15456,8 +15601,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.72844,
      "lat": -33.53109,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15492,8 +15636,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 135.8491,
      "lat": -34.7069,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15528,8 +15671,7 @@
      "restoreIso": "2026-12-07T01:30:00.000Z",
      "lon": 138.59894,
      "lat": -34.86777,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15546,8 +15688,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.4817,
      "lat": -35.13654,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15621,8 +15762,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.44955,
      "lat": -35.32712,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15639,8 +15779,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.51223,
      "lat": -35.12811,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15731,8 +15870,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.68067,
      "lat": -34.80875,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15786,8 +15924,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 139.27893,
      "lat": -35.13661,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15884,8 +16021,7 @@
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 138.5433,
      "lat": -34.9241,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15957,8 +16093,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.93582,
      "lat": -34.45981,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -15993,8 +16128,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.61287,
      "lat": -34.76398,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16029,8 +16163,7 @@
      "restoreIso": "2026-12-07T05:15:00.000Z",
      "lon": 138.57023,
      "lat": -34.94651,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16047,8 +16180,7 @@
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 138.68481,
      "lat": -34.84197,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16065,8 +16197,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 140.72253,
      "lat": -36.59041,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16084,8 +16215,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 138.54918,
      "lat": -34.98807,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16102,8 +16232,7 @@
      "restoreIso": "2026-12-07T02:30:00.000Z",
      "lon": 138.53447,
      "lat": -34.88096,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16120,8 +16249,7 @@
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 138.5153,
      "lat": -34.86632,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16138,8 +16266,7 @@
      "restoreIso": "2026-12-07T04:45:00.000Z",
      "lon": 138.52385,
      "lat": -34.97058,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16156,8 +16283,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 138.63271,
      "lat": -34.93462,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16174,8 +16300,7 @@
      "restoreIso": "2026-12-07T04:00:00.000Z",
      "lon": 138.67125,
      "lat": -34.8723,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16282,8 +16407,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 137.59489,
      "lat": -34.06854,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16300,8 +16424,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.53388,
      "lat": -34.90385,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16318,8 +16441,7 @@
      "restoreIso": "2026-12-07T03:30:00.000Z",
      "lon": 138.62491,
      "lat": -34.93917,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16372,8 +16494,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 138.55378,
      "lat": -34.87219,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16391,8 +16512,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.76514,
      "lat": -34.92288,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16445,8 +16565,7 @@
      "restoreIso": "2026-12-07T06:00:00.000Z",
      "lon": 138.52964,
      "lat": -34.9862,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16463,8 +16582,7 @@
      "restoreIso": "2026-12-07T05:00:00.000Z",
      "lon": 138.52169,
      "lat": -34.86009,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16481,8 +16599,7 @@
      "restoreIso": "2026-12-07T01:00:00.000Z",
      "lon": 138.49237,
      "lat": -34.86249,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16626,8 +16743,7 @@
      "restoreIso": "2026-12-07T05:30:00.000Z",
      "lon": 138.66276,
      "lat": -34.92593,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16644,8 +16760,7 @@
      "restoreIso": "2026-12-07T04:30:00.000Z",
      "lon": 138.6149,
      "lat": -34.94611,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "SA Power Networks",
@@ -16662,8 +16777,7 @@
      "restoreIso": "2026-12-07T01:30:00.000Z",
      "lon": 138.56101,
      "lat": -34.99365,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     }
    ]
   },
@@ -16671,11 +16785,11 @@
    "state": "WA",
    "name": "Western Australia",
    "count": 202,
-   "customers": 14549,
-   "unplannedCount": 7,
-   "unplannedCustomers": 1191,
-   "plannedCount": 195,
-   "plannedCustomers": 13358,
+   "customers": 14557,
+   "unplannedCount": 16,
+   "unplannedCustomers": 1430,
+   "plannedCount": 186,
+   "plannedCustomers": 13127,
    "networks": [
     {
      "name": "Western Power",
@@ -16683,7 +16797,7 @@
      "count": 179,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "staleDropped": 2,
      "sourceUrl": "https://services2.arcgis.com/tBLxde4cxSlNUxsM/ArcGIS/rest/services/WP_Outage_Prod/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
      "columns": [
@@ -16709,7 +16823,7 @@
      "count": 23,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=horizon-power"
     }
@@ -16771,40 +16885,6 @@
      "restore": "09/12/2026 05:30 PM",
      "lon": 115.371529519932,
      "lat": -31.1049859215991,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-514532-V",
-     "location": "MULLEWA,TENINDEWA,PINDAR,WONGOONDY,WEST CASUARINAS,AMBANIA,DEVILS CREEK,ERADU SOUTH,NORTH ERADU,ERADU,NUNIERRA,TARDUN,WICHERINA,KOJARENA,TIBRADDEN,WICHERINA SOUTH,WANDANA,HOLMWOOD,VALENTINE",
-     "towns": [
-      "MULLEWA",
-      "TENINDEWA",
-      "PINDAR",
-      "WONGOONDY",
-      "WEST CASUARINAS",
-      "AMBANIA",
-      "DEVILS CREEK",
-      "ERADU SOUTH",
-      "NORTH ERADU",
-      "ERADU",
-      "NUNIERRA",
-      "TARDUN",
-      "WICHERINA",
-      "KOJARENA",
-      "TIBRADDEN",
-      "WICHERINA SOUTH",
-      "WANDANA",
-      "HOLMWOOD",
-      "VALENTINE"
-     ],
-     "kind": "planned",
-     "customers": 457,
-     "start": "07/12/2026 07:00 AM",
-     "restore": "07/12/2026 06:30 PM",
-     "lon": 114.893280603048,
-     "lat": -28.7400584511622,
      "upcoming": true,
      "kindReported": "unplanned"
     },
@@ -17109,6 +17189,20 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2210131-U",
+     "location": "LANDSDALE",
+     "towns": [
+      "LANDSDALE"
+     ],
+     "kind": "unplanned",
+     "customers": 180,
+     "start": "07/12/2026 06:17 AM",
+     "restore": "07/12/2026 11:00 AM",
+     "lon": 115.856899766553,
+     "lat": -31.802445302751
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-514632-V",
      "location": "MAYLANDS",
      "towns": [
@@ -17122,6 +17216,38 @@
      "lat": -31.9367583457176,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-514532-V",
+     "location": "TENINDEWA,WONGOONDY,WEST CASUARINAS,AMBANIA,DURAWAH,DEVILS CREEK,ERADU SOUTH,NORTHERN GULLY,NORTH ERADU,MULLEWA,ERADU,TIBRADDEN,WICHERINA,TARDUN,KOJARENA,WICHERINA SOUTH,PINDAR,HOLMWOOD,VALENTINE",
+     "towns": [
+      "TENINDEWA",
+      "WONGOONDY",
+      "WEST CASUARINAS",
+      "AMBANIA",
+      "DURAWAH",
+      "DEVILS CREEK",
+      "ERADU SOUTH",
+      "NORTHERN GULLY",
+      "NORTH ERADU",
+      "MULLEWA",
+      "ERADU",
+      "TIBRADDEN",
+      "WICHERINA",
+      "TARDUN",
+      "KOJARENA",
+      "WICHERINA SOUTH",
+      "PINDAR",
+      "HOLMWOOD",
+      "VALENTINE"
+     ],
+     "kind": "planned",
+     "customers": 178,
+     "start": "07/12/2026 06:52 AM",
+     "restore": "07/12/2026 06:30 PM",
+     "lon": 114.893280603048,
+     "lat": -28.7400584511622
     },
     {
      "network": "Western Power",
@@ -17223,6 +17349,20 @@
      "lat": -32.0933400905863,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-514392-V",
+     "location": "HUNTINGDALE",
+     "towns": [
+      "HUNTINGDALE"
+     ],
+     "kind": "planned",
+     "customers": 147,
+     "start": "07/12/2026 08:08 AM",
+     "restore": "07/12/2026 04:00 PM",
+     "lon": 115.965650790419,
+     "lat": -32.0873049934655
     },
     {
      "network": "Western Power",
@@ -17470,12 +17610,10 @@
      ],
      "kind": "planned",
      "customers": 83,
-     "start": "07/12/2026 08:00 AM",
+     "start": "07/12/2026 09:18 AM",
      "restore": "07/12/2026 05:00 PM",
      "lon": 115.635321962664,
-     "lat": -31.5554218882652,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -31.5554218882652
     },
     {
      "network": "Western Power",
@@ -17832,22 +17970,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-514412-V",
-     "location": "BRIDGETOWN",
-     "towns": [
-      "BRIDGETOWN"
-     ],
-     "kind": "planned",
-     "customers": 55,
-     "start": "07/12/2026 08:00 AM",
-     "restore": "07/12/2026 04:00 PM",
-     "lon": 116.103684947694,
-     "lat": -33.9675280518251,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-2204511-U",
      "location": "EAST BEVERLEY,BALKULING,DULBELLING,KAURING,DOODENANNING,MORBINNING,CUBBINE",
      "towns": [
@@ -17867,6 +17989,20 @@
      "lat": -31.9734127965623,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-514412-V",
+     "location": "BRIDGETOWN",
+     "towns": [
+      "BRIDGETOWN"
+     ],
+     "kind": "planned",
+     "customers": 55,
+     "start": "07/12/2026 09:04 AM",
+     "restore": "07/12/2026 04:00 PM",
+     "lon": 116.103684947694,
+     "lat": -33.9675280518251
     },
     {
      "network": "Western Power",
@@ -17974,28 +18110,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2205901-U",
-     "location": "SOUTH BURRACOPPIN,WALGOOLAN,TANDEGIN,BURRACOPPIN,MOUNT HAMPTON,SOUTH BODALLIN,CARRABIN",
-     "towns": [
-      "SOUTH BURRACOPPIN",
-      "WALGOOLAN",
-      "TANDEGIN",
-      "BURRACOPPIN",
-      "MOUNT HAMPTON",
-      "SOUTH BODALLIN",
-      "CARRABIN"
-     ],
-     "kind": "planned",
-     "customers": 48,
-     "start": "11/12/2026 06:30 AM",
-     "restore": "11/12/2026 05:30 PM",
-     "lon": 118.492241771888,
-     "lat": -31.4121504876127,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-85003-W",
      "location": "YORK,DALIAK",
      "towns": [
@@ -18046,17 +18160,21 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-510402-V",
-     "location": "MANDURAH",
+     "id": "INCD-2205901-U",
+     "location": "SOUTH BURRACOPPIN,WALGOOLAN,TANDEGIN,BURRACOPPIN,CARRABIN",
      "towns": [
-      "MANDURAH"
+      "SOUTH BURRACOPPIN",
+      "WALGOOLAN",
+      "TANDEGIN",
+      "BURRACOPPIN",
+      "CARRABIN"
      ],
      "kind": "planned",
-     "customers": 43,
-     "start": "07/12/2026 07:00 AM",
-     "restore": "07/12/2026 03:00 PM",
-     "lon": 115.733696337376,
-     "lat": -32.5311167288332,
+     "customers": 45,
+     "start": "11/12/2026 06:30 AM",
+     "restore": "11/12/2026 05:30 PM",
+     "lon": 118.492241771888,
+     "lat": -31.4121504876127,
      "upcoming": true,
      "kindReported": "unplanned"
     },
@@ -18094,22 +18212,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2210061-U(2)",
-     "location": "MARIGINIUP,LEXIA,MELALEUCA",
-     "towns": [
-      "MARIGINIUP",
-      "LEXIA",
-      "MELALEUCA"
-     ],
-     "kind": "unplanned",
-     "customers": 42,
-     "start": "07/12/2026 04:14 AM",
-     "restore": "07/12/2026 11:00 AM",
-     "lon": 115.863966079868,
-     "lat": -31.7042228009758
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-2205951-U",
      "location": "WEST TOODYAY,JULIMAR",
      "towns": [
@@ -18122,22 +18224,6 @@
      "restore": "11/12/2026 06:00 PM",
      "lon": 116.343626969614,
      "lat": -31.5464289674489,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-514452-V",
-     "location": "DARLING DOWNS",
-     "towns": [
-      "DARLING DOWNS"
-     ],
-     "kind": "planned",
-     "customers": 40,
-     "start": "08/12/2026 07:00 AM",
-     "restore": "08/12/2026 05:00 PM",
-     "lon": 115.983866371406,
-     "lat": -32.2060554678263,
      "upcoming": true,
      "kindReported": "unplanned"
     },
@@ -18331,19 +18417,21 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2201751-U",
-     "location": "BRUNSWICK",
+     "id": "INCD-2210371-U",
+     "location": "MAYA,WADDY FOREST,BUNTINE,MARCHAGEE,LATHAM",
      "towns": [
-      "BRUNSWICK"
+      "MAYA",
+      "WADDY FOREST",
+      "BUNTINE",
+      "MARCHAGEE",
+      "LATHAM"
      ],
-     "kind": "planned",
-     "customers": 26,
-     "start": "07/12/2026 07:30 AM",
-     "restore": "07/12/2026 03:00 PM",
-     "lon": 115.808930948496,
-     "lat": -33.2600769789333,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "kind": "unplanned",
+     "customers": 27,
+     "start": "07/12/2026 09:14 AM",
+     "restore": "07/12/2026 05:00 PM",
+     "lon": 116.202681644692,
+     "lat": -29.9368732620387
     },
     {
      "network": "Western Power",
@@ -18366,6 +18454,58 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2210261-U",
+     "location": "MARANUP,WANDILLUP,HESTER BROOK",
+     "towns": [
+      "MARANUP",
+      "WANDILLUP",
+      "HESTER BROOK"
+     ],
+     "kind": "planned",
+     "customers": 26,
+     "start": "11/12/2026 08:00 AM",
+     "restore": "11/12/2026 04:00 PM",
+     "lon": 116.002896223096,
+     "lat": -34.0007561048923,
+     "upcoming": true,
+     "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2210391-U",
+     "location": "MOONDAH,LENNARD BROOK,GINGIN,GINGINUP,MOOLIABEENEE",
+     "towns": [
+      "MOONDAH",
+      "LENNARD BROOK",
+      "GINGIN",
+      "GINGINUP",
+      "MOOLIABEENEE"
+     ],
+     "kind": "planned",
+     "customers": 26,
+     "start": "12/12/2026 07:30 AM",
+     "restore": "12/12/2026 03:30 PM",
+     "lon": 115.919059117541,
+     "lat": -31.3646182246116,
+     "upcoming": true,
+     "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2201751-U",
+     "location": "BRUNSWICK",
+     "towns": [
+      "BRUNSWICK"
+     ],
+     "kind": "planned",
+     "customers": 26,
+     "start": "07/12/2026 09:18 AM",
+     "restore": "07/12/2026 03:00 PM",
+     "lon": 115.808930948496,
+     "lat": -33.2600769789333
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-84893-W",
      "location": "SOUTH LAKE",
      "towns": [
@@ -18377,22 +18517,6 @@
      "restore": "10/12/2026 02:30 PM",
      "lon": 115.836760126279,
      "lat": -32.1148419095518,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-83923-W",
-     "location": "DARLINGTON",
-     "towns": [
-      "DARLINGTON"
-     ],
-     "kind": "planned",
-     "customers": 22,
-     "start": "07/12/2026 07:30 AM",
-     "restore": "07/12/2026 03:30 PM",
-     "lon": 116.066772492645,
-     "lat": -31.919135325546,
      "upcoming": true,
      "kindReported": "unplanned"
     },
@@ -18428,6 +18552,20 @@
      "lat": -32.1091767140367,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-83923-W",
+     "location": "DARLINGTON",
+     "towns": [
+      "DARLINGTON"
+     ],
+     "kind": "planned",
+     "customers": 22,
+     "start": "07/12/2026 09:03 AM",
+     "restore": "07/12/2026 03:30 PM",
+     "lon": 116.066772492645,
+     "lat": -31.919135325546
     },
     {
      "network": "Western Power",
@@ -18561,6 +18699,20 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2210381-U",
+     "location": "PITHARA",
+     "towns": [
+      "PITHARA"
+     ],
+     "kind": "unplanned",
+     "customers": 18,
+     "start": "07/12/2026 09:14 AM",
+     "restore": "07/12/2026 04:00 PM",
+     "lon": 116.520478287022,
+     "lat": -30.4567455246825
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-510692-V(1)",
      "location": "JANDAKOT,TREEBY",
      "towns": [
@@ -18602,25 +18754,9 @@
      "kind": "unplanned",
      "customers": 16,
      "start": "07/12/2026 12:11 AM",
-     "restore": "07/12/2026 07:30 AM",
+     "restore": "07/12/2026 03:00 PM",
      "lon": 114.768049980803,
      "lat": -28.9960141192999
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2202921-U",
-     "location": "NAMBUNG",
-     "towns": [
-      "NAMBUNG"
-     ],
-     "kind": "planned",
-     "customers": 15,
-     "start": "07/12/2026 08:00 AM",
-     "restore": "07/12/2026 04:00 PM",
-     "lon": 115.182404594459,
-     "lat": -30.5040112912437,
-     "upcoming": true,
-     "kindReported": "unplanned"
     },
     {
      "network": "Western Power",
@@ -18638,6 +18774,20 @@
      "lat": -31.8760814831207,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2202921-U",
+     "location": "NAMBUNG",
+     "towns": [
+      "NAMBUNG"
+     ],
+     "kind": "planned",
+     "customers": 15,
+     "start": "07/12/2026 08:50 AM",
+     "restore": "07/12/2026 04:00 PM",
+     "lon": 115.182404594459,
+     "lat": -30.5040112912437
     },
     {
      "network": "Western Power",
@@ -18708,6 +18858,21 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2210151-U(1)",
+     "location": "NIRIMBA,POINT GREY",
+     "towns": [
+      "NIRIMBA",
+      "POINT GREY"
+     ],
+     "kind": "unplanned",
+     "customers": 14,
+     "start": "07/12/2026 06:00 AM",
+     "restore": "07/12/2026 12:00 PM",
+     "lon": 115.677910632143,
+     "lat": -32.6316866134081
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-85593-W",
      "location": "DOUBLEVIEW",
      "towns": [
@@ -18721,22 +18886,6 @@
      "lat": -31.8864102837389,
      "upcoming": true,
      "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2209791-U",
-     "location": "WEST BINNU,BINNU,YALLABATHARRA",
-     "towns": [
-      "WEST BINNU",
-      "BINNU",
-      "YALLABATHARRA"
-     ],
-     "kind": "unplanned",
-     "customers": 13,
-     "start": "06/12/2026 04:13 PM",
-     "restore": "07/12/2026 10:00 AM",
-     "lon": 114.463463774395,
-     "lat": -27.9954318812834
     },
     {
      "network": "Western Power",
@@ -18756,20 +18905,19 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-514442-V",
-     "location": "NILLUP,COURTENAY",
+     "id": "INCD-2209791-U",
+     "location": "WEST BINNU,BINNU,YALLABATHARRA",
      "towns": [
-      "NILLUP",
-      "COURTENAY"
+      "WEST BINNU",
+      "BINNU",
+      "YALLABATHARRA"
      ],
-     "kind": "planned",
-     "customers": 12,
-     "start": "07/12/2026 08:30 AM",
-     "restore": "07/12/2026 03:30 PM",
-     "lon": 115.239509932929,
-     "lat": -34.1631368446426,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "kind": "unplanned",
+     "customers": 13,
+     "start": "06/12/2026 04:13 PM",
+     "restore": "07/12/2026 03:00 PM",
+     "lon": 114.463463774395,
+     "lat": -27.9954318812834
     },
     {
      "network": "Western Power",
@@ -18841,20 +18989,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2209911-U",
-     "location": "LOWER CHITTERING",
-     "towns": [
-      "LOWER CHITTERING"
-     ],
-     "kind": "unplanned",
-     "customers": 12,
-     "start": "06/12/2026 06:05 PM",
-     "restore": "07/12/2026 10:00 AM",
-     "lon": 116.064941223938,
-     "lat": -31.5298727034735
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-85363-W",
      "location": "DOUBLEVIEW",
      "towns": [
@@ -18868,6 +19002,20 @@
      "lat": -31.889992326019,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2209911-U",
+     "location": "LOWER CHITTERING",
+     "towns": [
+      "LOWER CHITTERING"
+     ],
+     "kind": "unplanned",
+     "customers": 12,
+     "start": "06/12/2026 06:05 PM",
+     "restore": "07/12/2026 11:30 AM",
+     "lon": 116.064941223938,
+     "lat": -31.5298727034735
     },
     {
      "network": "Western Power",
@@ -19004,6 +19152,21 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2210211-U",
+     "location": "KULIN WEST,KONDININ",
+     "towns": [
+      "KULIN WEST",
+      "KONDININ"
+     ],
+     "kind": "unplanned",
+     "customers": 10,
+     "start": "07/12/2026 07:50 AM",
+     "restore": "07/12/2026 03:30 PM",
+     "lon": 118.087387644557,
+     "lat": -32.5648456825947
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-2205681-U",
      "location": "GOODLANDS",
      "towns": [
@@ -19042,30 +19205,12 @@
       "WUNDOWIE",
       "WOOROLOO"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 8,
      "start": "07/12/2026 08:30 AM",
      "restore": "07/12/2026 03:30 PM",
      "lon": 116.336239048648,
-     "lat": -31.8046363288274,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-509212-V",
-     "location": "BURNS BEACH",
-     "towns": [
-      "BURNS BEACH"
-     ],
-     "kind": "planned",
-     "customers": 8,
-     "start": "07/12/2026 07:00 AM",
-     "restore": "07/12/2026 05:00 PM",
-     "lon": 115.719759172474,
-     "lat": -31.7293819829104,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -31.8046363288274
     },
     {
      "network": "Western Power",
@@ -19074,14 +19219,12 @@
      "towns": [
       "SOUTHERN CROSS"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 8,
      "start": "07/12/2026 08:00 AM",
      "restore": "07/12/2026 03:00 PM",
      "lon": 119.344163080764,
-     "lat": -31.2027426693747,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -31.2027426693747
     },
     {
      "network": "Western Power",
@@ -19157,14 +19300,12 @@
      "towns": [
       "HUNTINGDALE"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 7,
      "start": "07/12/2026 07:30 AM",
      "restore": "07/12/2026 04:00 PM",
      "lon": 115.963820084955,
-     "lat": -32.0913797671938,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -32.0913797671938
     },
     {
      "network": "Western Power",
@@ -19173,14 +19314,12 @@
      "towns": [
       "PINTHARUKA"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 7,
      "start": "07/12/2026 07:30 AM",
      "restore": "07/12/2026 03:30 PM",
      "lon": 116.094391245463,
-     "lat": -29.1061546544544,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -29.1061546544544
     },
     {
      "network": "Western Power",
@@ -19228,22 +19367,6 @@
      "restore": "07/12/2026 11:00 AM",
      "lon": 114.567936927453,
      "lat": -28.4229212287905
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-514392-V",
-     "location": "HUNTINGDALE",
-     "towns": [
-      "HUNTINGDALE"
-     ],
-     "kind": "planned",
-     "customers": 6,
-     "start": "07/12/2026 07:00 AM",
-     "restore": "07/12/2026 04:00 PM",
-     "lon": 115.969028171121,
-     "lat": -32.0889896438888,
-     "upcoming": true,
-     "kindReported": "unplanned"
     },
     {
      "network": "Western Power",
@@ -19490,54 +19613,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-502102-V",
-     "location": "BELMONT",
-     "towns": [
-      "BELMONT"
-     ],
-     "kind": "planned",
-     "customers": 3,
-     "start": "07/12/2026 07:00 AM",
-     "restore": "07/12/2026 04:30 PM",
-     "lon": 115.928047574934,
-     "lat": -31.9434388197224,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-203684-X",
-     "location": "WELSHPOOL",
-     "towns": [
-      "WELSHPOOL"
-     ],
-     "kind": "planned",
-     "customers": 3,
-     "start": "07/12/2026 07:00 AM",
-     "restore": "07/12/2026 01:00 PM",
-     "lon": 115.971224837655,
-     "lat": -31.9899239152101,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-84913-W",
-     "location": "MINDARIE",
-     "towns": [
-      "MINDARIE"
-     ],
-     "kind": "planned",
-     "customers": 3,
-     "start": "07/12/2026 08:00 AM",
-     "restore": "07/12/2026 02:00 PM",
-     "lon": 115.704038971208,
-     "lat": -31.6903126108979,
-     "upcoming": true,
-     "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-2191711-U",
      "location": "BRUCE ROCK",
      "towns": [
@@ -19608,14 +19683,12 @@
       "WARNER GLEN",
       "FOREST GROVE"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 2,
      "start": "07/12/2026 09:00 AM",
      "restore": "07/12/2026 03:30 PM",
      "lon": 115.169761162568,
-     "lat": -34.1525513799978,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -34.1525513799978
     },
     {
      "network": "Western Power",
@@ -19714,6 +19787,20 @@
      "kindReported": "unplanned"
     },
     {
+     "network": "Western Power",
+     "id": "INCD-203684-X",
+     "location": "WELSHPOOL",
+     "towns": [
+      "WELSHPOOL"
+     ],
+     "kind": "planned",
+     "customers": 2,
+     "start": "07/12/2026 08:50 AM",
+     "restore": "07/12/2026 01:00 PM",
+     "lon": 115.971224837655,
+     "lat": -31.9899239152101
+    },
+    {
      "network": "Horizon Power",
      "id": "hz-2885",
      "location": "Broome",
@@ -19784,8 +19871,7 @@
      "restoreIso": "2026-12-07T07:00:00.000Z",
      "lon": 121.92,
      "lat": -33.24,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Horizon Power",
@@ -19802,8 +19888,7 @@
      "restoreIso": "2026-12-07T07:00:00.000Z",
      "lon": 121.32,
      "lat": -33.21,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Horizon Power",
@@ -19874,8 +19959,7 @@
      "restoreIso": "2026-12-07T07:00:00.000Z",
      "lon": 121.57,
      "lat": -33.27,
-     "via": "Power Outages Australia",
-     "upcoming": true
+     "via": "Power Outages Australia"
     },
     {
      "network": "Horizon Power",
@@ -20147,7 +20231,7 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440
+     "capturedAt": 1796607475225
     }
    ],
    "outages": [
@@ -20205,7 +20289,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1796589959440,
+     "capturedAt": 1796607475225,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -20226,11 +20310,11 @@
    "state": "ACT",
    "name": "Australian Capital Territory",
    "count": 1,
-   "customers": 86,
+   "customers": 29,
    "unplannedCount": 0,
    "unplannedCustomers": 0,
    "plannedCount": 1,
-   "plannedCustomers": 86,
+   "plannedCustomers": 29,
    "networks": [
     {
      "name": "Evoenergy",
@@ -20238,23 +20322,37 @@
      "count": 1,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796589959440
+     "capturedAt": 1796607475225,
+     "sourceUrl": "https://www.evoenergy.com.au/api/sitecore/Outage/ExportOutages",
+     "columns": [
+      "Outage Id",
+      "Type",
+      "Status Description",
+      "Planned Start",
+      "Planned Restoration",
+      "Actual Start",
+      "Expected Restoration",
+      "Actual End",
+      "Affected Customer Count",
+      "Affected Suburbs",
+      "Reason"
+     ]
     }
    ],
    "outages": [
     {
      "network": "Evoenergy",
-     "id": "SP 150019817",
-     "location": "GUNGAHLIN",
+     "id": "SP 150020960",
+     "location": "WATSON",
      "towns": [
-      "GUNGAHLIN"
+      "WATSON"
      ],
      "status": "Active",
      "cause": "We are carrying out essential maintenance on our network in this area",
      "kind": "planned",
-     "customers": 86,
-     "start": "6/12/2026 10:00:00 PM",
-     "restore": "7/12/2026 6:00:00 AM"
+     "customers": 29,
+     "start": "7/12/2026 8:00:00 AM",
+     "restore": "7/12/2026 4:00:00 PM"
     }
    ]
   }
