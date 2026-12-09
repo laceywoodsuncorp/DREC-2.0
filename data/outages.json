@@ -1,5 +1,5 @@
 {
- "capturedAt": 1796788877690,
+ "capturedAt": 1796790676242,
  "states": {
   "nsw": {
    "state": "NSW",
@@ -17,7 +17,7 @@
      "count": 11,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690
+     "capturedAt": 1796790676242
     },
     {
      "name": "Endeavour Energy",
@@ -25,7 +25,7 @@
      "count": 243,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690
+     "capturedAt": 1796790676242
     },
     {
      "name": "Essential Energy",
@@ -33,7 +33,7 @@
      "count": 44,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=essential-energy"
     }
@@ -5213,7 +5213,7 @@
      "count": 181,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635"
     },
@@ -5223,7 +5223,7 @@
      "count": 389,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6"
     }
@@ -13227,12 +13227,12 @@
   "vic": {
    "state": "VIC",
    "name": "Victoria",
-   "count": 114,
-   "customers": 22030,
+   "count": 115,
+   "customers": 22075,
    "unplannedCount": 31,
-   "unplannedCustomers": 17569,
-   "plannedCount": 83,
-   "plannedCustomers": 4461,
+   "unplannedCustomers": 17488,
+   "plannedCount": 84,
+   "plannedCustomers": 4587,
    "networks": [
     {
      "name": "AusNet Services",
@@ -13240,7 +13240,7 @@
      "count": 78,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=ausnet-services"
     },
@@ -13250,15 +13250,29 @@
      "count": 25,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690
+     "capturedAt": 1796790676242
     },
     {
      "name": "CitiPower",
      "ok": true,
-     "count": 7,
+     "count": 8,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690
+     "capturedAt": 1796790676242,
+     "sourceUrl": "https://s3-ap-southeast-2.amazonaws.com/cppc-outage/outages.json",
+     "columns": [
+      "ORDER_ID",
+      "BUSINESS",
+      "AREA",
+      "TOWN",
+      "POSTCODE",
+      "CUSTOMERS",
+      "ETR",
+      "CREW_STATUS",
+      "CAUSE",
+      "START_TIME",
+      "PRIVATISED"
+     ]
     },
     {
      "name": "United Energy",
@@ -13266,7 +13280,7 @@
      "count": 4,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=united-energy"
     },
@@ -13276,7 +13290,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena"
     }
@@ -15067,18 +15081,19 @@
     },
     {
      "network": "CitiPower",
-     "id": "2426830-1",
-     "location": "CAULFIELD NORTH",
+     "id": "J-49635-m",
+     "location": "BRUNSWICK WEST",
      "towns": [
-      "CAULFIELD NORTH"
+      "BRUNSWICK WEST"
      ],
-     "status": "Outage Reported",
-     "cause": "Under investigation",
-     "customers": 78,
-     "start": "16:14 07-12-2026",
-     "restore": "23:30 07-12-2026",
-     "lon": 145.015029745539,
-     "lat": -37.8620662366728
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 126,
+     "start": "08:00 09-12-2026",
+     "restore": "16:00 09-12-2026",
+     "lon": 144.943837247698,
+     "lat": -37.7693729520709
     },
     {
      "network": "CitiPower",
@@ -15097,22 +15112,52 @@
     },
     {
      "network": "CitiPower",
-     "id": "2426401-1",
-     "location": "CAULFIELD NORTH",
+     "id": "2427892-1",
+     "location": "CAMBERWELL",
      "towns": [
-      "CAULFIELD NORTH"
+      "CAMBERWELL"
      ],
      "status": "Outage Reported",
      "cause": "Under investigation",
-     "customers": 5,
-     "start": "08:49 07-12-2026",
-     "restore": "23:30 07-12-2026",
-     "lon": 145.0223998796369,
-     "lat": -37.8658734833146
+     "customers": 1,
+     "start": "09:54 09-12-2026",
+     "restore": "14:00 09-12-2026",
+     "lon": 145.0658119151689,
+     "lat": -37.8362402349287
     },
     {
      "network": "CitiPower",
-     "id": "2426904-1",
+     "id": "2428148-1",
+     "location": "HAWTHORN EAST",
+     "towns": [
+      "HAWTHORN EAST"
+     ],
+     "status": "Outage Reported",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "13:59 09-12-2026",
+     "restore": "18:00 09-12-2026",
+     "lon": 145.0568388294509,
+     "lat": -37.8275551488676
+    },
+    {
+     "network": "CitiPower",
+     "id": "2428179-1",
+     "location": "NORTHCOTE",
+     "towns": [
+      "NORTHCOTE"
+     ],
+     "status": "Outage Reported",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "14:39 09-12-2026",
+     "restore": "19:00 09-12-2026",
+     "lon": 144.995030544291,
+     "lat": -37.7722459860064
+    },
+    {
+     "network": "CitiPower",
+     "id": "2428067-1",
      "location": "THORNBURY",
      "towns": [
       "THORNBURY"
@@ -15120,55 +15165,40 @@
      "status": "Outage Reported",
      "cause": "Under investigation",
      "customers": 1,
-     "start": "20:52 07-12-2026",
-     "restore": "02:30 08-12-2026",
-     "lon": 144.9900642388909,
-     "lat": -37.7526993778909
+     "start": "12:39 09-12-2026",
+     "restore": "17:00 09-12-2026",
+     "lon": 144.9966121258119,
+     "lat": -37.7561093267609
     },
     {
      "network": "CitiPower",
-     "id": "2426791-1",
-     "location": "BRUNSWICK",
+     "id": "2428206-1",
+     "location": "WEST MELBOURNE",
      "towns": [
-      "BRUNSWICK"
+      "WEST MELBOURNE"
      ],
      "status": "Outage Reported",
      "cause": "Under investigation",
      "customers": 1,
-     "start": "15:18 07-12-2026",
-     "restore": "01:30 08-12-2026",
-     "lon": 144.9671131992179,
-     "lat": -37.7697667884213
+     "start": "15:27 09-12-2026",
+     "restore": "19:30 09-12-2026",
+     "lon": 144.9333381289529,
+     "lat": -37.8159540565003
     },
     {
      "network": "CitiPower",
-     "id": "2426821-1",
-     "location": "BRUNSWICK",
+     "id": "2428200-1",
+     "location": "PRINCES HILL",
      "towns": [
-      "BRUNSWICK"
+      "PRINCES HILL"
      ],
      "status": "Outage Reported",
      "cause": "Under investigation",
      "customers": 1,
-     "start": "16:03 07-12-2026",
-     "restore": "01:30 08-12-2026",
-     "lon": 144.9671810354109,
-     "lat": -37.7697769889562
-    },
-    {
-     "network": "CitiPower",
-     "id": "2426899-1",
-     "location": "MIDDLE PARK",
-     "towns": [
-      "MIDDLE PARK"
-     ],
-     "status": "Outage Reported",
-     "cause": "Under investigation",
-     "customers": 1,
-     "start": "20:28 07-12-2026",
-     "restore": "01:00 08-12-2026",
-     "lon": 144.960580313322,
-     "lat": -37.852900413281
+     "start": "15:16 09-12-2026",
+     "restore": "19:30 09-12-2026",
+     "lon": 144.9640289444659,
+     "lat": -37.7835933126897
     },
     {
      "network": "United Energy",
@@ -15256,7 +15286,7 @@
      "count": 68,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks"
     }
@@ -16473,7 +16503,7 @@
      "count": 222,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690
+     "capturedAt": 1796790676242
     },
     {
      "name": "Horizon Power",
@@ -16481,7 +16511,7 @@
      "count": 23,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=horizon-power"
     }
@@ -20500,7 +20530,7 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690
+     "capturedAt": 1796790676242
     }
    ],
    "outages": [
@@ -20558,7 +20588,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1796788877690,
+     "capturedAt": 1796790676242,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -20591,7 +20621,7 @@
      "count": 5,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796788877690
+     "capturedAt": 1796790676242
     }
    ],
    "outages": [
