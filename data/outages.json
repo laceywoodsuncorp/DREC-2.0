@@ -1,5 +1,5 @@
 {
- "capturedAt": 1796868086604,
+ "capturedAt": 1796869877619,
  "states": {
   "nsw": {
    "state": "NSW",
@@ -17,7 +17,7 @@
      "count": 11,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604
+     "capturedAt": 1796869877619
     },
     {
      "name": "Endeavour Energy",
@@ -25,7 +25,7 @@
      "count": 243,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604
+     "capturedAt": 1796869877619
     },
     {
      "name": "Essential Energy",
@@ -33,7 +33,7 @@
      "count": 44,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=essential-energy"
     }
@@ -5188,7 +5188,7 @@
      "count": 181,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635"
     },
@@ -5198,7 +5198,7 @@
      "count": 389,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6"
     }
@@ -13119,7 +13119,7 @@
      "count": 78,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=ausnet-services"
     },
@@ -13129,7 +13129,7 @@
      "count": 25,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604
+     "capturedAt": 1796869877619
     },
     {
      "name": "CitiPower",
@@ -13137,7 +13137,7 @@
      "count": 8,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604
+     "capturedAt": 1796869877619
     },
     {
      "name": "United Energy",
@@ -13145,7 +13145,7 @@
      "count": 4,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=united-energy"
     },
@@ -13155,7 +13155,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena"
     }
@@ -15151,7 +15151,7 @@
      "count": 68,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks"
     }
@@ -16355,20 +16355,38 @@
   "wa": {
    "state": "WA",
    "name": "Western Australia",
-   "count": 257,
-   "customers": 15951,
-   "unplannedCount": 75,
-   "unplannedCustomers": 4405,
-   "plannedCount": 182,
-   "plannedCustomers": 11546,
+   "count": 261,
+   "customers": 16264,
+   "unplannedCount": 68,
+   "unplannedCustomers": 3765,
+   "plannedCount": 193,
+   "plannedCustomers": 12499,
    "networks": [
     {
      "name": "Western Power",
      "ok": true,
-     "count": 234,
+     "count": 238,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604
+     "capturedAt": 1796869877619,
+     "staleDropped": 2,
+     "sourceUrl": "https://services2.arcgis.com/tBLxde4cxSlNUxsM/ArcGIS/rest/services/WP_Outage_Prod/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
+     "columns": [
+      "OBJECTID",
+      "OUTAGETYPE",
+      "INCIDENTREF",
+      "ENARNUMBER",
+      "OUTAGESTARTTIME",
+      "ESTIMATEDRESTORATIONTIME",
+      "PLANNEDOUTAGE",
+      "NOCUSTOMERSIMPACTED",
+      "TIMEADDED",
+      "AFFECTED_AREA",
+      "AFFECTED_AREA_NOCUSTOMERS",
+      "Tags",
+      "SHAPE__Area",
+      "SHAPE__Length"
+     ]
     },
     {
      "name": "Horizon Power",
@@ -16376,7 +16394,7 @@
      "count": 23,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=horizon-power"
     }
@@ -16466,13 +16484,36 @@
       "BECKENHAM"
      ],
      "kind": "planned",
-     "customers": 471,
+     "customers": 470,
      "start": "14/12/2026 08:30 PM",
      "restore": "15/12/2026 06:30 AM",
      "lon": 115.94288419598,
      "lat": -32.0240680003872,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221291-U",
+     "location": "JERRAMUNGUP,PINGRUP,NYABING,MALLEE HILL,SOUTH LAKE GRACE,SOUTH NEWDEGATE,MILLS LAKE,LAKE GRACE,MINDARABIN,NEEDILUP",
+     "towns": [
+      "JERRAMUNGUP",
+      "PINGRUP",
+      "NYABING",
+      "MALLEE HILL",
+      "SOUTH LAKE GRACE",
+      "SOUTH NEWDEGATE",
+      "MILLS LAKE",
+      "LAKE GRACE",
+      "MINDARABIN",
+      "NEEDILUP"
+     ],
+     "kind": "unplanned",
+     "customers": 442,
+     "start": "10/12/2026 09:37 AM",
+     "restore": "10/12/2026 05:00 PM",
+     "lon": 118.155737472119,
+     "lat": -33.6398723189499
     },
     {
      "network": "Western Power",
@@ -16531,9 +16572,9 @@
      "towns": [
       "EATON"
      ],
-     "kind": "unplanned",
+     "kind": "planned",
      "customers": 322,
-     "start": "10/12/2026 07:30 AM",
+     "start": "10/12/2026 08:26 AM",
      "restore": "10/12/2026 04:00 PM",
      "lon": 115.707550875523,
      "lat": -33.3195716049577
@@ -16618,6 +16659,23 @@
      "restore": "11/12/2026 05:00 AM",
      "lon": 115.784184663004,
      "lat": -31.8883544860965,
+     "upcoming": true,
+     "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-509022-V",
+     "location": "WILLAGEE,KARDINYA",
+     "towns": [
+      "WILLAGEE",
+      "KARDINYA"
+     ],
+     "kind": "planned",
+     "customers": 255,
+     "start": "15/12/2026 07:30 AM",
+     "restore": "15/12/2026 05:00 PM",
+     "lon": 115.808119327824,
+     "lat": -32.0535784096294,
      "upcoming": true,
      "kindReported": "unplanned"
     },
@@ -16784,7 +16842,7 @@
       "CLOVERDALE"
      ],
      "kind": "planned",
-     "customers": 160,
+     "customers": 159,
      "start": "16/12/2026 07:00 AM",
      "restore": "16/12/2026 05:00 PM",
      "lon": 115.930010518695,
@@ -16820,42 +16878,12 @@
       "CLOVERDALE",
       "KEWDALE"
      ],
-     "kind": "unplanned",
+     "kind": "planned",
      "customers": 152,
-     "start": "10/12/2026 07:30 AM",
+     "start": "10/12/2026 08:32 AM",
      "restore": "10/12/2026 05:30 PM",
      "lon": 115.934582184415,
      "lat": -31.9684180834241
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-508542-V(1)",
-     "location": "GOSNELLS",
-     "towns": [
-      "GOSNELLS"
-     ],
-     "kind": "unplanned",
-     "customers": 151,
-     "start": "10/12/2026 07:00 AM",
-     "restore": "10/12/2026 02:00 PM",
-     "lon": 115.979549509223,
-     "lat": -32.0933400905863
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-509022-V",
-     "location": "WILLAGEE",
-     "towns": [
-      "WILLAGEE"
-     ],
-     "kind": "planned",
-     "customers": 139,
-     "start": "15/12/2026 07:30 AM",
-     "restore": "15/12/2026 05:00 PM",
-     "lon": 115.808119327824,
-     "lat": -32.0535784096294,
-     "upcoming": true,
-     "kindReported": "unplanned"
     },
     {
      "network": "Western Power",
@@ -16894,25 +16922,6 @@
      "lat": -34.1704466381172,
      "upcoming": true,
      "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2218141-U",
-     "location": "GAIRDNER,JERRAMUNGUP,BOXWOOD HILL,BREMER BAY,MONJEBUP,NEEDILUP",
-     "towns": [
-      "GAIRDNER",
-      "JERRAMUNGUP",
-      "BOXWOOD HILL",
-      "BREMER BAY",
-      "MONJEBUP",
-      "NEEDILUP"
-     ],
-     "kind": "unplanned",
-     "customers": 127,
-     "start": "09/12/2026 06:23 PM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 118.566926031946,
-     "lat": -34.2222407598209
     },
     {
      "network": "Western Power",
@@ -17085,21 +17094,20 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2217781-U",
-     "location": "CANNA,GUTHA,TARDUN,PINTHARUKA,PINDAR",
+     "id": "INCD-2221541-U",
+     "location": "MARDELLA,MUNDIJONG",
      "towns": [
-      "CANNA",
-      "GUTHA",
-      "TARDUN",
-      "PINTHARUKA",
-      "PINDAR"
+      "MARDELLA",
+      "MUNDIJONG"
      ],
-     "kind": "unplanned",
-     "customers": 99,
-     "start": "09/12/2026 04:58 PM",
-     "restore": "10/12/2026 02:00 PM",
-     "lon": 115.681600298679,
-     "lat": -28.843233073335
+     "kind": "planned",
+     "customers": 95,
+     "start": "16/12/2026 07:30 AM",
+     "restore": "16/12/2026 05:30 PM",
+     "lon": 115.960509145448,
+     "lat": -32.3050879629135,
+     "upcoming": true,
+     "kindReported": "unplanned"
     },
     {
      "network": "Western Power",
@@ -17133,20 +17141,6 @@
      "lat": -31.7679477237055,
      "upcoming": true,
      "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2135511-U",
-     "location": "COOLGARDIE",
-     "towns": [
-      "COOLGARDIE"
-     ],
-     "kind": "unplanned",
-     "customers": 91,
-     "start": "10/12/2026 07:00 AM",
-     "restore": "10/12/2026 12:00 PM",
-     "lon": 121.163415549103,
-     "lat": -30.9529708232857
     },
     {
      "network": "Western Power",
@@ -17292,6 +17286,20 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2220931-U",
+     "location": "SOUTH FREMANTLE",
+     "towns": [
+      "SOUTH FREMANTLE"
+     ],
+     "kind": "unplanned",
+     "customers": 73,
+     "start": "10/12/2026 08:33 AM",
+     "restore": "10/12/2026 02:00 PM",
+     "lon": 115.75494019039,
+     "lat": -32.0662408256766
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-515472-V",
      "location": "MEELON,COOLUP",
      "towns": [
@@ -17348,31 +17356,20 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2219591-U",
-     "location": "ARGYLE",
+     "id": "INCD-2217781-U",
+     "location": "CANNA,TARDUN,GUTHA,PINDAR",
      "towns": [
-      "ARGYLE"
+      "CANNA",
+      "TARDUN",
+      "GUTHA",
+      "PINDAR"
      ],
      "kind": "unplanned",
-     "customers": 69,
-     "start": "10/12/2026 12:57 AM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 115.763817285433,
-     "lat": -33.5289429303843
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2219561-U",
-     "location": "NARRIKUP",
-     "towns": [
-      "NARRIKUP"
-     ],
-     "kind": "unplanned",
-     "customers": 69,
-     "start": "10/12/2026 12:55 AM",
-     "restore": "10/12/2026 12:00 PM",
-     "lon": 117.542923740994,
-     "lat": -34.733456598765
+     "customers": 68,
+     "start": "09/12/2026 04:58 PM",
+     "restore": "10/12/2026 02:00 PM",
+     "lon": 115.681600298679,
+     "lat": -28.843233073335
     },
     {
      "network": "Western Power",
@@ -17461,9 +17458,9 @@
      "towns": [
       "JARRAHDALE"
      ],
-     "kind": "unplanned",
+     "kind": "planned",
      "customers": 62,
-     "start": "10/12/2026 07:30 AM",
+     "start": "10/12/2026 07:56 AM",
      "restore": "10/12/2026 05:00 PM",
      "lon": 116.022359290027,
      "lat": -32.3239405279613
@@ -17478,25 +17475,9 @@
      "kind": "unplanned",
      "customers": 62,
      "start": "10/12/2026 03:54 AM",
-     "restore": "10/12/2026 06:00 PM",
+     "restore": "10/12/2026 12:00 PM",
      "lon": 115.67902184276,
      "lat": -33.0027202684529
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-514952-V",
-     "location": "NORTH DANDALUP,FAIRBRIDGE,WHITTAKER",
-     "towns": [
-      "NORTH DANDALUP",
-      "FAIRBRIDGE",
-      "WHITTAKER"
-     ],
-     "kind": "unplanned",
-     "customers": 61,
-     "start": "10/12/2026 07:30 AM",
-     "restore": "10/12/2026 04:00 PM",
-     "lon": 115.926525380583,
-     "lat": -32.5464090259501
     },
     {
      "network": "Western Power",
@@ -17539,9 +17520,9 @@
       "LAKE JASPER",
       "SCOTT RIVER"
      ],
-     "kind": "unplanned",
+     "kind": "planned",
      "customers": 58,
-     "start": "10/12/2026 09:00 AM",
+     "start": "10/12/2026 10:24 AM",
      "restore": "10/12/2026 03:30 PM",
      "lon": 113.516602231561,
      "lat": -33.1030986083501
@@ -17595,6 +17576,20 @@
      "lat": -32.7941441323227,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221051-U",
+     "location": "NORANDA",
+     "towns": [
+      "NORANDA"
+     ],
+     "kind": "unplanned",
+     "customers": 56,
+     "start": "10/12/2026 08:53 AM",
+     "restore": "10/12/2026 02:30 PM",
+     "lon": 115.90936954573,
+     "lat": -31.8757937553215
     },
     {
      "network": "Western Power",
@@ -17878,26 +17873,12 @@
      "towns": [
       "COTTESLOE"
      ],
-     "kind": "unplanned",
+     "kind": "planned",
      "customers": 43,
-     "start": "10/12/2026 07:00 AM",
+     "start": "10/12/2026 08:31 AM",
      "restore": "10/12/2026 05:00 PM",
      "lon": 115.752206333112,
      "lat": -31.991097829125
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-84153-W",
-     "location": "BALDIVIS",
-     "towns": [
-      "BALDIVIS"
-     ],
-     "kind": "unplanned",
-     "customers": 42,
-     "start": "10/12/2026 07:00 AM",
-     "restore": "10/12/2026 04:00 PM",
-     "lon": 115.829969156481,
-     "lat": -32.3497625950858
     },
     {
      "network": "Western Power",
@@ -17918,6 +17899,20 @@
      "restore": "Unknown",
      "lon": 115.382756329282,
      "lat": -28.6699027995628
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-84153-W",
+     "location": "BALDIVIS",
+     "towns": [
+      "BALDIVIS"
+     ],
+     "kind": "planned",
+     "customers": 42,
+     "start": "10/12/2026 09:09 AM",
+     "restore": "10/12/2026 04:00 PM",
+     "lon": 115.829969156481,
+     "lat": -32.3497625950858
     },
     {
      "network": "Western Power",
@@ -18007,6 +18002,22 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2220991-U",
+     "location": "BOWELLING,DURANILLIN,DARKAN",
+     "towns": [
+      "BOWELLING",
+      "DURANILLIN",
+      "DARKAN"
+     ],
+     "kind": "unplanned",
+     "customers": 32,
+     "start": "10/12/2026 08:27 AM",
+     "restore": "10/12/2026 02:00 PM",
+     "lon": 116.580402254087,
+     "lat": -33.4461025488505
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-2206141-U",
      "location": "CHERRY TREE POOL,CARROLUP,BOSCABEL",
      "towns": [
@@ -18042,6 +18053,20 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2221371-U",
+     "location": "MEELON",
+     "towns": [
+      "MEELON"
+     ],
+     "kind": "unplanned",
+     "customers": 30,
+     "start": "10/12/2026 09:56 AM",
+     "restore": "10/12/2026 02:30 PM",
+     "lon": 115.939215422461,
+     "lat": -32.7340395237449
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-2206021-U",
      "location": "BRIDGETOWN,GLENLYNN,KANGAROO GULLY",
      "towns": [
@@ -18068,14 +18093,12 @@
       "SOUTH QUAIRADING",
       "QUAIRADING"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 28,
      "start": "10/12/2026 10:30 AM",
      "restore": "10/12/2026 06:30 PM",
      "lon": 117.305011669969,
-     "lat": -31.9958714949362,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -31.9958714949362
     },
     {
      "network": "Western Power",
@@ -18176,6 +18199,34 @@
      "lat": -30.7985409284844,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-514952-V",
+     "location": "NORTH DANDALUP",
+     "towns": [
+      "NORTH DANDALUP"
+     ],
+     "kind": "planned",
+     "customers": 27,
+     "start": "10/12/2026 07:58 AM",
+     "restore": "10/12/2026 04:00 PM",
+     "lon": 115.926525380583,
+     "lat": -32.5464090259501
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221301-U",
+     "location": "KARLGARIN",
+     "towns": [
+      "KARLGARIN"
+     ],
+     "kind": "unplanned",
+     "customers": 27,
+     "start": "10/12/2026 09:05 AM",
+     "restore": "10/12/2026 03:00 PM",
+     "lon": 118.70558590175,
+     "lat": -32.5021915863876
     },
     {
      "network": "Western Power",
@@ -18330,20 +18381,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-84893-W",
-     "location": "SOUTH LAKE",
-     "towns": [
-      "SOUTH LAKE"
-     ],
-     "kind": "unplanned",
-     "customers": 24,
-     "start": "10/12/2026 08:30 AM",
-     "restore": "10/12/2026 02:30 PM",
-     "lon": 115.836760126279,
-     "lat": -32.1148419095518
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-515302-V",
      "location": "KWOLYIN,PANTAPIN,YOTING,SHACKLETON",
      "towns": [
@@ -18376,6 +18413,20 @@
      "lat": -31.9515266291741,
      "upcoming": true,
      "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-84893-W",
+     "location": "SOUTH LAKE",
+     "towns": [
+      "SOUTH LAKE"
+     ],
+     "kind": "planned",
+     "customers": 24,
+     "start": "10/12/2026 09:39 AM",
+     "restore": "10/12/2026 02:30 PM",
+     "lon": 115.836760126279,
+     "lat": -32.1148419095518
     },
     {
      "network": "Western Power",
@@ -18412,21 +18463,6 @@
      "restore": "10/12/2026 06:00 PM",
      "lon": 117.592975494377,
      "lat": -31.9777382002553
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2219151-U",
-     "location": "WAROONA,MEELON",
-     "towns": [
-      "WAROONA",
-      "MEELON"
-     ],
-     "kind": "unplanned",
-     "customers": 23,
-     "start": "09/12/2026 10:10 PM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 115.905938949728,
-     "lat": -32.8013015812029
     },
     {
      "network": "Western Power",
@@ -18550,6 +18586,21 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2221191-U",
+     "location": "REDMOND,NARRIKUP",
+     "towns": [
+      "REDMOND",
+      "NARRIKUP"
+     ],
+     "kind": "unplanned",
+     "customers": 20,
+     "start": "10/12/2026 09:10 AM",
+     "restore": "10/12/2026 02:30 PM",
+     "lon": 117.662272714882,
+     "lat": -34.8342580906705
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-514972-V",
      "location": "BRUCE ROCK",
      "towns": [
@@ -18596,6 +18647,22 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2221081-U",
+     "location": "WELSHPOOL",
+     "towns": [
+      "WELSHPOOL"
+     ],
+     "kind": "planned",
+     "customers": 19,
+     "start": "16/12/2026 06:30 PM",
+     "restore": "17/12/2026 06:30 AM",
+     "lon": 115.947671681049,
+     "lat": -31.9958097044013,
+     "upcoming": true,
+     "kindReported": "unplanned"
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-85493-W",
      "location": "BINDOON",
      "towns": [
@@ -18626,35 +18693,6 @@
      "lat": -32.1198872338714,
      "upcoming": true,
      "kindReported": "unplanned"
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2220291-U",
-     "location": "TREETON,KALOORUP",
-     "towns": [
-      "TREETON",
-      "KALOORUP"
-     ],
-     "kind": "unplanned",
-     "customers": 17,
-     "start": "10/12/2026 05:38 AM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 115.201480631233,
-     "lat": -33.8201353664445
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2219741-U",
-     "location": "REDMOND",
-     "towns": [
-      "REDMOND"
-     ],
-     "kind": "unplanned",
-     "customers": 17,
-     "start": "10/12/2026 01:05 AM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 117.691031223183,
-     "lat": -34.8881748547447
     },
     {
      "network": "Western Power",
@@ -18750,6 +18788,21 @@
      "restore": "10/12/2026 06:00 PM",
      "lon": 117.727320663345,
      "lat": -33.1447390858464
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2220791-U",
+     "location": "KALGUP,AMBERGATE",
+     "towns": [
+      "KALGUP",
+      "AMBERGATE"
+     ],
+     "kind": "unplanned",
+     "customers": 15,
+     "start": "10/12/2026 08:03 AM",
+     "restore": "10/12/2026 01:30 PM",
+     "lon": 115.347819541732,
+     "lat": -33.714797261306
     },
     {
      "network": "Western Power",
@@ -18870,17 +18923,17 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2220081-U",
-     "location": "HENTY",
+     "id": "INCD-2219561-U",
+     "location": "NARRIKUP",
      "towns": [
-      "HENTY"
+      "NARRIKUP"
      ],
      "kind": "unplanned",
      "customers": 14,
-     "start": "10/12/2026 05:05 AM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 115.796024913895,
-     "lat": -33.3669931072104
+     "start": "10/12/2026 12:55 AM",
+     "restore": "10/12/2026 12:00 PM",
+     "lon": 117.613995407273,
+     "lat": -34.8284130588645
     },
     {
      "network": "Western Power",
@@ -18927,21 +18980,6 @@
      "restore": "10/12/2026 06:00 PM",
      "lon": 116.789904419735,
      "lat": -33.869377038841
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2218371-U",
-     "location": "AMELUP,STIRLING RANGE NATIONAL PARK",
-     "towns": [
-      "AMELUP",
-      "STIRLING RANGE NATIONAL PARK"
-     ],
-     "kind": "unplanned",
-     "customers": 13,
-     "start": "09/12/2026 07:04 PM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 118.160943855079,
-     "lat": -34.2661215243543
     },
     {
      "network": "Western Power",
@@ -18994,33 +19032,35 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2205521-U",
-     "location": "DULBELLING",
+     "id": "INCD-2221431-U",
+     "location": "WATHEROO,NAMBAN",
      "towns": [
-      "DULBELLING"
+      "WATHEROO",
+      "NAMBAN"
      ],
      "kind": "unplanned",
-     "customers": 11,
-     "start": "10/12/2026 07:30 AM",
-     "restore": "10/12/2026 05:30 PM",
-     "lon": 117.247568577529,
-     "lat": -31.9924359561707
+     "customers": 12,
+     "start": "10/12/2026 10:00 AM",
+     "restore": "10/12/2026 05:00 PM",
+     "lon": 115.997610011348,
+     "lat": -30.2754659096156
     },
     {
      "network": "Western Power",
-     "id": "INCD-2205711-U",
-     "location": "NORTH TAMMIN,WYALKATCHEM,KORRELOCKING",
+     "id": "INCD-2221511-U(1)",
+     "location": "NALYERLUP,COWALELLUP,MONJEBUP,AMELUP",
      "towns": [
-      "NORTH TAMMIN",
-      "WYALKATCHEM",
-      "KORRELOCKING"
+      "NALYERLUP",
+      "COWALELLUP",
+      "MONJEBUP",
+      "AMELUP"
      ],
      "kind": "unplanned",
-     "customers": 11,
-     "start": "10/12/2026 07:30 AM",
-     "restore": "10/12/2026 05:30 PM",
-     "lon": 117.396324704439,
-     "lat": -31.3881406793108
+     "customers": 12,
+     "start": "10/12/2026 08:08 AM",
+     "restore": "10/12/2026 03:00 PM",
+     "lon": 118.471705811081,
+     "lat": -34.2452507281408
     },
     {
      "network": "Western Power",
@@ -19039,21 +19079,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2218251-U",
-     "location": "JACKITUP,MINDARABIN",
-     "towns": [
-      "JACKITUP",
-      "MINDARABIN"
-     ],
-     "kind": "unplanned",
-     "customers": 11,
-     "start": "09/12/2026 06:41 PM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 118.158909950698,
-     "lat": -33.8231486191523
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-2218031-U",
      "location": "LAKE TOOLBRUNUP",
      "towns": [
@@ -19068,17 +19093,46 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-514962-V",
-     "location": "BALINGUP",
+     "id": "INCD-2205521-U",
+     "location": "DULBELLING",
      "towns": [
-      "BALINGUP"
+      "DULBELLING"
+     ],
+     "kind": "planned",
+     "customers": 11,
+     "start": "10/12/2026 07:41 AM",
+     "restore": "10/12/2026 05:30 PM",
+     "lon": 117.247568577529,
+     "lat": -31.9924359561707
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221221-U",
+     "location": "GNOWANGERUP",
+     "towns": [
+      "GNOWANGERUP"
      ],
      "kind": "unplanned",
-     "customers": 10,
-     "start": "10/12/2026 08:00 AM",
-     "restore": "10/12/2026 04:00 PM",
-     "lon": 115.951275193759,
-     "lat": -33.779563712748
+     "customers": 11,
+     "start": "10/12/2026 08:48 AM",
+     "restore": "10/12/2026 03:00 PM",
+     "lon": 118.003623388778,
+     "lat": -33.9421483664571
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221551-U",
+     "location": "WYALKATCHEM,KORRELOCKING",
+     "towns": [
+      "WYALKATCHEM",
+      "KORRELOCKING"
+     ],
+     "kind": "unplanned",
+     "customers": 11,
+     "start": "10/12/2026 07:49 AM",
+     "restore": "10/12/2026 05:30 PM",
+     "lon": 117.344503173826,
+     "lat": -31.2508235339462
     },
     {
      "network": "Western Power",
@@ -19126,6 +19180,34 @@
      "restore": "10/12/2026 06:00 PM",
      "lon": 117.677001933354,
      "lat": -33.7270018989172
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2220561-U",
+     "location": "WELLARD",
+     "towns": [
+      "WELLARD"
+     ],
+     "kind": "unplanned",
+     "customers": 10,
+     "start": "10/12/2026 06:42 AM",
+     "restore": "10/12/2026 12:30 PM",
+     "lon": 115.868098598771,
+     "lat": -32.2757556449743
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-514962-V",
+     "location": "BALINGUP",
+     "towns": [
+      "BALINGUP"
+     ],
+     "kind": "planned",
+     "customers": 10,
+     "start": "10/12/2026 09:30 AM",
+     "restore": "10/12/2026 04:00 PM",
+     "lon": 115.951275193759,
+     "lat": -33.779563712748
     },
     {
      "network": "Western Power",
@@ -19223,36 +19305,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2219171-U",
-     "location": "DALWALLINU,NUGADONG",
-     "towns": [
-      "DALWALLINU",
-      "NUGADONG"
-     ],
-     "kind": "unplanned",
-     "customers": 9,
-     "start": "09/12/2026 08:53 PM",
-     "restore": "10/12/2026 02:00 PM",
-     "lon": 116.757442418029,
-     "lat": -30.1863810698952
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2205611-U",
-     "location": "WYALKATCHEM,KORRELOCKING",
-     "towns": [
-      "WYALKATCHEM",
-      "KORRELOCKING"
-     ],
-     "kind": "unplanned",
-     "customers": 8,
-     "start": "10/12/2026 07:30 AM",
-     "restore": "10/12/2026 03:30 PM",
-     "lon": 117.407690825421,
-     "lat": -31.2531067459118
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-2216201-U",
      "location": "SOUTH YELBENI",
      "towns": [
@@ -19285,17 +19337,17 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2220101-U",
-     "location": "CAPEL",
+     "id": "INCD-2221461-U",
+     "location": "KONDININ",
      "towns": [
-      "CAPEL"
+      "KONDININ"
      ],
      "kind": "unplanned",
      "customers": 8,
-     "start": "10/12/2026 04:03 AM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 115.554428356919,
-     "lat": -33.5339536355449
+     "start": "10/12/2026 08:27 AM",
+     "restore": "10/12/2026 03:00 PM",
+     "lon": 118.354448039715,
+     "lat": -32.4068468434804
     },
     {
      "network": "Western Power",
@@ -19365,20 +19417,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2219721-U",
-     "location": "LOWDEN",
-     "towns": [
-      "LOWDEN"
-     ],
-     "kind": "unplanned",
-     "customers": 7,
-     "start": "10/12/2026 02:11 AM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 115.965296613448,
-     "lat": -33.5266448503148
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-2219061-U",
      "location": "PINGRUP",
      "towns": [
@@ -19390,6 +19428,34 @@
      "restore": "10/12/2026 06:00 PM",
      "lon": 118.810513018437,
      "lat": -33.392337220645
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221441-U",
+     "location": "AJANA",
+     "towns": [
+      "AJANA"
+     ],
+     "kind": "unplanned",
+     "customers": 7,
+     "start": "10/12/2026 10:02 AM",
+     "restore": "10/12/2026 03:00 PM",
+     "lon": 114.60562461961,
+     "lat": -27.9694776853955
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221521-U",
+     "location": "AJANA",
+     "towns": [
+      "AJANA"
+     ],
+     "kind": "unplanned",
+     "customers": 7,
+     "start": "10/12/2026 06:43 AM",
+     "restore": "10/12/2026 03:00 PM",
+     "lon": 114.60562461961,
+     "lat": -27.9694776853955
     },
     {
      "network": "Western Power",
@@ -19581,6 +19647,20 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2220761-U",
+     "location": "PARKLANDS",
+     "towns": [
+      "PARKLANDS"
+     ],
+     "kind": "unplanned",
+     "customers": 6,
+     "start": "10/12/2026 06:51 AM",
+     "restore": "10/12/2026 01:00 PM",
+     "lon": 115.782146584152,
+     "lat": -32.4882161401894
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-2205551-U",
      "location": "HINES HILL,NORTH BAANDEE,BAANDEE",
      "towns": [
@@ -19693,33 +19773,17 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2220121-U",
-     "location": "CARROLUP,MARRACOONDA",
+     "id": "INCD-2220591-U",
+     "location": "KENDENUP",
      "towns": [
-      "CARROLUP",
-      "MARRACOONDA"
+      "KENDENUP"
      ],
      "kind": "unplanned",
      "customers": 5,
-     "start": "10/12/2026 04:51 AM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 117.375325150962,
-     "lat": -33.6987912690362
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2220451-U",
-     "location": "TORBAY,REDMOND WEST",
-     "towns": [
-      "TORBAY",
-      "REDMOND WEST"
-     ],
-     "kind": "unplanned",
-     "customers": 5,
-     "start": "10/12/2026 07:10 AM",
-     "restore": "10/12/2026 12:00 PM",
-     "lon": 117.599077428506,
-     "lat": -34.957628839732
+     "start": "10/12/2026 05:54 AM",
+     "restore": "10/12/2026 12:30 PM",
+     "lon": 117.561343572825,
+     "lat": -34.4996432717323
     },
     {
      "network": "Western Power",
@@ -19734,21 +19798,6 @@
      "restore": "10/12/2026 05:00 PM",
      "lon": 115.858582410793,
      "lat": -31.7712756080759
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2205701-U",
-     "location": "CHERRY TREE POOL,KOJONUP",
-     "towns": [
-      "CHERRY TREE POOL",
-      "KOJONUP"
-     ],
-     "kind": "unplanned",
-     "customers": 4,
-     "start": "10/12/2026 07:30 AM",
-     "restore": "10/12/2026 05:30 PM",
-     "lon": 117.287620020167,
-     "lat": -33.8315477295517
     },
     {
      "network": "Western Power",
@@ -19800,21 +19849,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2220411-U",
-     "location": "YORNANING,LOL GRAY",
-     "towns": [
-      "YORNANING",
-      "LOL GRAY"
-     ],
-     "kind": "unplanned",
-     "customers": 4,
-     "start": "10/12/2026 05:52 AM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 117.065374418578,
-     "lat": -32.7535649386532
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-2217921-U",
      "location": "SOUTH DATATINE",
      "towns": [
@@ -19826,6 +19860,65 @@
      "restore": "10/12/2026 06:00 PM",
      "lon": 117.796222831737,
      "lat": -33.517467529522
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2205701-U",
+     "location": "CHERRY TREE POOL,KOJONUP",
+     "towns": [
+      "CHERRY TREE POOL",
+      "KOJONUP"
+     ],
+     "kind": "planned",
+     "customers": 4,
+     "start": "10/12/2026 08:05 AM",
+     "restore": "10/12/2026 05:30 PM",
+     "lon": 117.287620020167,
+     "lat": -33.8315477295517
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221401-U",
+     "location": "KURRENKUTTEN,SOUTH KUMMININ",
+     "towns": [
+      "KURRENKUTTEN",
+      "SOUTH KUMMININ"
+     ],
+     "kind": "unplanned",
+     "customers": 4,
+     "start": "09/12/2026 08:54 PM",
+     "restore": "10/12/2026 02:30 PM",
+     "lon": 118.187354681063,
+     "lat": -32.2592307983866
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2221421-U",
+     "location": "DOODLAKINE",
+     "towns": [
+      "DOODLAKINE"
+     ],
+     "kind": "unplanned",
+     "customers": 4,
+     "start": "10/12/2026 08:38 AM",
+     "restore": "10/12/2026 02:30 PM",
+     "lon": 117.856479950704,
+     "lat": -31.4981029852927
+    },
+    {
+     "network": "Western Power",
+     "id": "INCD-2218141-U",
+     "location": "GAIRDNER,BREMER BAY",
+     "towns": [
+      "GAIRDNER",
+      "BREMER BAY"
+     ],
+     "kind": "unplanned",
+     "customers": 4,
+     "start": "09/12/2026 06:23 PM",
+     "restore": "10/12/2026 06:00 PM",
+     "lon": 119.247483478447,
+     "lat": -34.259308703499
     },
     {
      "network": "Western Power",
@@ -19970,19 +20063,31 @@
     },
     {
      "network": "Western Power",
+     "id": "INCD-2221471-U",
+     "location": "BIBRA LAKE",
+     "towns": [
+      "BIBRA LAKE"
+     ],
+     "kind": "unplanned",
+     "customers": 3,
+     "start": "10/12/2026 08:29 AM",
+     "restore": "10/12/2026 03:00 PM",
+     "lon": 115.796191680738,
+     "lat": -32.1124720019388
+    },
+    {
+     "network": "Western Power",
      "id": "INCD-2205501-U",
      "location": "DOODLAKINE",
      "towns": [
       "DOODLAKINE"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 2,
      "start": "10/12/2026 10:30 AM",
      "restore": "10/12/2026 06:00 PM",
      "lon": 117.868215553254,
-     "lat": -31.5728289569682,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -31.5728289569682
     },
     {
      "network": "Western Power",
@@ -20163,20 +20268,6 @@
     },
     {
      "network": "Western Power",
-     "id": "INCD-2220231-U",
-     "location": "BENCUBBIN",
-     "towns": [
-      "BENCUBBIN"
-     ],
-     "kind": "unplanned",
-     "customers": 2,
-     "start": "10/12/2026 06:05 AM",
-     "restore": "10/12/2026 06:30 PM",
-     "lon": 117.866804714964,
-     "lat": -30.9173684438587
-    },
-    {
-     "network": "Western Power",
      "id": "INCD-2216381-U",
      "location": "WEST HOLLETON",
      "towns": [
@@ -20188,20 +20279,6 @@
      "restore": "10/12/2026 06:00 PM",
      "lon": 118.979602826213,
      "lat": -32.0289640037706
-    },
-    {
-     "network": "Western Power",
-     "id": "INCD-2219051-U",
-     "location": "ELGIN",
-     "towns": [
-      "ELGIN"
-     ],
-     "kind": "unplanned",
-     "customers": 2,
-     "start": "09/12/2026 09:38 PM",
-     "restore": "10/12/2026 06:00 PM",
-     "lon": 115.635093994499,
-     "lat": -33.5054328066657
     },
     {
      "network": "Horizon Power",
@@ -20616,7 +20693,7 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604
+     "capturedAt": 1796869877619
     }
    ],
    "outages": [
@@ -20674,7 +20751,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1796868086604,
+     "capturedAt": 1796869877619,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -20707,7 +20784,7 @@
      "count": 5,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1796868086604
+     "capturedAt": 1796869877619
     }
    ],
    "outages": [
