@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function kiwis(label, req, keep) {
   const url = BASE + req;
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 60000);
+  const t = setTimeout(() => ctrl.abort(), 150000);
   let row;
   try {
     const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: ctrl.signal });
@@ -34,6 +34,33 @@ async function kiwis(label, req, keep) {
 /* KiWIS JSON tables are [headerRow, ...rows]. */
 const table = (j) => Array.isArray(j) && Array.isArray(j[0]) ? j.slice(1).map((r) => Object.fromEntries(j[0].map((k, i) => [k, r[i]]))) : [];
 
+/* Round two: the full storage-volume series list timed out, so narrower
+   questions. Storage stations with BOM's own capacity figure; every series
+   one known dam has, with coverage; its recent values; then the list of
+   volume series for the one series name that turns out current. */
+if (process.env.ROUND !== '1') {
+  const SF = 'station_name,station_no,station_id,station_latitude,station_longitude,FullStorageVolume,FullStorageLevel,DATA_OWNER,catchment_name';
+  const stations = await kiwis('storage stations', 'getStationList&parametertype_name=Storage%20Volume&returnfields=' + encodeURIComponent(SF), 6000);
+  const sRows = table(stations);
+  out.storageStations = { count: sRows.length, withCapacity: sRows.filter((r) => Number(r.FullStorageVolume) > 0).length,
+    owners: [...new Set(sRows.map((r) => r.DATA_OWNER))].slice(0, 60), sample: sRows.slice(0, 10) };
+  console.log('storage stations: ' + sRows.length + ', with FullStorageVolume: ' + out.storageStations.withCapacity + '; owners: ' + out.storageStations.owners.slice(0, 25).join(' | '));
+  for (const name of ['Wivenhoe*', 'Warragamba*', 'Thomson*']) {
+    const ts = table(await kiwis('series at ' + name, 'getTimeseriesList&station_name=' + encodeURIComponent(name) +
+      '&returnfields=' + encodeURIComponent('station_name,station_no,ts_id,ts_name,parametertype_name,ts_unitname,coverage'), 8000));
+    const vol = ts.filter((r) => /Storage Volume|Storage Level|Percent/i.test(r.parametertype_name));
+    out['series_' + name] = vol;
+    console.log('  ' + name + ': ' + vol.map((r) => r.parametertype_name + ' / ' + r.ts_name + ' (' + r.ts_id + ') to ' + r.to).slice(0, 30).join('\n      '));
+    const ids = vol.filter((r) => /Storage Volume/.test(r.parametertype_name) && /AsStored|DailyMean/.test(r.ts_name)).map((r) => r.ts_id).slice(0, 4);
+    if (ids.length) {
+      const v = await kiwis('values ' + name, 'getTimeseriesValues&ts_id=' + ids.join(',') + '&period=P5D&returnfields=Timestamp,Value,Quality%20Code', 5000);
+      console.log('    values: ' + JSON.stringify((v || []).map((x) => ({ id: x.ts_id, rows: x.rows, last: (x.data || []).slice(-2) }))).slice(0, 900));
+    }
+  }
+  writeFileSync('data/bom-storages-probe.json', JSON.stringify(out, null, 1) + '\n');
+  console.log('wrote data/bom-storages-probe.json');
+  process.exit(0);
+}
 const info = await kiwis('request info', 'getRequestInfo', 100000);
 const infoText = JSON.stringify(info || '');
 out.terms = [...new Set(infoText.match(/[^"]{0,200}(licen[cs]e|copyright|creative commons|attribution)[^"]{0,200}/gi) || [])].slice(0, 10);
