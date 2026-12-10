@@ -281,6 +281,17 @@ const server = http.createServer((req, res) => {
     if (u.searchParams.get('adri') === 'off') return send(404, 'not found', 'text/plain');
     return send(200, JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'adri.json'), 'utf8')));
   }
+  /* Dam levels: a trim of a real capture, times moved to now (the capture
+     half an hour ago, each reading as many days old as it was). */
+  if (u.pathname === '/api/data/dams.json') {
+    const sc = u.searchParams.get('dams');
+    if (sc === 'off') return send(404, 'not found', 'text/plain');
+    const snap = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'dams-snapshot.json'), 'utf8'));
+    const shift = Date.now() - snap.capturedAt - 30 * 60000;
+    snap.capturedAt += shift; snap.newestReading += shift; snap.medianReading += shift;
+    snap.storages.forEach((x) => { x.at += shift; if (x.levelAt) x.levelAt += shift; });
+    return send(200, snap);
+  }
   if (u.pathname === '/data/road-flooding.json' || u.pathname === '/api/data/road-flooding.json') {
     const sc = u.searchParams.get('roads');
     if (sc === 'off') return send(404, 'not found', 'text/plain');

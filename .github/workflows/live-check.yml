@@ -70,12 +70,12 @@ jobs:
           # /api/data (the newer of the committed and deployed copies),
           # outages through /api/outages. The static /data files are only as
           # new as the last deploy.
-          for f in rivers road-flooding; do
+          for f in rivers dams; do
             curl -sS -m 25 -D - -o /dev/null "$base/api/data/$f.json" | tr -d '\r' | awk -v f="$f" -F': ' 'tolower($1)=="x-data-from"{from=$2} tolower($1)=="x-captured-at"{at=$2} END{print "page reads /api/data/" f ".json: captured " at " (from the " from ")"}' || true
           done
           curl -sS -m 25 "$base/api/outages" -o /tmp/all.json || true
           node -e 'try{const j=JSON.parse(require("fs").readFileSync("/tmp/all.json","utf8"));const t=[];JSON.stringify(j,(k,v)=>{if(k==="capturedAt"&&typeof v==="number")t.push(v);return v});const m=Math.max(...t);console.log("page reads /api/outages: newest capture "+(isFinite(m)?Math.round((Date.now()-m)/60000)+" min ago ("+new Date(m).toISOString()+")":"(none found)"))}catch(e){console.log("/api/outages unreadable: "+e.message)}'
-          for f in outages rivers road-flooding; do
+          for f in outages rivers dams; do
             curl -sS -m 25 -o /tmp/$f.json "$base/data/$f.json" || true
             node -e 'const f=process.argv[1];try{const j=JSON.parse(require("fs").readFileSync("/tmp/"+f+".json","utf8"));const t=j.capturedAt||j.builtAt;console.log("static /data/"+f+".json (last deploy) captured "+(t?Math.round((Date.now()-t)/60000)+" min ago ("+new Date(t).toISOString()+")":"(no time)"))}catch(e){console.log("live /data/"+f+".json unreadable: "+e.message)}' "$f"
           done

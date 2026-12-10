@@ -708,77 +708,67 @@ const check = (n, c, x) => {
     check('no page errors', p._errs.length === 0, p._errs);
     await p.close();
   }
-  console.log('\n== flooded roads, by severity, with the time since each report ==');
+  console.log('\n== dam levels, above full supply first ==');
   {
-    /* The fixture is real road-authority records: three Live Traffic NSW
-       flood hazards, three Traffic SA closures, one Main Roads WA incident
-       and a Road Report NT closure (test/fixtures/road-snapshot.json).
-       QLDTraffic has no key, as on the live site today. */
+    /* The fixture is a trim of a real BOM capture (test/fixtures/dams-snapshot.json):
+       42 storages, 8 above full supply (2 of them with their percentage
+       withheld), 5 at 90-100%. Flooded roads were this tab until 10 December. */
     const p = await open('rivers=major');
     await p.waitForTimeout(600);
-    check('the flooding section has a second tab, with its count',
-      /Flooded roads\s*8/.test(await p.$eval('#ftab-roads', e => e.innerText)), await p.$eval('#ftab-roads', e => e.innerText));
-    check('rivers are the tab shown first', !(await p.$eval('#floodPaneRivers', e => e.hidden)) && await p.$eval('#floodPaneRoads', e => e.hidden));
-    await p.click('#ftab-roads');
+    check('the flooding section has a Dam levels tab, with how many are above full supply',
+      /Dam levels\s*8 above full/.test(await p.$eval('#ftab-dams', e => e.innerText)), await p.$eval('#ftab-dams', e => e.innerText));
+    check('and no flooded-roads tab', !(await p.$('#ftab-roads')) && !(await p.$('#floodPaneRoads')));
+    check('rivers are the tab shown first', !(await p.$eval('#floodPaneRivers', e => e.hidden)) && await p.$eval('#floodPaneDams', e => e.hidden));
+    await p.click('#ftab-dams');
     await p.waitForTimeout(200);
-    check('opening it shows roads and hides the river view',
-      await p.$eval('#floodPaneRivers', e => e.hidden) && !(await p.$eval('#floodPaneRoads', e => e.hidden)));
-    const heads = await p.$$eval('#roadList .river-level-head', es => es.map(e => e.innerText));
-    check('reports are grouped by severity, closed first', heads.length === 2 && /Road closed — 5 roads/.test(heads[0]) && /caution — 3 roads/i.test(heads[1]), heads);
-    const sum = await p.$eval('#roadSummary', e => e.innerText);
-    check('the summary counts each level', /5\s*roads closed/.test(sum) && /3\s*flooded, open with caution/.test(sum), sum);
-    check('and says how old the capture is', /Captured 10 min ago/.test(sum), sum);
-    const rows = await p.$$eval('#roadList .road-row', es => es.map(e => e.innerText.replace(/\s+/g, ' ')));
-    check('every report says how long ago it was reported', rows.length === 8 && rows.every(r => /Reported \d+ (min|h|days|months|years) ago/.test(r)), rows.find(r => !/Reported/.test(r)));
-    const wa = rows.find(r => /Great Northern Hwy/.test(r));
-    check('a report from three hours ago says so, with its later update', /Reported 3 h ago/.test(wa || '') && /updated 20 min ago/.test(wa || ''), wa);
-    check('with the authority\'s own words and a link to it', /Water Over Road/.test(wa || '') && /Main Roads WA ↗/.test(wa || ''), wa);
-    /* Within a level, newest report first. */
-    const closedAges = await p.$$eval('#roadList .road-row .tm b', es => es.slice(0, 5).map(e => e.getAttribute('title')));
-    const stamps = closedAges.map(t => Date.parse(t));
-    check('within a level the newest report is first', stamps.every((v, i) => i === 0 || v <= stamps[i - 1]), closedAges);
-    const cover = await p.$eval('#roadCoverage', e => e.innerText);
-    check('the tab says which states it covers', /Covers: NSW \(Live Traffic NSW\), SA \(Traffic SA\), WA \(Main Roads WA\), NT \(Road Report NT\)/.test(cover), cover);
-    check('and which it does not, and why', /Not covered/.test(cover) && /QLD — QLDTraffic needs an API key/.test(cover) && /VIC/.test(cover) && /TAS/.test(cover), cover);
-    check('each source is attributed', /Transport for NSW/.test(await p.$eval('#roadFoot', e => e.innerText)));
+    check('opening it shows dams and hides the river view',
+      await p.$eval('#floodPaneRivers', e => e.hidden) && !(await p.$eval('#floodPaneDams', e => e.hidden)));
+    const sum = await p.$eval('#damSummary', e => e.innerText.replace(/\s+/g, ' '));
+    check('the summary counts above full supply, 90-100% and all', /8 above full supply/.test(sum) && /5 90–100% full/.test(sum) && /42 storages/.test(sum), sum);
+    check('and when it was captured', /Captured 30 min ago/.test(sum), sum);
+    check('it says the readings are days old, and why', /BOM receives each operator’s figures with a delay/.test(await p.$eval('#damNote', e => e.innerText)));
+    const heads = await p.$$eval('#damList .river-level-head', es => es.map(e => e.innerText.replace(/\s+/g, ' ')));
+    check('grouped: above full supply, then 90-100%, then the rest', heads.length === 3 && /Above full supply — 8/.test(heads[0]) && /90–100% full — 5/.test(heads[1]) && /Below 90% — 29/.test(heads[2]), heads);
+    const rows = await p.$$eval('#damList .dam-row', es => es.map(e => ({ t: e.innerText.replace(/\s+/g, ' '), over: e.classList.contains('over') })));
+    check('the first rows are above full supply, and marked', rows.slice(0, 8).every(r => r.over) && !rows[8].over, rows.slice(0, 9).map(r => r.over));
+    const ceth = rows.find(r => /Cethana/.test(r.t));
+    check('a row shows percent, volume against capacity, the level and the reading date',
+      ceth && /118\.9%/.test(ceth.t) && /of 20 GL|of 19,989 ML/.test(ceth.t) && /m above full supply level/.test(ceth.t) && /Reading of/.test(ceth.t), ceth);
+    const pal = rows.find(r => /Paloona/.test(r.t));
+    const palFig = await p.$$eval('#damList .dam-row', es => (es.find(e => /Paloona/.test(e.innerText)) || {}).querySelector?.('.fig b')?.innerText);
+    check('a percentage BOM\'s figures contradict is not shown, and the row says why', palFig === '—' && /no percentage is shown/.test(pal.t), [palFig, pal]);
+    const wiv = rows.find(r => /Wivenhoe/.test(r.t));
+    check('Wivenhoe reads as BOM has it', wiv && /84\.4%/.test(wiv.t) && /1\.80 m below full supply level/.test(wiv.t) && /Seqwater/.test(wiv.t), wiv);
+    const bar = await p.$eval('#damList .dam-row.over .dam-bar i', e => e.style.width);
+    check('a bar over 100% stops at full width', bar === '100%', bar);
+    check('below 90%, the first 30 are shown with a button for the rest', rows.length === 8 + 5 + 29 || /Show all/.test(await p.$eval('#damList', e => e.innerText)), rows.length);
 
-    await p.click('#roadStates [data-state="SA"]');
-    await p.waitForTimeout(150);
-    const sa = await p.$$eval('#roadList .road-row', es => es.map(e => e.innerText));
-    check('a state filter shows that state\'s roads only', sa.length === 3 && sa.every(r => /^SA/.test(r.trim())), sa.map(r => r.slice(0, 30)));
-    check('and counts them', /3 of 8 reports/.test(await p.$eval('#roadFilterCount', e => e.innerText)));
-    await p.click('#roadStates [data-state="ALL"]');
-    await p.fill('#roadFilter', 'yancannia');
-    await p.waitForTimeout(400);
-    const hit = await p.$$eval('#roadList .road-row', es => es.map(e => e.innerText));
-    check('a search finds a road by name', hit.length === 1 && /Yancannia Road/.test(hit[0]), hit);
-    check('no page errors', p._errs.length === 0, p._errs);
+    await p.click('#damStates [data-state="QLD"]');
+    await p.waitForTimeout(100);
+    const qld = await p.$$eval('#damList .dam-row', es => es.map(e => e.innerText));
+    check('a state filter shows that state\'s storages only', qld.length === 8 && qld.every(r => /^QLD/.test(r.trim())), qld.map(r => r.slice(0, 30)));
+    check('and counts them', /8 of 42 storages/.test(await p.$eval('#damFilterCount', e => e.innerText)));
+    check('the state chip says how many are above full supply', /QLD\s*8\s*▲2/.test(await p.$eval('#damStates [data-state="QLD"]', e => e.innerText)),
+      await p.$eval('#damStates [data-state="QLD"]', e => e.innerText));
+    await p.click('#damStates [data-state="ALL"]');
+    await p.fill('#damFilter', 'wivenhoe');
+    await p.waitForTimeout(350);
+    const hit = await p.$$eval('#damList .dam-row', es => es.map(e => e.innerText));
+    check('a search finds a dam by name', hit.length === 1 && /Wivenhoe/.test(hit[0]), hit);
+    await p.fill('#damFilter', 'seqwater');
+    await p.waitForTimeout(350);
+    check('or by operator', (await p.$$('#damList .dam-row')).length >= 2);
+    const foot = await p.$eval('#damFoot', e => e.innerText);
+    check('BOM and the operators are credited, and the method said', /Bureau of Meteorology/.test(foot) && /storage operators/.test(foot) && /full supply volume/.test(foot) && /2 percentages are not shown/.test(foot), foot);
+    check('without breaking the page', p._errs.length === 0, p._errs);
     await p.close();
   }
   {
-    const p = await open('rivers=major&roads=none');
-    await p.waitForTimeout(600);
-    await p.click('#ftab-roads');
-    const t = await p.$eval('#roadList', e => e.innerText);
-    check('with nothing flooded it says so, for the states it covers', /No flooded roads are reported by the road authorities this list covers/.test(t), t);
-    check('and still names the states it does not cover', /Not covered/.test(await p.$eval('#roadCoverage', e => e.innerText)));
-    await p.close();
-  }
-  {
-    const p = await open('rivers=major&roads=failed');
-    await p.waitForTimeout(600);
-    await p.click('#ftab-roads');
-    check('a feed that could not be read is flagged in the summary', /Live Traffic NSW could not be read/.test(await p.$eval('#roadSummary', e => e.innerText)));
-    check('and listed as not covered, not as no flooded roads',
-      /NSW — Live Traffic NSW could not be read at this capture/.test(await p.$eval('#roadCoverage', e => e.innerText)));
-    await p.close();
-  }
-  {
-    const p = await open('rivers=major&roads=off');
-    await p.waitForTimeout(600);
-    await p.click('#ftab-roads');
-    check('a missing file says so rather than showing an empty list', /could not be loaded/.test(await p.$eval('#roadSummary', e => e.innerText)));
-    check('and the river tab still works', p._errs.length === 0 && /gauge/.test(await p.$eval('#riverSummary', e => e.innerText)), p._errs);
+    const p = await open('rivers=major&dams=off');
+    await p.click('#ftab-dams');
+    await p.waitForTimeout(500);
+    check('a missing file says so and points to BOM', /Dam levels could not be loaded/.test(await p.$eval('#damSummary', e => e.innerText)) &&
+      /bom\.gov\.au\/water/.test(await p.$eval('#damList', e => e.innerHTML)));
     await p.close();
   }
 

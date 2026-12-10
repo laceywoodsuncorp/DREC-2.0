@@ -483,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-12-06-fresh-data';
+const WORKER_BUILD = '2026-12-10-dams';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -4255,7 +4255,8 @@ const SNAPSHOT_URL = 'https://assets.local/data/outages.json';
    deployed copy is read too, and whichever was captured later is served.
    A capture now reaches the page within minutes, with or without a
    deploy; if GitHub cannot be reached, the deployed copy still answers. */
-const FRESH_DATA_FILES = ['outages.json', 'rivers.json', 'road-flooding.json'];
+/* road-flooding.json is off the page for now (10 December); dams.json took its place. */
+const FRESH_DATA_FILES = ['outages.json', 'rivers.json', 'dams.json'];
 const FRESH_DATA_RAW_BASE = 'https://raw.githubusercontent.com/' + CAPTURE_DISPATCH.repo + '/' + CAPTURE_DISPATCH.ref + '/data/';
 const FRESH_DATA_MEMO_MS = 60000;
 const freshDataMemo = new WeakMap();
@@ -4793,7 +4794,7 @@ async function handleApi(url, env, ctx, request) {
       : handleScrapeStatus(env);
   }
   if (url.pathname === '/api/capture') return handleCaptureRefresh(request, env);
-  /* The river and flooded-road snapshots, the newest copy (readFreshData).
+  /* The river and dam-level snapshots, the newest copy (readFreshData).
      The page reads these rather than the static files, which are only as
      new as the last deploy. */
   if (url.pathname.startsWith('/api/data/')) {

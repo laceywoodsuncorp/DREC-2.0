@@ -76,13 +76,15 @@ console.log('== the newer copy is served ==');
 
 console.log('\n== the page reads it through the Worker ==');
 {
-  repo = { 'rivers.json': rivers(T_REPO), 'road-flooding.json': JSON.stringify({ capturedAt: T_REPO, reports: [] }) };
+  repo = { 'rivers.json': rivers(T_REPO), 'dams.json': JSON.stringify({ capturedAt: T_REPO, storages: [] }) };
   const env = { ASSETS: assets({ 'rivers.json': rivers(T_DEPLOY) }) };
   const res = await worker.fetch(new Request('https://x.test/api/data/rivers.json'), env, ctx);
   ck('/api/data/rivers.json answers with the newest copy', res.status === 200 && (await res.json()).capturedAt === T_REPO);
   ck('and says which it is', res.headers.get('X-Data-From') === 'repository' && res.headers.get('X-Captured-At') === new Date(T_REPO).toISOString());
+  const dams = await worker.fetch(new Request('https://x.test/api/data/dams.json'), env, ctx);
+  ck('dam levels too', dams.status === 200);
   const roads = await worker.fetch(new Request('https://x.test/api/data/road-flooding.json'), env, ctx);
-  ck('flooded roads too', roads.status === 200);
+  ck('flooded roads are off the page, and not served', roads.status === 404);
   const bad = await worker.fetch(new Request('https://x.test/api/data/secrets.json'), env, ctx);
   ck('anything else is not found', bad.status === 404);
 }
