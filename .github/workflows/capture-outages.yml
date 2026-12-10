@@ -123,22 +123,21 @@ jobs:
       # which a Worker cannot speak, so it is captured here on the same
       # schedule. Its own step, and allowed to fail: a BOM outage must not
       # cost the electricity snapshot its commit.
-      # Flooded-road reports from the state road authorities run at the same
-      # time as the river capture rather than after it: the job is billed by
-      # the minute, rounded up, and has little room left under one.
-      # QLDTraffic needs a key; without the secret, Queensland is recorded as
-      # not connected and the rest still run.
-      - name: Capture BOM river heights, flood warnings and flooded roads
+      # Dam levels (BOM's water data web service) run at the same time as the
+      # river capture rather than after it: the job is billed by the minute,
+      # rounded up. They refresh every three hours at most -- BOM's storage
+      # figures are daily means that arrive days late (capture-dams.mjs).
+      # Flooded roads (capture-roads.mjs) are off the page for now and not
+      # captured; the script and its tests are kept for later.
+      - name: Capture BOM river heights, flood warnings and dam levels
         if: steps.fresh.outputs.skip != '1'
         continue-on-error: true
         timeout-minutes: 4
-        env:
-          QLDTRAFFIC_API_KEY: ${{ secrets.QLDTRAFFIC_API_KEY }}
         run: |
-          node scripts/capture-roads.mjs > roads.log 2>&1 &
+          node scripts/capture-dams.mjs > dams.log 2>&1 &
           node scripts/capture-rivers.mjs || echo "river capture failed"
-          wait || echo "road capture failed"
-          cat roads.log
+          wait || echo "dam capture failed"
+          cat dams.log
       # "[skip ci]": the Worker reads this commit from the repository (see
       # readFreshData in src/worker.js), so a capture no longer needs a
       # Cloudflare rebuild to reach readers -- and 35 rebuilds a day of
@@ -148,4 +147,4 @@ jobs:
         run: |
           BRANCH="${{ github.ref_name }}" \
             scripts/commit-data.sh "Capture outage snapshot [skip ci]" data/outages.json \
-              $(ls data/rivers.json data/road-flooding.json 2>/dev/null)
+              $(ls data/rivers.json data/dams.json 2>/dev/null)
