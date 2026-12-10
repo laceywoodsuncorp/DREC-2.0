@@ -47,6 +47,7 @@ async function take(label, url, opts = {}) {
   return row;
 }
 
+if (process.env.ROUND === '1') {
 /* Seqwater: the dam cards, any data endpoint in the page, and the terms. */
 const seq = await take('Seqwater dam levels', 'https://www.seqwater.com.au/dam-levels', {
   keep: 12000, find: /(?:\/api\/[\w\/-]+|[\w\/-]+\.json|data-[\w-]+="[^"]{0,120}")/g });
@@ -90,6 +91,41 @@ await take('SA water data portal', 'https://water.data.sa.gov.au/', { keep: 2000
 
 /* NSW: WaterNSW's Water Insights portal (the open dataset points at it). */
 await take('NSW Water Insights', 'https://waterinsights.waternsw.com.au/', { keep: 2000, find: /(?:\/api\/[\w\/.-]+|[\w\/.-]+\.json)/gi });
+}
+
+/* Round two (10 Dec): BOM, which the user points to -- its Water Storage
+   dashboard covers every capital and ~300 storages. One plain request each
+   to BOM's documented water web service and the dashboard; a refusal is
+   recorded and not pursued. Plus a sample of the WA and Sunwater feeds the
+   first round found, and Melbourne Water's latest by date. */
+if (process.env.ROUND !== '1') {
+  out.sources = [];
+  for (const [label, url] of [
+    ['BOM water web service', 'http://www.bom.gov.au/waterdata/services?service=kisters&type=queryServices&request=getRequestInfo&datasource=0&format=json'],
+    ['BOM water storage dashboard', 'https://www.bom.gov.au/water/dashboards/'],
+    ['BOM water storage page', 'http://www.bom.gov.au/water/waterstorage/'],
+    ['BOM water data online', 'http://www.bom.gov.au/waterdata/']
+  ]) {
+    const r = await get(url, 'application/json, text/html;q=0.9, */*;q=0.5', 30000);
+    const t = r.text || '';
+    let headers = {};
+    try { const h = await fetch(url, { method: 'HEAD', headers: { 'User-Agent': UA }, redirect: 'follow' });
+      headers = { status: h.status, xfo: h.headers.get('x-frame-options'), csp: (h.headers.get('content-security-policy') || '').match(/frame-ancestors[^;]*/)?.[0] }; } catch (e) { headers = { error: String(e.message).slice(0, 80) }; }
+    const row = { label, url, status: r.status, error: r.error, type: r.type, size: t.length, challenge: challenged(t) || /access denied|reference #/i.test(t.slice(0, 3000)) || undefined,
+      head: strip(t).slice(0, 800), frame: headers };
+    out.sources.push(row);
+    console.log(String(r.status || r.error).padEnd(8) + label.padEnd(34) + (row.challenge ? '[refused -- not pursued] ' : '') + t.length + 'B ' + (r.type || '') + ' frame=' + JSON.stringify(headers));
+    await sleep(1500);
+  }
+  await take('WaterCorp latest (Perth dams)', 'https://www.watercorporation.com.au/api/dams/latest?monitoringPoints=11933,11709,11347,18379,12030,11418,51048,11453,11463,11327,43543,11962,11633', { keep: 4000 });
+  await take('WaterCorp terms (text)', 'https://www.watercorporation.com.au/legal/terms-and-conditions', { keep: 30000 });
+  await take('Sunwater storage report', 'https://storagelevels.sunwater.com.au/win/reports/win_storages.htm', { keep: 6000 });
+  await take('Sunwater terms', 'https://www.sunwater.com.au/terms-of-use/', { keep: 6000 });
+  await take('Melbourne Water latest by date', 'https://services5.arcgis.com/ZSYwjtv8RKVhkXIL/arcgis/rest/services/MWC_Daily_StorageVolume_CompleteRecord/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=recorddate%20DESC&resultRecordCount=12&f=json', { keep: 3000 });
+  writeFileSync('data/dam-sources-probe-2.json', JSON.stringify(out, null, 1) + '\n');
+  console.log('wrote data/dam-sources-probe-2.json');
+  process.exit(0);
+}
 
 mkdirSync('data', { recursive: true });
 writeFileSync('data/dam-sources-probe.json', JSON.stringify(out, null, 1) + '\n');
