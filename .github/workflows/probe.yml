@@ -21,6 +21,7 @@ on:
           - suncorp-news
           - adri
           - dams
+          - dam-sources
 
 permissions:
   contents: write
@@ -83,10 +84,14 @@ jobs:
         if: ${{ inputs.probe == 'dams' }}
         run: node scripts/probe-dams.mjs
 
+      - name: Dam level sources, in detail
+        if: ${{ inputs.probe == 'dam-sources' }}
+        run: node scripts/probe-dam-sources.mjs
+
       - name: Keep the findings
         if: always()
         run: |
           set -e
-          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/adri-probe.json data/dams-probe.json data/bom-samples/*.txt 2>/dev/null || true)
+          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/adri-probe.json data/dams-probe.json data/dam-sources-probe.json data/bom-samples/*.txt 2>/dev/null || true)
           [ -n "$files" ] || { echo "nothing to keep"; exit 0; }
           BRANCH="${{ github.ref_name }}" scripts/commit-data.sh "Record probe findings" $files
