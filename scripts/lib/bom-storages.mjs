@@ -101,6 +101,15 @@ export const CONFIRM_ABOVE_PCT = 105;
 export const IMPLAUSIBLE_PCT = 150;
 /* A level this close to full supply level counts as at it (gauge noise). */
 const LEVEL_TOLERANCE_M = 0.01;
+/* A level further than this from BOM's full supply level is on another
+   datum, or the full supply level is out of date, and is not used. Measured
+   10 December: Hinze read 12.5 m "above" (its full supply level predates
+   the 2011 raising) and a Warragamba station 119 m "below". */
+export const LEVEL_DATUM_MAX_M = 5;
+/* Above IMPLAUSIBLE_PCT, the level must stand at least this far over full
+   supply for the percentage to be shown -- a dam genuinely holding half as
+   much again as full supply is well over its spillway. */
+export const IMPLAUSIBLE_NEEDS_M = 1;
 
 /* The snapshot the page reads. */
 export function buildStorageSnapshot({ stations, series, values, levelSeries, levelValues }, now) {
@@ -127,7 +136,7 @@ export function buildStorageSnapshot({ stations, series, values, levelSeries, le
     const fsl = num(s.FullStorageLevel);
     const lsel = pickLevel.get(s.station_no);
     const lvl = lsel ? readingFrom(byTs.get(lsel.tsId)) : null;
-    const levelOk = lvl && fsl !== null && (now - lvl.at) <= STALE_DAYS * 86400e3;
+    const levelOk = lvl && fsl !== null && (now - lvl.at) <= STALE_DAYS * 86400e3 && Math.abs(lvl.value - fsl) <= LEVEL_DATUM_MAX_M;
     const aboveFsl = levelOk ? Math.round((lvl.value - fsl) * 100) / 100 : null;
     const overByLevel = levelOk ? lvl.value > fsl + LEVEL_TOLERANCE_M : null;
 
@@ -137,6 +146,9 @@ export function buildStorageSnapshot({ stations, series, values, levelSeries, le
       pct = null; withheld++;
     } else if (pct > IMPLAUSIBLE_PCT && overByLevel === null) {
       note = 'Reads ' + pct + '% of BOM’s capacity figure with no level to confirm it, so no percentage is shown';
+      pct = null; withheld++;
+    } else if (pct > IMPLAUSIBLE_PCT && aboveFsl < IMPLAUSIBLE_NEEDS_M) {
+      note = 'Above full supply level by ' + aboveFsl + ' m, but ' + pct + '% of BOM’s capacity figure is more than that level allows, so no percentage is shown';
       pct = null; withheld++;
     }
     const over = overByLevel === true || (overByLevel === null && pct !== null && pct >= 100);
@@ -151,6 +163,12 @@ export function buildStorageSnapshot({ stations, series, values, levelSeries, le
       ...(note ? { note } : {}),
       ...(lat !== null && lon !== null && lat < -9 && lat > -45 && lon > 110 && lon < 155 ? { lat, lon } : {})
     });
+  }
+  /* One storage reported by two stations (Warragamba) appears once. */
+  const seenName = new Set();
+  for (let i = storages.length - 1; i >= 0; i--) {
+    const k = storages[i].state + '|' + storages[i].name.toLowerCase() + '|' + storages[i].pct;
+    if (seenName.has(k)) storages.splice(i, 1); else seenName.add(k);
   }
   /* Above full supply first, then fullest first: on a flooding dashboard
      those are the storages to know about. Withheld percentages last. */
