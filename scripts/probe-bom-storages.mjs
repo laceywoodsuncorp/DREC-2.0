@@ -38,9 +38,35 @@ const table = (j) => Array.isArray(j) && Array.isArray(j[0]) ? j.slice(1).map((r
    questions. Storage stations with BOM's own capacity figure; every series
    one known dam has, with coverage; its recent values; then the list of
    volume series for the one series name that turns out current. */
+/* Round four: which query shape returns capacities for many stations. */
+if (!process.env.ROUND) {
+  const ts = table(await kiwis('daily-mean volume series', 'getTimeseriesList&parametertype_name=Storage%20Volume&ts_name=' + encodeURIComponent('*DailyMean.24HR') +
+    '&returnfields=' + encodeURIComponent('station_no,station_id'), 500));
+  const nos = [...new Set(ts.map((r) => r.station_no))].slice(0, 30), ids = [...new Set(ts.map((r) => r.station_id))].slice(0, 30);
+  const F1 = 'station_name,station_no,custom_attributes';
+  const tries = [
+    ['station_no list + custom_attributes', 'getStationList&station_no=' + encodeURIComponent(nos.join(',')) + '&returnfields=' + encodeURIComponent(F1)],
+    ['station_id list + custom_attributes', 'getStationList&station_id=' + encodeURIComponent(ids.join(',')) + '&returnfields=' + encodeURIComponent(F1)],
+    ['station_no list + named attrs', 'getStationList&station_no=' + encodeURIComponent(nos.join(',')) + '&returnfields=' + encodeURIComponent('station_name,station_no,FullStorageVolume')],
+    ['one station_no + named attrs', 'getStationList&station_no=' + encodeURIComponent(nos[0]) + '&returnfields=' + encodeURIComponent('station_name,station_no,station_latitude,station_longitude,FullStorageVolume,DATA_OWNER')],
+    ['parametertype + custom_attributes', 'getStationList&parametertype_name=Storage%20Volume&returnfields=' + encodeURIComponent(F1)],
+    ['all stations, named attr', 'getStationList&returnfields=' + encodeURIComponent('station_no,FullStorageVolume')]
+  ];
+  out.capacityTries = [];
+  for (const [label, req] of tries) {
+    const t0 = Date.now();
+    const rows = table(await kiwis(label, req, 1500));
+    const withCap = rows.filter((r) => Number(r.FullStorageVolume) > 0);
+    out.capacityTries.push({ label, rows: rows.length, withCap: withCap.length, ms: Date.now() - t0, cols: rows[0] ? Object.keys(rows[0]).slice(0, 40) : [], sample: withCap.slice(0, 3) });
+    console.log('  ' + label + ': ' + rows.length + ' rows, ' + withCap.length + ' with FullStorageVolume, ' + (Date.now() - t0) + 'ms  sample ' + JSON.stringify(withCap.slice(0, 2).map((r) => [r.station_name, r.station_no, r.FullStorageVolume, r.DATA_OWNER])));
+  }
+  writeFileSync('data/bom-storages-probe.json', JSON.stringify(out, null, 1) + '\n');
+  console.log('wrote data/bom-storages-probe.json');
+  process.exit(0);
+}
 /* Round three: every storage's daily-mean volume series in one list (name
    pattern), and BOM's capacity for a batch of stations. Times each. */
-if (process.env.ROUND !== '1' && process.env.ROUND !== '2') {
+if (process.env.ROUND === '3') {
   const t0 = Date.now();
   const ts = table(await kiwis('daily-mean volume series', 'getTimeseriesList&parametertype_name=Storage%20Volume&ts_name=' + encodeURIComponent('*DailyMean.24HR') +
     '&returnfields=' + encodeURIComponent('station_name,station_no,station_id,ts_id,ts_name,coverage,station_latitude,station_longitude'), 3000));
