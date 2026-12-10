@@ -11,7 +11,7 @@
 
    Run: node scripts/capture-dams.mjs */
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { KIWIS, STATIONS_REQ, SERIES_REQ, valuesReq, VALUES_BATCH, pickSeries, table, buildStorageSnapshot } from './lib/bom-storages.mjs';
+import { KIWIS, STATIONS_REQ, SERIES_REQ, LEVEL_SERIES_REQ, valuesReq, VALUES_BATCH, pickSeries, table, buildStorageSnapshot } from './lib/bom-storages.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; NewsRadar/1.0; +https://drec-oncall-updates-site.lacey-wood.workers.dev)';
 const OUT = 'data/dams.json';
@@ -40,26 +40,31 @@ async function kiwis(req) {
 }
 
 const t0 = Date.now();
-let stations, series;
+let stations, series, levelSeries;
 try {
-  [stations, series] = await Promise.all([kiwis(STATIONS_REQ), kiwis(SERIES_REQ)]);
+  [stations, series, levelSeries] = await Promise.all([kiwis(STATIONS_REQ), kiwis(SERIES_REQ), kiwis(LEVEL_SERIES_REQ).catch(() => null)]);
 } catch (e) { console.log('dams: BOM did not answer (' + e.message + '); previous file kept'); process.exit(0); }
 
 const stationNos = new Set((table(stations) || []).map((s) => s.station_no));
-const ids = [...pickSeries(table(series) || []).entries()].filter(([no]) => stationNos.has(no)).map(([, s]) => s.tsId);
-const values = [];
-/* Two batches at a time: a light load, and about half a minute in all. */
-const batches = [];
-for (let i = 0; i < ids.length; i += VALUES_BATCH) batches.push(ids.slice(i, i + VALUES_BATCH));
+const idsOf = (list) => [...pickSeries(table(list) || []).entries()].filter(([no]) => stationNos.has(no)).map(([, s]) => s.tsId);
 let failed = 0;
-for (let i = 0; i < batches.length; i += 2) {
-  const got = await Promise.allSettled(batches.slice(i, i + 2).map((b) => kiwis(valuesReq(b))));
-  got.forEach((g) => { if (g.status === 'fulfilled' && Array.isArray(g.value)) values.push(...g.value); else failed++; });
+/* Two batches at a time: a light load on BOM. */
+async function valuesFor(ids) {
+  const out = [];
+  const batches = [];
+  for (let i = 0; i < ids.length; i += VALUES_BATCH) batches.push(ids.slice(i, i + VALUES_BATCH));
+  for (let i = 0; i < batches.length; i += 2) {
+    const got = await Promise.allSettled(batches.slice(i, i + 2).map((b) => kiwis(valuesReq(b))));
+    got.forEach((g) => { if (g.status === 'fulfilled' && Array.isArray(g.value)) out.push(...g.value); else failed++; });
+  }
+  return out;
 }
+const ids = idsOf(series), levelIds = levelSeries ? idsOf(levelSeries) : [];
+const [values, levelValues] = await Promise.all([valuesFor(ids), valuesFor(levelIds)]);
 
-const snap = buildStorageSnapshot({ stations, series, values }, Date.now());
+const snap = buildStorageSnapshot({ stations, series, values, levelSeries, levelValues }, Date.now());
 snap.batchesFailed = failed || undefined;
 console.log('dams: ' + snap.storages.length + ' storages (' + snap.counts?.over + ' at or above full supply, ' + snap.counts?.near + ' at 90-100%), ' +
-  ids.length + ' series, ' + failed + ' batches failed, ' + Math.round((Date.now() - t0) / 1000) + 's; skipped ' + JSON.stringify(snap.skipped));
+  ids.length + ' volume and ' + levelIds.length + ' level series, ' + snap.withheld + ' percentages withheld, ' + failed + ' batches failed, ' + Math.round((Date.now() - t0) / 1000) + 's; skipped ' + JSON.stringify(snap.skipped));
 if (!snap.ok || !snap.storages.length) { console.log('dams: nothing read; previous file kept'); process.exit(0); }
 writeFileSync(OUT, JSON.stringify(snap));

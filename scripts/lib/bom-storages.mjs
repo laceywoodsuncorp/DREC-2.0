@@ -26,6 +26,11 @@ export const STATIONS_REQ = 'getStationList&parametertype_name=Storage%20Volume&
   encodeURIComponent('station_name,station_no,station_latitude,station_longitude,custom_attributes');
 export const SERIES_REQ = 'getTimeseriesList&parametertype_name=Storage%20Volume&ts_name=' + encodeURIComponent('*DailyMean.24HR') +
   '&returnfields=' + encodeURIComponent('station_no,ts_id,ts_name,coverage');
+/* Water level against full supply level is the operational test for
+   "above full supply"; volume over capacity alone is not reliable for every
+   operator (see buildStorageSnapshot). */
+export const LEVEL_SERIES_REQ = 'getTimeseriesList&parametertype_name=Storage%20Level&ts_name=' + encodeURIComponent('*DailyMean.24HR') +
+  '&returnfields=' + encodeURIComponent('station_no,ts_id,ts_name,coverage');
 export const valuesReq = (ids) => 'getTimeseriesValues&ts_id=' + ids.join(',') + '&period=P14D&returnfields=Timestamp,Value,Quality%20Code';
 export const VALUES_BATCH = 40;
 /* A series whose latest reading is older than this is not current. */
@@ -53,6 +58,8 @@ export function tidyName(raw) {
   let s = String(raw || '').trim()
     .replace(/\s+(?:Water Level|Storage Level|Storage Volume|Daily Value|Level|Volume)\b.*$/i, (m, off, all) => (off > 3 ? '' : m))
     .replace(/\s+/g, ' ');
+  /* Gauge suffixes: "HW" (headwater), "Hg", "Wsl-Logger". */
+  s = s.replace(/\s+(?:HW|Hg)$/i, '').replace(/\s*-?\s*Wsl\s*-?\s*(?:Logger|Ranger)$/i, '').trim();
   if (s === s.toUpperCase()) {
     s = s.toLowerCase().replace(/(^|[\s\-(/'])([a-z])/g, (m, a, b) => a + b.toUpperCase())
       .replace(/\b(At|Of|The|And|On|In)\b/g, (w) => w.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
@@ -71,7 +78,7 @@ export function pickSeries(seriesRows) {
   return best;
 }
 
-/* The latest reading, and the change over the seven days before it. */
+/* The latest reading, and the reading about seven days before it. */
 export function readingFrom(values) {
   const rows = ((values && values.data) || []).filter((d) => Array.isArray(d) && num(d[1]) !== null && Date.parse(d[0]));
   if (!rows.length) return null;
@@ -79,17 +86,31 @@ export function readingFrom(values) {
   const last = rows[rows.length - 1];
   const at = Date.parse(last[0]);
   const weekAgo = rows.filter((d) => Date.parse(d[0]) <= at - 6.5 * 86400e3).pop();
-  return { at, volume: num(last[1]), quality: num(last[2]), weekAgoVolume: weekAgo ? num(weekAgo[1]) : null };
+  return { at, value: num(last[1]), quality: num(last[2]), weekAgo: weekAgo ? num(weekAgo[1]) : null };
 }
 
+/* Percent full above which a volume is trusted only if the level agrees.
+   Gated flood-mitigation dams do hold far more than full supply in a flood
+   (Wivenhoe reached 191% in January 2011), so a high figure is not wrong in
+   itself; one the level contradicts is. Measured 10 December 2026: Hydro
+   Tasmania's storages read 200-2,160% "full" against BOM's capacity figure
+   while their levels sat at or under full supply -- the capacity there
+   counts something other than the volume series does. */
+export const CONFIRM_ABOVE_PCT = 105;
+/* With no level to check against, a figure this high is not shown. */
+export const IMPLAUSIBLE_PCT = 150;
+/* A level this close to full supply level counts as at it (gauge noise). */
+const LEVEL_TOLERANCE_M = 0.01;
+
 /* The snapshot the page reads. */
-export function buildStorageSnapshot({ stations, series, values }, now) {
+export function buildStorageSnapshot({ stations, series, values, levelSeries, levelValues }, now) {
   const stRows = table(stations), seRows = table(series);
   if (!stRows || !seRows) return { capturedAt: now, ok: false, error: 'BOM answered in a shape this does not read', storages: [] };
   const pick = pickSeries(seRows);
-  const byTs = new Map((values || []).map((v) => [String(v.ts_id), v]));
+  const pickLevel = pickSeries(table(levelSeries) || []);
+  const byTs = new Map((values || []).concat(levelValues || []).map((v) => [String(v.ts_id), v]));
   const storages = [];
-  let noCapacity = 0, noReading = 0, stale = 0;
+  let noCapacity = 0, noReading = 0, stale = 0, withheld = 0;
   for (const s of stRows) {
     const sel = pick.get(s.station_no);
     if (!sel) continue;
@@ -99,33 +120,56 @@ export function buildStorageSnapshot({ stations, series, values }, now) {
     if ((now - reading.at) > STALE_DAYS * 86400e3) { stale++; continue; }
     if (!cap || cap <= 0) { noCapacity++; continue; }
     const { state, owner } = ownerOf(s.DATA_OWNER_NAME);
-    const pct = Math.round((reading.volume / cap) * 1000) / 10;
-    const pctWeek = reading.weekAgoVolume !== null ? Math.round((reading.weekAgoVolume / cap) * 1000) / 10 : null;
+    let pct = Math.round((reading.value / cap) * 1000) / 10;
+    const pctWeek = reading.weekAgo !== null ? Math.round((reading.weekAgo / cap) * 1000) / 10 : null;
+
+    /* The level, against full supply level, where BOM has both. */
+    const fsl = num(s.FullStorageLevel);
+    const lsel = pickLevel.get(s.station_no);
+    const lvl = lsel ? readingFrom(byTs.get(lsel.tsId)) : null;
+    const levelOk = lvl && fsl !== null && (now - lvl.at) <= STALE_DAYS * 86400e3;
+    const aboveFsl = levelOk ? Math.round((lvl.value - fsl) * 100) / 100 : null;
+    const overByLevel = levelOk ? lvl.value > fsl + LEVEL_TOLERANCE_M : null;
+
+    let note;
+    if (pct > CONFIRM_ABOVE_PCT && overByLevel === false) {
+      note = 'BOM’s capacity figure for this storage does not match its volume readings (' + pct + '% against a level at or below full supply), so no percentage is shown';
+      pct = null; withheld++;
+    } else if (pct > IMPLAUSIBLE_PCT && overByLevel === null) {
+      note = 'Reads ' + pct + '% of BOM’s capacity figure with no level to confirm it, so no percentage is shown';
+      pct = null; withheld++;
+    }
+    const over = overByLevel === true || (overByLevel === null && pct !== null && pct >= 100);
     const lat = num(s.station_latitude), lon = num(s.station_longitude);
     storages.push({
       name: tidyName(s.station_name), station: String(s.station_no), state, owner,
-      volume: Math.round(reading.volume), capacity: Math.round(cap), pct,
-      change7d: pctWeek !== null ? Math.round((pct - pctWeek) * 10) / 10 : null,
+      volume: Math.round(reading.value), capacity: Math.round(cap), pct,
+      change7d: pct !== null && pctWeek !== null ? Math.round((pct - pctWeek) * 10) / 10 : null,
       at: reading.at,
+      ...(aboveFsl !== null ? { aboveFsl, levelAt: lvl.at } : {}),
+      over,
+      ...(note ? { note } : {}),
       ...(lat !== null && lon !== null && lat < -9 && lat > -45 && lon > 110 && lon < 155 ? { lat, lon } : {})
     });
   }
-  /* Fullest first: on a flooding dashboard a storage at or over full supply
-     is the one to know about. */
-  storages.sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name));
+  /* Above full supply first, then fullest first: on a flooding dashboard
+     those are the storages to know about. Withheld percentages last. */
+  const key = (x) => (x.over ? 2 : 0) + (x.pct === null ? -1 : 0);
+  storages.sort((a, b) => key(b) - key(a) || (b.pct ?? -1) - (a.pct ?? -1) || (b.aboveFsl ?? -99) - (a.aboveFsl ?? -99) || a.name.localeCompare(b.name));
+  const near = (x) => !x.over && x.pct !== null && x.pct >= 90;
   const counts = { total: storages.length, over: 0, near: 0, byState: {} };
   storages.forEach((x) => {
-    if (x.pct >= 100) counts.over++; else if (x.pct >= 90) counts.near++;
+    if (x.over) counts.over++; else if (near(x)) counts.near++;
     const k = x.state || 'Other';
     counts.byState[k] = counts.byState[k] || { total: 0, over: 0, near: 0 };
-    counts.byState[k].total++; if (x.pct >= 100) counts.byState[k].over++; else if (x.pct >= 90) counts.byState[k].near++;
+    counts.byState[k].total++; if (x.over) counts.byState[k].over++; else if (near(x)) counts.byState[k].near++;
   });
   const ats = storages.map((x) => x.at).sort((a, b) => a - b);
   return {
     capturedAt: now, ok: true,
-    source: 'Bureau of Meteorology, Water Data Online web service (water storage volumes from each storage operator)',
+    source: 'Bureau of Meteorology, Water Data Online web service (storage volumes and levels from each storage operator)',
     counts, newestReading: ats.length ? ats[ats.length - 1] : null, medianReading: ats.length ? ats[Math.floor(ats.length / 2)] : null,
-    skipped: { noCapacity, noReading, stale },
+    skipped: { noCapacity, noReading, stale }, withheld,
     storages
   };
 }
