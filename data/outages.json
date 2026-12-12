@@ -1,5 +1,5 @@
 {
- "capturedAt": 1797114674656,
+ "capturedAt": 1797116476377,
  "states": {
   "nsw": {
    "state": "NSW",
@@ -17,7 +17,7 @@
      "count": 11,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656
+     "capturedAt": 1797116476377
     },
     {
      "name": "Endeavour Energy",
@@ -25,7 +25,7 @@
      "count": 243,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656
+     "capturedAt": 1797116476377
     },
     {
      "name": "Essential Energy",
@@ -33,7 +33,7 @@
      "count": 44,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=essential-energy"
     }
@@ -5149,11 +5149,11 @@
    "state": "QLD",
    "name": "Queensland",
    "count": 400,
-   "customers": 19002,
+   "customers": 19665,
    "unplannedCount": 26,
-   "unplannedCustomers": 2091,
+   "unplannedCustomers": 2133,
    "plannedCount": 374,
-   "plannedCustomers": 16911,
+   "plannedCustomers": 17532,
    "networks": [
     {
      "name": "Energex",
@@ -5161,9 +5161,37 @@
      "count": 181,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
+     "sourceUrl": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
+     "columns": [
+      "OBJECTID",
+      "EVENT_ID",
+      "TYPE",
+      "STATUS",
+      "CUSTOMERS_AFFECTED",
+      "SUBURBS",
+      "STREETS",
+      "START",
+      "FINISH",
+      "EST_FIX_TIME",
+      "REASON",
+      "CRC",
+      "EXTRACTED",
+      "SHAPE__Area",
+      "SHAPE__Length"
+     ],
      "via": "ArcGIS Online",
-     "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635"
+     "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635",
+     "attempts": [
+      {
+       "url": "https://www.energex.com.au/static/Energex/energex_po_current_unplanned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      },
+      {
+       "url": "https://www.energex.com.au/static/Energex/energex_po_current_planned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      }
+     ]
     },
     {
      "name": "Ergon Energy",
@@ -5171,7 +5199,7 @@
      "count": 389,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6"
     }
@@ -5179,219 +5207,7 @@
    "outages": [
     {
      "network": "Energex",
-     "id": "INCD-999918-g",
-     "location": "ALEXANDRA HEADLAND, MOOLOOLABA",
-     "towns": [
-      "ALEXANDRA HEADLAND",
-      "MOOLOOLABA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 298,
-     "start": "1796637600000",
-     "startIso": "2026-12-07T10:00:00.000Z",
-     "restore": "1796662800000",
-     "restoreIso": "2026-12-07T17:00:00.000Z",
-     "lon": 153.106363023037,
-     "lat": -26.6755405567441,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1003845-g",
-     "location": "HAMILTON",
-     "towns": [
-      "HAMILTON"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 241,
-     "start": "1796855400000",
-     "startIso": "2026-12-09T22:30:00.000Z",
-     "restore": "1796877000000",
-     "restoreIso": "2026-12-10T04:30:00.000Z",
-     "lon": 153.085079327099,
-     "lat": -27.4439133714781,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-990273-g",
-     "location": "DINMORE",
-     "towns": [
-      "DINMORE"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 145,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796794200000",
-     "restoreIso": "2026-12-09T05:30:00.000Z",
-     "lon": 152.830920471878,
-     "lat": -27.593120931343,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994799-g",
-     "location": "NAMBOUR",
-     "towns": [
-      "NAMBOUR"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 137,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796880600000",
-     "restoreIso": "2026-12-10T05:30:00.000Z",
-     "lon": 152.952089900167,
-     "lat": -26.6252167033589,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-996226-g",
-     "location": "LAMB ISLAND",
-     "towns": [
-      "LAMB ISLAND"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 133,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796788800000",
-     "restoreIso": "2026-12-09T04:00:00.000Z",
-     "lon": 153.372584802937,
-     "lat": -27.6304119883339,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1003104-g",
-     "location": "EAGLEBY",
-     "towns": [
-      "EAGLEBY"
-     ],
-     "status": "Completed",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 133,
-     "start": "1796509800000",
-     "startIso": "2026-12-05T22:30:00.000Z",
-     "restore": "1796531400000",
-     "restoreIso": "2026-12-06T04:30:00.000Z",
-     "lon": 153.217945267101,
-     "lat": -27.6986758151008,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999692-g",
-     "location": "EAGLEBY",
-     "towns": [
-      "EAGLEBY"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 133,
-     "start": "1796508000000",
-     "startIso": "2026-12-05T22:00:00.000Z",
-     "restore": "1796531400000",
-     "restoreIso": "2026-12-06T04:30:00.000Z",
-     "lon": 153.217945267101,
-     "lat": -27.6986758151008,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000775-g",
-     "location": "EAGLEBY",
-     "towns": [
-      "EAGLEBY"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 133,
-     "start": "1796508000000",
-     "startIso": "2026-12-05T22:00:00.000Z",
-     "restore": "1796531400000",
-     "restoreIso": "2026-12-06T04:30:00.000Z",
-     "lon": 153.217945267101,
-     "lat": -27.6986758151008,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994161-g",
-     "location": "TEWANTIN",
-     "towns": [
-      "TEWANTIN"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 126,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796965200000",
-     "restoreIso": "2026-12-11T05:00:00.000Z",
-     "lon": 153.013500467584,
-     "lat": -26.4003612805844,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000538-g",
-     "location": "GLENVIEW, ILKLEY, MOOLOOLAH VALLEY",
-     "towns": [
-      "GLENVIEW",
-      "ILKLEY",
-      "MOOLOOLAH VALLEY"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 122,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.96994569201,
-     "lat": -26.7496592032915,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-986002-g",
-     "location": "RUSSELL ISLAND",
-     "towns": [
-      "RUSSELL ISLAND"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 119,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.368642672036,
-     "lat": -27.6522712092476,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999822-g",
+     "id": "INCD-1005805-g",
      "location": "SOUTHPORT",
      "towns": [
       "SOUTHPORT"
@@ -5399,212 +5215,284 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 117,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796709600000",
-     "restoreIso": "2026-12-08T06:00:00.000Z",
-     "lon": 153.392581229232,
-     "lat": -27.9849472718543,
-     "via": "ArcGIS Online"
+     "customers": 562,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797395400000",
+     "restoreIso": "2026-12-16T04:30:00.000Z",
+     "lon": 153.406241885983,
+     "lat": -27.9614051008062,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-999020-g",
-     "location": "MARGATE",
-     "towns": [
-      "MARGATE"
-     ],
-     "status": "Completed",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 117,
-     "start": "1796508000000",
-     "startIso": "2026-12-05T22:00:00.000Z",
-     "restore": "1796533200000",
-     "restoreIso": "2026-12-06T05:00:00.000Z",
-     "lon": 153.107096226563,
-     "lat": -27.2426024685891,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1004028-g",
-     "location": "NAMBOUR",
-     "towns": [
-      "NAMBOUR"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 97,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796880600000",
-     "restoreIso": "2026-12-10T05:30:00.000Z",
-     "lon": 152.949283681778,
-     "lat": -26.6215548996983,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-996572-g",
-     "location": "NAMBOUR",
-     "towns": [
-      "NAMBOUR"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 97,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796880600000",
-     "restoreIso": "2026-12-10T05:30:00.000Z",
-     "lon": 152.949283681778,
-     "lat": -26.6215548996983,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999259-g",
-     "location": "BLI BLI",
-     "towns": [
-      "BLI BLI"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 91,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.031227748159,
-     "lat": -26.6096591632196,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-984728-g",
-     "location": "AUCHENFLOWER, TOOWONG",
-     "towns": [
-      "AUCHENFLOWER",
-      "TOOWONG"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 91,
-     "start": "1796675400000",
-     "startIso": "2026-12-07T20:30:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 152.996236785169,
-     "lat": -27.4805627797144,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-997345-g",
-     "location": "BALLARD, BLUE MOUNTAIN HTS, MURPHYS CREEK",
-     "towns": [
-      "BALLARD",
-      "BLUE MOUNTAIN HTS",
-      "MURPHYS CREEK"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 90,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 151.958586107479,
-     "lat": -27.4933742211865,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000741-g",
+     "id": "INCD-1001620-g",
      "location": "SOUTHPORT",
      "towns": [
       "SOUTHPORT"
      ],
-     "status": "Scheduled",
+     "status": "Cancelled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 85,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796796000000",
-     "restoreIso": "2026-12-09T06:00:00.000Z",
-     "lon": 153.393152461255,
-     "lat": -27.984834960378,
-     "via": "ArcGIS Online"
+     "customers": 302,
+     "start": "1797373800000",
+     "startIso": "2026-12-15T22:30:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 153.406241885983,
+     "lat": -27.9614051008062,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-993875-g",
-     "location": "HIGHGATE HILL",
+     "id": "INCD-1000525-g",
+     "location": "PALM BEACH",
      "towns": [
-      "HIGHGATE HILL"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 84,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 153.017645567647,
-     "lat": -27.4916509435339,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-989533-g",
-     "location": "NEW FARM",
-     "towns": [
-      "NEW FARM"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 84,
-     "start": "1796677200000",
-     "startIso": "2026-12-07T21:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 153.040588508264,
-     "lat": -27.4622231072051,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-992934-g",
-     "location": "NAMBOUR, ROSEMOUNT",
-     "towns": [
-      "NAMBOUR",
-      "ROSEMOUNT"
+      "PALM BEACH"
      ],
      "status": "Cancelled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 83,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796967000000",
-     "restoreIso": "2026-12-11T05:30:00.000Z",
-     "lon": 152.99861294935,
-     "lat": -26.6271422764891,
-     "via": "ArcGIS Online"
+     "customers": 248,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797400800000",
+     "restoreIso": "2026-12-16T06:00:00.000Z",
+     "lon": 153.463951408685,
+     "lat": -28.1132172755762,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-994610-g",
+     "id": "INCD-1006327-g",
+     "location": "PALM BEACH",
+     "towns": [
+      "PALM BEACH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 248,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797400800000",
+     "restoreIso": "2026-12-16T06:00:00.000Z",
+     "lon": 153.463951408685,
+     "lat": -28.1132172755762,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000833-g",
+     "location": "AROONA, BATTERY HILL",
+     "towns": [
+      "AROONA",
+      "BATTERY HILL"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 198,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797472800000",
+     "restoreIso": "2026-12-17T02:00:00.000Z",
+     "lon": 153.116813993659,
+     "lat": -26.7870281996482,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002260-g",
+     "location": "BURNSIDE, NAMBOUR",
+     "towns": [
+      "BURNSIDE",
+      "NAMBOUR"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 189,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.926100436619,
+     "lat": -26.6222112501105,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001579-g",
+     "location": "MAROOCHY RIVER, YANDINA, YANDINA CREEK",
+     "towns": [
+      "MAROOCHY RIVER",
+      "YANDINA",
+      "YANDINA CREEK"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 180,
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 152.98272871461,
+     "lat": -26.5591930106209,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001963-g",
+     "location": "BEERWAH",
+     "towns": [
+      "BEERWAH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 156,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797309000000",
+     "restoreIso": "2026-12-15T04:30:00.000Z",
+     "lon": 152.945954280461,
+     "lat": -26.8562586972061,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999756-g",
+     "location": "MERIDAN PLAINS",
+     "towns": [
+      "MERIDAN PLAINS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 152,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797395400000",
+     "restoreIso": "2026-12-16T04:30:00.000Z",
+     "lon": 153.098888424395,
+     "lat": -26.7615938147782,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003155-g",
+     "location": "SPRINGWOOD",
+     "towns": [
+      "SPRINGWOOD"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 139,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797481800000",
+     "restoreIso": "2026-12-17T04:30:00.000Z",
+     "lon": 153.133289699019,
+     "lat": -27.6213755767631,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001683-g",
+     "location": "CURRUMBIN VALLEY, TALLEBUDGERA",
+     "towns": [
+      "CURRUMBIN VALLEY",
+      "TALLEBUDGERA"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 136,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 153.425829143182,
+     "lat": -28.1667230389614,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-986011-g",
+     "location": "RIVERVIEW",
+     "towns": [
+      "RIVERVIEW"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 125,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797566400000",
+     "restoreIso": "2026-12-18T04:00:00.000Z",
+     "lon": 152.844425779907,
+     "lat": -27.6001843185037,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994232-g",
+     "location": "SLACKS CREEK",
+     "towns": [
+      "SLACKS CREEK"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 117,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797400800000",
+     "restoreIso": "2026-12-16T06:00:00.000Z",
+     "lon": 153.123453095367,
+     "lat": -27.6326703733229,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002137-g",
+     "location": "CHATSWORTH",
+     "towns": [
+      "CHATSWORTH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 114,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 152.609011838023,
+     "lat": -26.1270528998871,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994226-g",
      "location": "ALGESTER",
      "towns": [
       "ALGESTER"
@@ -5612,193 +5500,224 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 83,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.039189836612,
-     "lat": -27.6042524068603,
-     "via": "ArcGIS Online"
+     "customers": 110,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 153.031330961865,
+     "lat": -27.6143281970102,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-992398-g",
-     "location": "HIGHGATE HILL",
+     "id": "INCD-1000847-g",
+     "location": "GYMPIE, NORTH DEEP CREEK, VETERAN",
      "towns": [
-      "HIGHGATE HILL"
+      "GYMPIE",
+      "NORTH DEEP CREEK",
+      "VETERAN"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 80,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.017557028652,
-     "lat": -27.4921811417452,
-     "via": "ArcGIS Online"
+     "customers": 107,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797312600000",
+     "restoreIso": "2026-12-15T05:30:00.000Z",
+     "lon": 152.677620156474,
+     "lat": -26.1499264382804,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000602-g",
-     "location": "GREENBANK",
+     "id": "INCD-1000532-g",
+     "location": "BONOGIN",
      "towns": [
-      "GREENBANK"
+      "BONOGIN"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 105,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 153.361077193887,
+     "lat": -28.151077385353,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003168-g",
+     "location": "BOONAH",
+     "towns": [
+      "BOONAH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 103,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 152.685162770189,
+     "lat": -27.9908669218218,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001624-g",
+     "location": "ALBION, CLAYFIELD",
+     "towns": [
+      "ALBION",
+      "CLAYFIELD"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 102,
+     "start": "1797328800000",
+     "startIso": "2026-12-15T10:00:00.000Z",
+     "restore": "1797357600000",
+     "restoreIso": "2026-12-15T18:00:00.000Z",
+     "lon": 153.046774807283,
+     "lat": -27.4295594740701,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001986-g",
+     "location": "FOREST HILL, LAIDLEY HEIGHTS",
+     "towns": [
+      "FOREST HILL",
+      "LAIDLEY HEIGHTS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 94,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.365249463852,
+     "lat": -27.6196931221594,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999910-g",
+     "location": "MOOLOOLAH VALLEY",
+     "towns": [
+      "MOOLOOLAH VALLEY"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 94,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 152.972560790792,
+     "lat": -26.7645042620095,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002374-g",
+     "location": "BUDERIM",
+     "towns": [
+      "BUDERIM"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 91,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797485400000",
+     "restoreIso": "2026-12-17T05:30:00.000Z",
+     "lon": 153.062383713974,
+     "lat": -26.694257913422,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001585-g",
+     "location": "BLACK MOUNTAIN, RIDGEWOOD",
+     "towns": [
+      "BLACK MOUNTAIN",
+      "RIDGEWOOD"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 90,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.819623767139,
+     "lat": -26.4321045739228,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003331-g",
+     "location": "CABOOLTURE",
+     "towns": [
+      "CABOOLTURE"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 79,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.923334658664,
-     "lat": -27.7181023706247,
-     "via": "ArcGIS Online"
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.953522099522,
+     "lat": -27.0760470884447,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-996228-g",
-     "location": "RUSSELL ISLAND",
+     "id": "INCD-1000779-g",
+     "location": "MOOLOOLABA",
      "towns": [
-      "RUSSELL ISLAND"
+      "MOOLOOLABA"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 77,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.366934745209,
-     "lat": -27.6516933803073,
-     "via": "ArcGIS Online"
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 153.105252885035,
+     "lat": -26.6762335680658,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000169-g",
-     "location": "CAMP MOUNTAIN",
-     "towns": [
-      "CAMP MOUNTAIN"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 76,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 152.880518204189,
-     "lat": -27.3906050104357,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-992066-g",
-     "location": "GLAMORGAN VALE, HAIGSLEA",
-     "towns": [
-      "GLAMORGAN VALE",
-      "HAIGSLEA"
-     ],
-     "status": "In Progress",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 72,
-     "start": "1796551200000",
-     "startIso": "2026-12-06T10:00:00.000Z",
-     "restore": "1796580000000",
-     "restoreIso": "2026-12-06T18:00:00.000Z",
-     "lon": 152.615934395665,
-     "lat": -27.5647494154404,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-996286-g",
-     "location": "WURTULLA",
-     "towns": [
-      "WURTULLA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 70,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 153.124441905728,
-     "lat": -26.7644109192133,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999751-g",
-     "location": "BETHANIA",
-     "towns": [
-      "BETHANIA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 66,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.156107209643,
-     "lat": -27.6965913831441,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999123-g",
-     "location": "JIMBOOMBA, LOGAN VILLAGE",
-     "towns": [
-      "JIMBOOMBA",
-      "LOGAN VILLAGE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 66,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 153.058378785365,
-     "lat": -27.8082396149278,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-996300-g",
-     "location": "MOORINA, MORAYFIELD, UPPER CABOOLTURE",
-     "towns": [
-      "MOORINA",
-      "MORAYFIELD",
-      "UPPER CABOOLTURE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 66,
-     "start": "1796594400000",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "1796619600000",
-     "restoreIso": "2026-12-07T05:00:00.000Z",
-     "lon": 152.869150613386,
-     "lat": -27.1419695501517,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-996356-g",
+     "id": "INCD-1001434-g",
      "location": "BATTERY HILL",
      "towns": [
       "BATTERY HILL"
@@ -5806,95 +5725,120 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 65,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.126084519282,
-     "lat": -26.7754078932316,
-     "via": "ArcGIS Online"
+     "customers": 74,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797568200000",
+     "restoreIso": "2026-12-18T04:30:00.000Z",
+     "lon": 153.129245571626,
+     "lat": -26.7782784233762,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000834-g",
-     "location": "HENDRA",
+     "id": "INCD-1000208-g",
+     "location": "PALM BEACH",
      "towns": [
-      "HENDRA"
+      "PALM BEACH"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 63,
-     "start": "1796893200000",
-     "startIso": "2026-12-10T09:00:00.000Z",
-     "restore": "1796922000000",
-     "restoreIso": "2026-12-10T17:00:00.000Z",
-     "lon": 153.070569795751,
-     "lat": -27.4198584764581,
-     "via": "ArcGIS Online"
+     "customers": 72,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797400800000",
+     "restoreIso": "2026-12-16T06:00:00.000Z",
+     "lon": 153.465688685699,
+     "lat": -28.1135617588213,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000600-g",
-     "location": "CEDAR CREEK, TAMBORINE",
+     "id": "INCD-1003673-g",
+     "location": "CLAYFIELD",
      "towns": [
-      "CEDAR CREEK",
-      "TAMBORINE"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 63,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796875200000",
-     "restoreIso": "2026-12-10T04:00:00.000Z",
-     "lon": 153.130515848585,
-     "lat": -27.8519650933012,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000291-g",
-     "location": "TALLEBUDGERA",
-     "towns": [
-      "TALLEBUDGERA"
+      "CLAYFIELD"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 62,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796709600000",
-     "restoreIso": "2026-12-08T06:00:00.000Z",
-     "lon": 153.428891876695,
-     "lat": -28.1609426041372,
-     "via": "ArcGIS Online"
+     "customers": 71,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797399000000",
+     "restoreIso": "2026-12-16T05:30:00.000Z",
+     "lon": 153.058883063259,
+     "lat": -27.4120152029298,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1001945-g",
-     "location": "GRANGE",
+     "id": "INCD-1001926-g",
+     "location": "BURNSIDE, HIGHWORTH, NAMBOUR",
      "towns": [
-      "GRANGE"
+      "BURNSIDE",
+      "HIGHWORTH",
+      "NAMBOUR"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 61,
-     "start": "1796938200000",
-     "startIso": "2026-12-10T21:30:00.000Z",
-     "restore": "1796967000000",
-     "restoreIso": "2026-12-11T05:30:00.000Z",
-     "lon": 153.012751347672,
-     "lat": -27.4272702739848,
+     "customers": 69,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797312600000",
+     "restoreIso": "2026-12-15T05:30:00.000Z",
+     "lon": 152.932013226672,
+     "lat": -26.6210895690298,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000259-g",
+     "location": "REDBANK PLAINS",
+     "towns": [
+      "REDBANK PLAINS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 68,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.857269900716,
+     "lat": -27.6563673197529,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003734-g",
+     "location": "BRENDALE",
+     "towns": [
+      "BRENDALE"
+     ],
+     "status": "In Progress",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 64,
+     "start": "1797112800000",
+     "startIso": "2026-12-12T22:00:00.000Z",
+     "restore": "1797139800000",
+     "restoreIso": "2026-12-13T05:30:00.000Z",
+     "lon": 152.987343739274,
+     "lat": -27.3125267821411,
      "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
-     "id": "INCD-1000228-g",
+     "id": "INCD-999725-g",
      "location": "COLES CREEK, COORAN, TRAVESTON",
      "towns": [
       "COLES CREEK",
@@ -5904,444 +5848,198 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 60,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796794200000",
-     "restoreIso": "2026-12-09T05:30:00.000Z",
-     "lon": 152.73915395273,
-     "lat": -26.3481254383191,
-     "via": "ArcGIS Online"
+     "customers": 63,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797399000000",
+     "restoreIso": "2026-12-16T05:30:00.000Z",
+     "lon": 152.739143770516,
+     "lat": -26.3481112313725,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-999740-g",
-     "location": "CABOOLTURE SOUTH",
+     "id": "INCD-1001889-g",
+     "location": "BEERWAH",
      "towns": [
-      "CABOOLTURE SOUTH"
+      "BEERWAH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 62,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797312600000",
+     "restoreIso": "2026-12-15T05:30:00.000Z",
+     "lon": 152.945986467728,
+     "lat": -26.8526769245402,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994156-g",
+     "location": "BOREEN POINT",
+     "towns": [
+      "BOREEN POINT"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 61,
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797226200000",
+     "restoreIso": "2026-12-14T05:30:00.000Z",
+     "lon": 152.992671246066,
+     "lat": -26.2861356073166,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002365-g",
+     "location": "NOOSAVILLE",
+     "towns": [
+      "NOOSAVILLE"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 59,
-     "start": "1796893200000",
-     "startIso": "2026-12-10T09:00:00.000Z",
-     "restore": "1796922000000",
-     "restoreIso": "2026-12-10T17:00:00.000Z",
-     "lon": 152.948336522616,
-     "lat": -27.09166646832,
-     "via": "ArcGIS Online"
+     "start": "1797287400000",
+     "startIso": "2026-12-14T22:30:00.000Z",
+     "restore": "1797309000000",
+     "restoreIso": "2026-12-15T04:30:00.000Z",
+     "lon": 153.077209920956,
+     "lat": -26.3962265290463,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-999117-g",
-     "location": "CANNON HILL",
+     "id": "INCD-997537-g",
+     "location": "BOKARINA, WARANA",
      "towns": [
-      "CANNON HILL"
+      "BOKARINA",
+      "WARANA"
      ],
-     "status": "Scheduled",
+     "status": "In Progress",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 58,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796877000000",
-     "restoreIso": "2026-12-10T04:30:00.000Z",
-     "lon": 153.082321245759,
-     "lat": -27.4635783149882,
+     "customers": 59,
+     "start": "1797112800000",
+     "startIso": "2026-12-12T22:00:00.000Z",
+     "restore": "1797139800000",
+     "restoreIso": "2026-12-13T05:30:00.000Z",
+     "lon": 153.124772280556,
+     "lat": -26.7308515500297,
      "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
-     "id": "INCD-994319-g",
-     "location": "WOODRIDGE",
+     "id": "INCD-1007545-g",
+     "location": "PADDINGTON",
      "towns": [
-      "WOODRIDGE"
+      "PADDINGTON"
+     ],
+     "status": "Awaiting",
+     "cause": "Under Investigation",
+     "kind": "unplanned",
+     "customers": 58,
+     "start": "1797114890340",
+     "startIso": "2026-12-12T22:34:50.340Z",
+     "restore": "1797121800000",
+     "restoreIso": "2026-12-13T00:30:00.000Z",
+     "lon": 152.995489927931,
+     "lat": -27.4614716645429,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1005733-g",
+     "location": "VICTORIA POINT",
+     "towns": [
+      "VICTORIA POINT"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 57,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796882400000",
-     "restoreIso": "2026-12-10T06:00:00.000Z",
-     "lon": 153.100290524313,
-     "lat": -27.6298934647517,
-     "via": "ArcGIS Online"
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 153.30279213522,
+     "lat": -27.5907586753021,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000145-g",
-     "location": "LANDSBOROUGH",
+     "id": "INCD-1001419-g",
+     "location": "MANGO HILL",
      "towns": [
-      "LANDSBOROUGH"
-     ],
-     "status": "In Progress",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 56,
-     "start": "1796551200000",
-     "startIso": "2026-12-06T10:00:00.000Z",
-     "restore": "1796576400000",
-     "restoreIso": "2026-12-06T17:00:00.000Z",
-     "lon": 152.961062148843,
-     "lat": -26.8064220568603,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-996596-g",
-     "location": "CONONDALE, ELAMAN CREEK, REESVILLE",
-     "towns": [
-      "CONONDALE",
-      "ELAMAN CREEK",
-      "REESVILLE"
+      "MANGO HILL"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 54,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 152.759991842864,
-     "lat": -26.7477557875713,
-     "via": "ArcGIS Online"
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 153.031259837106,
+     "lat": -27.2234685148392,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1002215-g",
-     "location": "DEAGON, SANDGATE",
+     "id": "INCD-1000335-g",
+     "location": "BARDON",
      "towns": [
-      "DEAGON",
-      "SANDGATE"
+      "BARDON"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 51,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796880600000",
-     "restoreIso": "2026-12-10T05:30:00.000Z",
-     "lon": 153.064931108692,
-     "lat": -27.3241845266412,
-     "via": "ArcGIS Online"
+     "customers": 53,
+     "start": "1797456600000",
+     "startIso": "2026-12-16T21:30:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.983916713675,
+     "lat": -27.4524835945193,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-996267-g",
-     "location": "CAPALABA, SHELDON",
+     "id": "INCD-999877-g",
+     "location": "REDCLIFFE",
      "towns": [
-      "CAPALABA",
-      "SHELDON"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 51,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796794200000",
-     "restoreIso": "2026-12-09T05:30:00.000Z",
-     "lon": 153.206706993773,
-     "lat": -27.5672741035113,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994272-g",
-     "location": "TUGUN",
-     "towns": [
-      "TUGUN"
+      "REDCLIFFE"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 50,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 153.488580206177,
-     "lat": -28.1447239968137,
-     "via": "ArcGIS Online"
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 153.100853418975,
+     "lat": -27.2361372173947,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1002000-g",
-     "location": "WITHCOTT",
-     "towns": [
-      "WITHCOTT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 48,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.02534976858,
-     "lat": -27.557122966774,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999110-g",
-     "location": "BELLARA, BONGAREE",
-     "towns": [
-      "BELLARA",
-      "BONGAREE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 48,
-     "start": "1796814000000",
-     "startIso": "2026-12-09T11:00:00.000Z",
-     "restore": "1796839200000",
-     "restoreIso": "2026-12-09T18:00:00.000Z",
-     "lon": 153.147845554659,
-     "lat": -27.0635013734653,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-985488-g",
-     "location": "LAMB ISLAND",
-     "towns": [
-      "LAMB ISLAND"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 48,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.372703498138,
-     "lat": -27.6295032219713,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999899-g",
-     "location": "PALM BEACH",
-     "towns": [
-      "PALM BEACH"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 47,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796796000000",
-     "restoreIso": "2026-12-09T06:00:00.000Z",
-     "lon": 153.465972890729,
-     "lat": -28.1136701145854,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000841-g",
-     "location": "WURTULLA",
-     "towns": [
-      "WURTULLA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 46,
-     "start": "1796941800000",
-     "startIso": "2026-12-10T22:30:00.000Z",
-     "restore": "1796963400000",
-     "restoreIso": "2026-12-11T04:30:00.000Z",
-     "lon": 153.132092057237,
-     "lat": -26.7547341021988,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-993129-g",
-     "location": "ROSEMOUNT",
-     "towns": [
-      "ROSEMOUNT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 45,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796967000000",
-     "restoreIso": "2026-12-11T05:30:00.000Z",
-     "lon": 152.99861294935,
-     "lat": -26.6271422764891,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999049-g",
-     "location": "GREENSLOPES",
-     "towns": [
-      "GREENSLOPES"
-     ],
-     "status": "Completed",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 45,
-     "start": "1796508000000",
-     "startIso": "2026-12-05T22:00:00.000Z",
-     "restore": "1796533200000",
-     "restoreIso": "2026-12-06T05:00:00.000Z",
-     "lon": 153.051366990786,
-     "lat": -27.5114840218517,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999779-g",
-     "location": "KIPPA-RING",
-     "towns": [
-      "KIPPA-RING"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 44,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 153.077900071566,
-     "lat": -27.2332472453014,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994514-g",
-     "location": "UPPER COOMERA, WILLOW VALE",
-     "towns": [
-      "UPPER COOMERA",
-      "WILLOW VALE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 44,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796709600000",
-     "restoreIso": "2026-12-08T06:00:00.000Z",
-     "lon": 153.277772640646,
-     "lat": -27.8672540248749,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-993433-g",
-     "location": "WOODRIDGE",
-     "towns": [
-      "WOODRIDGE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 43,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796796000000",
-     "restoreIso": "2026-12-09T06:00:00.000Z",
-     "lon": 153.098072748407,
-     "lat": -27.6292107792363,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000508-g",
-     "location": "BOLLIER, IMBIL",
-     "towns": [
-      "BOLLIER",
-      "IMBIL"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 42,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.687091554741,
-     "lat": -26.4619485480277,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1001612-g",
-     "location": "CURRUMBIN, TUGUN",
-     "towns": [
-      "CURRUMBIN",
-      "TUGUN"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 41,
-     "start": "1796855400000",
-     "startIso": "2026-12-09T22:30:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 153.491501270617,
-     "lat": -28.1388414832426,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000023-g",
-     "location": "POINT LOOKOUT",
-     "towns": [
-      "POINT LOOKOUT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 41,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 153.540602456103,
-     "lat": -27.4356277853255,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-998922-g",
-     "location": "TUGUN",
-     "towns": [
-      "TUGUN"
-     ],
-     "status": "In Progress",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 39,
-     "start": "1796551200000",
-     "startIso": "2026-12-06T10:00:00.000Z",
-     "restore": "1796580000000",
-     "restoreIso": "2026-12-06T18:00:00.000Z",
-     "lon": 153.492564483047,
-     "lat": -28.1428414586932,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-991065-g",
+     "id": "INCD-992901-g",
      "location": "MORAYFIELD",
      "towns": [
       "MORAYFIELD"
@@ -6349,219 +6047,685 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 37,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796882400000",
-     "restoreIso": "2026-12-10T06:00:00.000Z",
-     "lon": 152.949339588767,
-     "lat": -27.1249015261919,
-     "via": "ArcGIS Online"
+     "customers": 50,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.928252180103,
+     "lat": -27.1520276310639,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-994219-g",
-     "location": "WOODFORD",
+     "id": "INCD-1003376-g",
+     "location": "BOONAH",
      "towns": [
-      "WOODFORD"
+      "BOONAH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 47,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 152.683638805162,
+     "lat": -27.9886066254377,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1006929-g",
+     "location": "EAGLE FARM, PINKENBA",
+     "towns": [
+      "EAGLE FARM",
+      "PINKENBA"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 45,
+     "start": "1797454800000",
+     "startIso": "2026-12-16T21:00:00.000Z",
+     "restore": "1797485400000",
+     "restoreIso": "2026-12-17T05:30:00.000Z",
+     "lon": 153.109606325048,
+     "lat": -27.4303790493114,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002878-g",
+     "location": "SCARBOROUGH",
+     "towns": [
+      "SCARBOROUGH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 44,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797485400000",
+     "restoreIso": "2026-12-17T05:30:00.000Z",
+     "lon": 153.107091637978,
+     "lat": -27.1998696264364,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1006616-g",
+     "location": "MALENY",
+     "towns": [
+      "MALENY"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 44,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.846590344202,
+     "lat": -26.7549757127284,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-998244-g",
+     "location": "NUNDAH",
+     "towns": [
+      "NUNDAH"
+     ],
+     "status": "Cancelled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 43,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797485400000",
+     "restoreIso": "2026-12-17T05:30:00.000Z",
+     "lon": 153.062040769913,
+     "lat": -27.3970912593716,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003675-g",
+     "location": "BOONAH, COULSON",
+     "towns": [
+      "BOONAH",
+      "COULSON"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 43,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.699508668021,
+     "lat": -27.9793793588761,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999880-g",
+     "location": "NERANG",
+     "towns": [
+      "NERANG"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 40,
+     "start": "1797287400000",
+     "startIso": "2026-12-14T22:30:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 153.299739843928,
+     "lat": -28.0072389515377,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-997324-g",
+     "location": "MURRUMBA DOWNS",
+     "towns": [
+      "MURRUMBA DOWNS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 39,
+     "start": "1797292800000",
+     "startIso": "2026-12-15T00:00:00.000Z",
+     "restore": "1797305400000",
+     "restoreIso": "2026-12-15T03:30:00.000Z",
+     "lon": 153.013721491055,
+     "lat": -27.2637639597485,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003757-g",
+     "location": "AVOCA VALE, LINVILLE, MONSILDALE, MT STANLEY",
+     "towns": [
+      "AVOCA VALE",
+      "LINVILLE",
+      "MONSILDALE",
+      "MT STANLEY"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 37,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 152.198626491753,
+     "lat": -26.6624713162375,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002430-g",
+     "location": "COOPERS PLAINS",
+     "towns": [
+      "COOPERS PLAINS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 37,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 153.046073354147,
+     "lat": -27.562920548305,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003708-g",
+     "location": "MOOLOOLABA",
+     "towns": [
+      "MOOLOOLABA"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 36,
-     "start": "1796594400000",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "1796617800000",
-     "restoreIso": "2026-12-07T04:30:00.000Z",
-     "lon": 152.777531487278,
-     "lat": -26.9520785494836,
-     "via": "ArcGIS Online"
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 153.114288409434,
+     "lat": -26.683350008227,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000226-g",
-     "location": "EIGHT MILE PLAINS",
+     "id": "INCD-993660-g",
+     "location": "BURLEIGH HEADS",
      "towns": [
-      "EIGHT MILE PLAINS"
+      "BURLEIGH HEADS"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 35,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796704200000",
-     "restoreIso": "2026-12-08T04:30:00.000Z",
-     "lon": 153.081090093803,
-     "lat": -27.5814374434317,
-     "via": "ArcGIS Online"
+     "customers": 36,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 153.450756035485,
+     "lat": -28.0871996666356,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1004034-g",
-     "location": "MUDGEERABA, WORONGARY",
+     "id": "INCD-1003114-g",
+     "location": "BROADBEACH WATERS",
      "towns": [
-      "MUDGEERABA",
-      "WORONGARY"
+      "BROADBEACH WATERS"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 34,
-     "start": "1796941800000",
-     "startIso": "2026-12-10T22:30:00.000Z",
-     "restore": "1796956200000",
-     "restoreIso": "2026-12-11T02:30:00.000Z",
-     "lon": 153.352515133314,
-     "lat": -28.0580176678438,
-     "via": "ArcGIS Online"
+     "start": "1797546600000",
+     "startIso": "2026-12-17T22:30:00.000Z",
+     "restore": "1797566400000",
+     "restoreIso": "2026-12-18T04:00:00.000Z",
+     "lon": 153.390847020795,
+     "lat": -28.0289734496308,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000845-g",
-     "location": "MARCOOLA",
+     "id": "INCD-1003119-g",
+     "location": "KIPPA-RING",
      "towns": [
-      "MARCOOLA"
+      "KIPPA-RING"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 33,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796965200000",
-     "restoreIso": "2026-12-11T05:00:00.000Z",
-     "lon": 153.095218530271,
-     "lat": -26.5843420946778,
-     "via": "ArcGIS Online"
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797399000000",
+     "restoreIso": "2026-12-16T05:30:00.000Z",
+     "lon": 153.081887434183,
+     "lat": -27.2187987621291,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-994252-g",
-     "location": "BIARRA, COAL CREEK, ESK, OTTABA",
+     "id": "INCD-994503-g",
+     "location": "TUGUN",
      "towns": [
-      "BIARRA",
-      "COAL CREEK",
-      "ESK",
-      "OTTABA"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 33,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796880600000",
-     "restoreIso": "2026-12-10T05:30:00.000Z",
-     "lon": 152.386689854722,
-     "lat": -27.1405783544679,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-993672-g",
-     "location": "BELLS CREEK, COOCHIN CREEK",
-     "towns": [
-      "BELLS CREEK",
-      "COOCHIN CREEK"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 33,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796796000000",
-     "restoreIso": "2026-12-09T06:00:00.000Z",
-     "lon": 153.072642019808,
-     "lat": -26.8452087235034,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1003793-g",
-     "location": "BELLS CREEK, COOCHIN CREEK, GAGALBA",
-     "towns": [
-      "BELLS CREEK",
-      "COOCHIN CREEK",
-      "GAGALBA"
+      "TUGUN"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 33,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796796000000",
-     "restoreIso": "2026-12-09T06:00:00.000Z",
-     "lon": 153.052678308753,
-     "lat": -26.8425060501428,
-     "via": "ArcGIS Online"
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 153.48632264627,
+     "lat": -28.14707555356,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-991236-g",
-     "location": "IMAGE FLAT, NAMBOUR",
+     "id": "INCD-1000776-g",
+     "location": "HIGHGATE HILL",
      "towns": [
-      "IMAGE FLAT",
-      "NAMBOUR"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 33,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796707800000",
-     "restoreIso": "2026-12-08T05:30:00.000Z",
-     "lon": 152.946878474755,
-     "lat": -26.6147825251339,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999722-g",
-     "location": "KALBAR, ROSEVALE, SILVERDALE",
-     "towns": [
-      "KALBAR",
-      "ROSEVALE",
-      "SILVERDALE"
+      "HIGHGATE HILL"
      ],
      "status": "Cancelled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 33,
-     "start": "1796594400000",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "1796598000000",
-     "restoreIso": "2026-12-06T23:00:00.000Z",
-     "lon": 152.530966047785,
-     "lat": -27.878428181027,
-     "via": "ArcGIS Online"
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 153.018886113114,
+     "lat": -27.4884366079751,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1001967-g",
-     "location": "EVERTON HILLS, EVERTON PARK",
+     "id": "INCD-1003186-g",
+     "location": "WELLINGTON POINT",
      "towns": [
-      "EVERTON HILLS",
-      "EVERTON PARK"
+      "WELLINGTON POINT"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 33,
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797226200000",
+     "restoreIso": "2026-12-14T05:30:00.000Z",
+     "lon": 153.243946228722,
+     "lat": -27.5084130045285,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002161-g",
+     "location": "SOUTHPORT",
+     "towns": [
+      "SOUTHPORT"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 32,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796880600000",
-     "restoreIso": "2026-12-10T05:30:00.000Z",
-     "lon": 152.981954411776,
-     "lat": -27.3872370966568,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 153.396331721825,
+     "lat": -27.9840079879142,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1005855-g",
+     "location": "ROCKLEA",
+     "towns": [
+      "ROCKLEA"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 32,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 153.004771392496,
+     "lat": -27.54019352895,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002387-g",
+     "location": "BOONAH",
+     "towns": [
+      "BOONAH"
+     ],
+     "status": "Completed",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 32,
+     "start": "1797100200000",
+     "startIso": "2026-12-12T18:30:00.000Z",
+     "restore": "1797112800000",
+     "restoreIso": "2026-12-12T22:00:00.000Z",
+     "lon": 152.681462895513,
+     "lat": -27.9985043230571,
      "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
-     "id": "INCD-994497-g",
+     "id": "INCD-996416-g",
+     "location": "WOODRIDGE",
+     "towns": [
+      "WOODRIDGE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 31,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 153.100602854959,
+     "lat": -27.6326205913602,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003831-g",
+     "location": "REDCLIFFE",
+     "towns": [
+      "REDCLIFFE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 30,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797571800000",
+     "restoreIso": "2026-12-18T05:30:00.000Z",
+     "lon": 153.102093822104,
+     "lat": -27.227425610863,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003086-g",
+     "location": "KARANA DOWNS, MOUNT CROSBY",
+     "towns": [
+      "KARANA DOWNS",
+      "MOUNT CROSBY"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 30,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.815627554116,
+     "lat": -27.5318518483833,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994580-g",
+     "location": "WOODRIDGE",
+     "towns": [
+      "WOODRIDGE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 29,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 153.097519190814,
+     "lat": -27.6306532999657,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-996802-g",
+     "location": "MERMAID WATERS",
+     "towns": [
+      "MERMAID WATERS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 29,
+     "start": "1797201000000",
+     "startIso": "2026-12-13T22:30:00.000Z",
+     "restore": "1797222600000",
+     "restoreIso": "2026-12-14T04:30:00.000Z",
+     "lon": 153.429654119011,
+     "lat": -28.0551435188572,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999738-g",
+     "location": "CABOOLTURE",
+     "towns": [
+      "CABOOLTURE"
+     ],
+     "status": "Cancelled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 28,
+     "start": "1797244200000",
+     "startIso": "2026-12-14T10:30:00.000Z",
+     "restore": "1797273000000",
+     "restoreIso": "2026-12-14T18:30:00.000Z",
+     "lon": 152.993517181903,
+     "lat": -27.0912419623769,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1004937-g",
+     "location": "CABOOLTURE",
+     "towns": [
+      "CABOOLTURE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 28,
+     "start": "1797244200000",
+     "startIso": "2026-12-14T10:30:00.000Z",
+     "restore": "1797273000000",
+     "restoreIso": "2026-12-14T18:30:00.000Z",
+     "lon": 152.993517181903,
+     "lat": -27.0912419623769,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-993225-g",
+     "location": "HIGHGATE HILL, SOUTH BRISBANE",
+     "towns": [
+      "HIGHGATE HILL",
+      "SOUTH BRISBANE"
+     ],
+     "status": "In Progress",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 27,
+     "start": "1797114600000",
+     "startIso": "2026-12-12T22:30:00.000Z",
+     "restore": "1797136200000",
+     "restoreIso": "2026-12-13T04:30:00.000Z",
+     "lon": 153.018191632707,
+     "lat": -27.4822948197538,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1006566-g",
+     "location": "VICTORIA POINT",
+     "towns": [
+      "VICTORIA POINT"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 26,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 153.283318721987,
+     "lat": -27.5878558202715,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003079-g",
+     "location": "BUDERIM",
+     "towns": [
+      "BUDERIM"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 26,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797485400000",
+     "restoreIso": "2026-12-17T05:30:00.000Z",
+     "lon": 153.061405609361,
+     "lat": -26.696849981682,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994907-g",
+     "location": "BIARRA, TOOGOOLAWAH",
+     "towns": [
+      "BIARRA",
+      "TOOGOOLAWAH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 26,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797309000000",
+     "restoreIso": "2026-12-15T04:30:00.000Z",
+     "lon": 152.307288222306,
+     "lat": -27.1426623137549,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001307-g",
+     "location": "MT GLORIOUS",
+     "towns": [
+      "MT GLORIOUS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 26,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 152.769403922621,
+     "lat": -27.3341469873377,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-990681-g",
+     "location": "MORAYFIELD",
+     "towns": [
+      "MORAYFIELD"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 26,
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 152.893549360935,
+     "lat": -27.1423317573483,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001360-g",
      "location": "GREENBANK",
      "towns": [
       "GREENBANK"
@@ -6569,342 +6733,220 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 32,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 152.967617304815,
-     "lat": -27.7206356182543,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999897-g",
-     "location": "EAGLEBY",
-     "towns": [
-      "EAGLEBY"
-     ],
-     "status": "Completed",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 32,
-     "start": "1796506200000",
-     "startIso": "2026-12-05T21:30:00.000Z",
-     "restore": "1796535000000",
-     "restoreIso": "2026-12-06T05:30:00.000Z",
-     "lon": 153.213179275196,
-     "lat": -27.6953135743203,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994793-g",
-     "location": "ONE MILE",
-     "towns": [
-      "ONE MILE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 31,
-     "start": "1796679000000",
-     "startIso": "2026-12-07T21:30:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 152.738676845665,
-     "lat": -27.6322410639874,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999031-g",
-     "location": "TUGUN",
-     "towns": [
-      "TUGUN"
-     ],
-     "status": "In Progress",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 31,
-     "start": "1796551200000",
-     "startIso": "2026-12-06T10:00:00.000Z",
-     "restore": "1796580000000",
-     "restoreIso": "2026-12-06T18:00:00.000Z",
-     "lon": 153.493121947569,
-     "lat": -28.1432405022528,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1004361-g",
-     "location": "BULIMBA",
-     "towns": [
-      "BULIMBA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 30,
-     "start": "1796938200000",
-     "startIso": "2026-12-10T21:30:00.000Z",
-     "restore": "1796963400000",
-     "restoreIso": "2026-12-11T04:30:00.000Z",
-     "lon": 153.059907140081,
-     "lat": -27.4493931599471,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000227-g",
-     "location": "KINGSHOLME",
-     "towns": [
-      "KINGSHOLME"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 30,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796702400000",
-     "restoreIso": "2026-12-08T04:00:00.000Z",
-     "lon": 153.216931840937,
-     "lat": -27.8417160694673,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994455-g",
-     "location": "COOLANGATTA",
-     "towns": [
-      "COOLANGATTA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 28,
-     "start": "1796646600000",
-     "startIso": "2026-12-07T12:30:00.000Z",
-     "restore": "1796653800000",
-     "restoreIso": "2026-12-07T14:30:00.000Z",
-     "lon": 153.536471516675,
-     "lat": -28.1672822364511,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999702-g",
-     "location": "CABOOLTURE SOUTH",
-     "towns": [
-      "CABOOLTURE SOUTH"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
      "customers": 26,
-     "start": "1796893200000",
-     "startIso": "2026-12-10T09:00:00.000Z",
-     "restore": "1796922000000",
-     "restoreIso": "2026-12-10T17:00:00.000Z",
-     "lon": 152.952346197082,
-     "lat": -27.0931795851715,
-     "via": "ArcGIS Online"
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 153.013192071122,
+     "lat": -27.7034255401603,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1001328-g",
-     "location": "MOUNT WARREN PARK",
+     "id": "INCD-1000808-g",
+     "location": "WOOLLOONGABBA",
      "towns": [
-      "MOUNT WARREN PARK"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 26,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796875200000",
-     "restoreIso": "2026-12-10T04:00:00.000Z",
-     "lon": 153.202195675846,
-     "lat": -27.7329721193894,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-992475-g",
-     "location": "TUGUN",
-     "towns": [
-      "TUGUN"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 26,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796882400000",
-     "restoreIso": "2026-12-10T06:00:00.000Z",
-     "lon": 153.486348315698,
-     "lat": -28.1447985976432,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1001536-g",
-     "location": "CASHMERE",
-     "towns": [
-      "CASHMERE"
+      "WOOLLOONGABBA"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 25,
-     "start": "1796855400000",
-     "startIso": "2026-12-09T22:30:00.000Z",
-     "restore": "1796877000000",
-     "restoreIso": "2026-12-10T04:30:00.000Z",
-     "lon": 152.92451868467,
-     "lat": -27.3221148953254,
-     "via": "ArcGIS Online"
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 153.028070891943,
+     "lat": -27.4890726813336,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-992067-g",
-     "location": "HAIGSLEA",
+     "id": "INCD-1003123-g",
+     "location": "BORALLON, FERNVALE",
      "towns": [
-      "HAIGSLEA"
+      "BORALLON",
+      "FERNVALE"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 25,
-     "start": "1796637600000",
-     "startIso": "2026-12-07T10:00:00.000Z",
-     "restore": "1796666400000",
-     "restoreIso": "2026-12-07T18:00:00.000Z",
-     "lon": 152.636811251045,
-     "lat": -27.5716639681195,
-     "via": "ArcGIS Online"
+     "start": "1797456600000",
+     "startIso": "2026-12-16T21:30:00.000Z",
+     "restore": "1797485400000",
+     "restoreIso": "2026-12-17T05:30:00.000Z",
+     "lon": 152.688351788666,
+     "lat": -27.4865743740897,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-994949-g",
-     "location": "WOORIM",
+     "id": "INCD-985805-g",
+     "location": "CABOOLTURE",
      "towns": [
-      "WOORIM"
+      "CABOOLTURE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 25,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797400800000",
+     "restoreIso": "2026-12-16T06:00:00.000Z",
+     "lon": 152.925245399838,
+     "lat": -27.062551016833,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000188-g",
+     "location": "BEERWAH",
+     "towns": [
+      "BEERWAH"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 24,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796704200000",
-     "restoreIso": "2026-12-08T04:30:00.000Z",
-     "lon": 153.198484661203,
-     "lat": -27.0723131800406,
-     "via": "ArcGIS Online"
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 152.958756547313,
+     "lat": -26.8610042835098,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1002482-g",
+     "id": "INCD-1004359-g",
      "location": "MACGREGOR",
      "towns": [
       "MACGREGOR"
      ],
-     "status": "Cancelled",
+     "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 24,
-     "start": "1796596200000",
-     "startIso": "2026-12-06T22:30:00.000Z",
-     "restore": "1796621400000",
-     "restoreIso": "2026-12-07T05:30:00.000Z",
+     "start": "1797287400000",
+     "startIso": "2026-12-14T22:30:00.000Z",
+     "restore": "1797312600000",
+     "restoreIso": "2026-12-15T05:30:00.000Z",
      "lon": 153.065254183503,
      "lat": -27.5677151076155,
-     "via": "ArcGIS Online"
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-994567-g",
-     "location": "CLAYFIELD",
+     "id": "INCD-1001961-g",
+     "location": "MOUNT CROSBY",
      "towns": [
-      "CLAYFIELD"
+      "MOUNT CROSBY"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 24,
-     "start": "1796594400000",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "1796621400000",
-     "restoreIso": "2026-12-07T05:30:00.000Z",
-     "lon": 153.055837818018,
-     "lat": -27.4272867051805,
-     "via": "ArcGIS Online"
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.831850857196,
+     "lat": -27.5251821283728,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000537-g",
-     "location": "IMBIL, LAKE BORUMBA",
+     "id": "INCD-1003115-g",
+     "location": "DUGANDAN",
      "towns": [
-      "IMBIL",
-      "LAKE BORUMBA"
+      "DUGANDAN"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 24,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.655572287942,
+     "lat": -28.0101352499688,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1004025-g",
+     "location": "NUNDAH",
+     "towns": [
+      "NUNDAH"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 23,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.680503164568,
-     "lat": -26.4602725972117,
-     "via": "ArcGIS Online"
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797485400000",
+     "restoreIso": "2026-12-17T05:30:00.000Z",
+     "lon": 153.07274980139,
+     "lat": -27.4036295910104,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1000607-g",
-     "location": "REGENTS PARK",
+     "id": "INCD-1000555-g",
+     "location": "WURTULLA",
      "towns": [
-      "REGENTS PARK"
+      "WURTULLA"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 23,
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 153.123729171273,
+     "lat": -26.7631738148656,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-987538-g",
+     "location": "HAWTHORNE",
+     "towns": [
+      "HAWTHORNE"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 22,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796965200000",
-     "restoreIso": "2026-12-11T05:00:00.000Z",
-     "lon": 153.042631658776,
-     "lat": -27.6699893061436,
-     "via": "ArcGIS Online"
+     "start": "1797456600000",
+     "startIso": "2026-12-16T21:30:00.000Z",
+     "restore": "1797481800000",
+     "restoreIso": "2026-12-17T04:30:00.000Z",
+     "lon": 153.057382285347,
+     "lat": -27.4586839128229,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1003785-g",
-     "location": "EIGHT MILE PLAINS",
-     "towns": [
-      "EIGHT MILE PLAINS"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 22,
-     "start": "1796938200000",
-     "startIso": "2026-12-10T21:30:00.000Z",
-     "restore": "1796963400000",
-     "restoreIso": "2026-12-11T04:30:00.000Z",
-     "lon": 153.086600931721,
-     "lat": -27.5896028373148,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-990191-g",
+     "id": "INCD-990583-g",
      "location": "REDCLIFFE",
      "towns": [
       "REDCLIFFE"
@@ -6913,384 +6955,58 @@
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 22,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 153.098618715049,
-     "lat": -27.2352163624936,
-     "via": "ArcGIS Online"
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 153.097266043795,
+     "lat": -27.2356058618589,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-993276-g",
-     "location": "DOONAN, VERRIERDALE",
+     "id": "INCD-990059-g",
+     "location": "REGENTS PARK",
      "towns": [
-      "DOONAN",
-      "VERRIERDALE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 22,
-     "start": "1796594400000",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "1796619600000",
-     "restoreIso": "2026-12-07T05:00:00.000Z",
-     "lon": 153.002020373013,
-     "lat": -26.4775760743899,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1003399-g",
-     "location": "WAVELL HEIGHTS",
-     "towns": [
-      "WAVELL HEIGHTS"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 21,
-     "start": "1796859000000",
-     "startIso": "2026-12-09T23:30:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 153.046477594563,
-     "lat": -27.3970342799826,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-988613-g",
-     "location": "MORAYFIELD",
-     "towns": [
-      "MORAYFIELD"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 21,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796882400000",
-     "restoreIso": "2026-12-10T06:00:00.000Z",
-     "lon": 152.949339588767,
-     "lat": -27.1249015261919,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-986507-g",
-     "location": "HAWTHORNE",
-     "towns": [
-      "HAWTHORNE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 21,
-     "start": "1796851800000",
-     "startIso": "2026-12-09T21:30:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 153.056691641025,
-     "lat": -27.4592892892058,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-988999-g",
-     "location": "WOODY POINT",
-     "towns": [
-      "WOODY POINT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 21,
-     "start": "1796812200000",
-     "startIso": "2026-12-09T10:30:00.000Z",
-     "restore": "1796841000000",
-     "restoreIso": "2026-12-09T18:30:00.000Z",
-     "lon": 153.105641607929,
-     "lat": -27.2578109155168,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000661-g",
-     "location": "YATALA",
-     "towns": [
-      "YATALA"
-     ],
-     "status": "Completed",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 21,
-     "start": "1796504400000",
-     "startIso": "2026-12-05T21:00:00.000Z",
-     "restore": "1796533200000",
-     "restoreIso": "2026-12-06T05:00:00.000Z",
-     "lon": 153.213793101604,
-     "lat": -27.7612053381026,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-988939-g",
-     "location": "BURPENGARY, DECEPTION BAY",
-     "towns": [
-      "BURPENGARY",
-      "DECEPTION BAY"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 20,
-     "start": "1796594400000",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "1796619600000",
-     "restoreIso": "2026-12-07T05:00:00.000Z",
-     "lon": 153.005082718816,
-     "lat": -27.1632840601076,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1004776-g",
-     "location": "BRAY PARK",
-     "towns": [
-      "BRAY PARK"
-     ],
-     "status": "Awaiting",
-     "cause": "Emergency Repairs",
-     "kind": "unplanned",
-     "customers": 20,
-     "start": "1796533701988",
-     "startIso": "2026-12-06T05:08:21.988Z",
-     "restore": "1796556600000",
-     "restoreIso": "2026-12-06T11:30:00.000Z",
-     "lon": 152.964304754502,
-     "lat": -27.2949239537113,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000253-g",
-     "location": "NEW FARM",
-     "towns": [
-      "NEW FARM"
-     ],
-     "status": "Completed",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 20,
-     "start": "1796502600000",
-     "startIso": "2026-12-05T20:30:00.000Z",
-     "restore": "1796531400000",
-     "restoreIso": "2026-12-06T04:30:00.000Z",
-     "lon": 153.045100271519,
-     "lat": -27.4615626802912,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999931-g",
-     "location": "SOUTHPORT",
-     "towns": [
-      "SOUTHPORT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 19,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796882400000",
-     "restoreIso": "2026-12-10T06:00:00.000Z",
-     "lon": 153.39324979126,
-     "lat": -27.9886117744879,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999828-g",
-     "location": "IMAGE FLAT, KUREELPA",
-     "towns": [
-      "IMAGE FLAT",
-      "KUREELPA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 19,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796707800000",
-     "restoreIso": "2026-12-08T05:30:00.000Z",
-     "lon": 152.904577281371,
-     "lat": -26.6034739562003,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-993663-g",
-     "location": "COOTHARABA",
-     "towns": [
-      "COOTHARABA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 19,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 152.926024298133,
-     "lat": -26.3008934209005,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-985483-g",
-     "location": "LAMB ISLAND",
-     "towns": [
-      "LAMB ISLAND"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 18,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 153.374720810207,
-     "lat": -27.6288709162332,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-986017-g",
-     "location": "HAWTHORNE",
-     "towns": [
-      "HAWTHORNE"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 18,
-     "start": "1796592600000",
-     "startIso": "2026-12-06T21:30:00.000Z",
-     "restore": "1796619600000",
-     "restoreIso": "2026-12-07T05:00:00.000Z",
-     "lon": 153.056691641025,
-     "lat": -27.4592892892058,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000520-g",
-     "location": "BOONAH, HOYA, TEMPLIN",
-     "towns": [
-      "BOONAH",
-      "HOYA",
-      "TEMPLIN"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 17,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.658879845774,
-     "lat": -27.9681929068595,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1002109-g",
-     "location": "KIPPA-RING",
-     "towns": [
-      "KIPPA-RING"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 17,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796707800000",
-     "restoreIso": "2026-12-08T05:30:00.000Z",
-     "lon": 153.095027351459,
-     "lat": -27.2331181419605,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994833-g",
-     "location": "BROWNS PLAINS, REGENTS PARK",
-     "towns": [
-      "BROWNS PLAINS",
       "REGENTS PARK"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 16,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 153.034706209743,
-     "lat": -27.6662393038012,
-     "via": "ArcGIS Online"
+     "customers": 21,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 153.04655537398,
+     "lat": -27.6755792221108,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-994270-g",
-     "location": "BARDON",
+     "id": "INCD-1002239-g",
+     "location": "ELIMBAH",
      "towns": [
-      "BARDON"
+      "ELIMBAH"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 15,
-     "start": "1796938200000",
-     "startIso": "2026-12-10T21:30:00.000Z",
-     "restore": "1796963400000",
-     "restoreIso": "2026-12-11T04:30:00.000Z",
-     "lon": 152.973020376877,
-     "lat": -27.4593649105823,
-     "via": "ArcGIS Online"
+     "customers": 21,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797395400000",
+     "restoreIso": "2026-12-16T04:30:00.000Z",
+     "lon": 152.934275680245,
+     "lat": -27.0208963484274,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-993240-g",
-     "location": "WOODRIDGE",
-     "towns": [
-      "WOODRIDGE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 15,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796709600000",
-     "restoreIso": "2026-12-08T06:00:00.000Z",
-     "lon": 153.100114347514,
-     "lat": -27.629874541096,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999202-g",
+     "id": "INCD-1000821-g",
      "location": "MAIN BEACH",
      "towns": [
       "MAIN BEACH"
@@ -7298,37 +7014,100 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 14,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796968800000",
-     "restoreIso": "2026-12-11T06:00:00.000Z",
-     "lon": 153.426683365893,
-     "lat": -27.9769346246141,
-     "via": "ArcGIS Online"
+     "customers": 21,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 153.424455016951,
+     "lat": -27.9780718814317,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-992935-g",
-     "location": "ROSEMOUNT",
+     "id": "INCD-1000635-g",
+     "location": "INALA",
      "towns": [
-      "ROSEMOUNT"
+      "INALA"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 14,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796967000000",
-     "restoreIso": "2026-12-11T05:30:00.000Z",
-     "lon": 153.008250786934,
-     "lat": -26.6263438717032,
-     "via": "ArcGIS Online"
+     "customers": 21,
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 152.972668239848,
+     "lat": -27.6022733852474,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-999130-g",
+     "id": "INCD-1003048-g",
+     "location": "ALEXANDRA HILLS",
+     "towns": [
+      "ALEXANDRA HILLS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 20,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 153.230926853313,
+     "lat": -27.5164040587791,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003814-g",
+     "location": "GUANABA, MAUDSLAND",
+     "towns": [
+      "GUANABA",
+      "MAUDSLAND"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 20,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 153.252829013015,
+     "lat": -27.9492239213875,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002210-g",
+     "location": "ELIMBAH",
+     "towns": [
+      "ELIMBAH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 20,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797395400000",
+     "restoreIso": "2026-12-16T04:30:00.000Z",
+     "lon": 152.933051769995,
+     "lat": -27.0199699043893,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000152-g",
      "location": "GREENBANK",
      "towns": [
       "GREENBANK"
@@ -7336,381 +7115,19 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 14,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.928979822208,
-     "lat": -27.6919745835876,
-     "via": "ArcGIS Online"
+     "customers": 19,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797399000000",
+     "restoreIso": "2026-12-16T05:30:00.000Z",
+     "lon": 153.028336780578,
+     "lat": -27.7089417671756,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-994186-g",
-     "location": "CAPALABA, SHELDON",
-     "towns": [
-      "CAPALABA",
-      "SHELDON"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 14,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796794200000",
-     "restoreIso": "2026-12-09T05:30:00.000Z",
-     "lon": 153.206706993773,
-     "lat": -27.5672741035113,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994748-g",
-     "location": "ROSEMOUNT",
-     "towns": [
-      "ROSEMOUNT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 13,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796967000000",
-     "restoreIso": "2026-12-11T05:30:00.000Z",
-     "lon": 152.991863602643,
-     "lat": -26.6366733713582,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1003944-g",
-     "location": "VICTORIA POINT",
-     "towns": [
-      "VICTORIA POINT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 12,
-     "start": "1796765400000",
-     "startIso": "2026-12-08T21:30:00.000Z",
-     "restore": "1796790600000",
-     "restoreIso": "2026-12-09T04:30:00.000Z",
-     "lon": 153.285096778798,
-     "lat": -27.5892075176864,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000302-g",
-     "location": "CURRUMBIN VALLEY",
-     "towns": [
-      "CURRUMBIN VALLEY"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 12,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796709600000",
-     "restoreIso": "2026-12-08T06:00:00.000Z",
-     "lon": 153.432851910794,
-     "lat": -28.1648127047922,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994546-g",
-     "location": "CURRUMBIN WATERS",
-     "towns": [
-      "CURRUMBIN WATERS"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 12,
-     "start": "1796655600000",
-     "startIso": "2026-12-07T15:00:00.000Z",
-     "restore": "1796664600000",
-     "restoreIso": "2026-12-07T17:30:00.000Z",
-     "lon": 153.472189896783,
-     "lat": -28.143488006607,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-998881-g",
-     "location": "CABOOLTURE, MOODLU",
-     "towns": [
-      "CABOOLTURE",
-      "MOODLU"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 12,
-     "start": "1796594400000",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "1796617800000",
-     "restoreIso": "2026-12-07T04:30:00.000Z",
-     "lon": 152.91450150962,
-     "lat": -27.0551276040739,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000836-g",
-     "location": "NUNDAH",
-     "towns": [
-      "NUNDAH"
-     ],
-     "status": "Completed",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 12,
-     "start": "1796504400000",
-     "startIso": "2026-12-05T21:00:00.000Z",
-     "restore": "1796522400000",
-     "restoreIso": "2026-12-06T02:00:00.000Z",
-     "lon": 153.059690617999,
-     "lat": -27.4032355909509,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-993699-g",
-     "location": "PARKWOOD",
-     "towns": [
-      "PARKWOOD"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 11,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796968800000",
-     "restoreIso": "2026-12-11T06:00:00.000Z",
-     "lon": 153.361157735386,
-     "lat": -27.9545009357216,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999870-g",
-     "location": "EUMUNDI",
-     "towns": [
-      "EUMUNDI"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 11,
-     "start": "1796855400000",
-     "startIso": "2026-12-09T22:30:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.953118214178,
-     "lat": -26.4670961650174,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000309-g",
-     "location": "SCARBOROUGH",
-     "towns": [
-      "SCARBOROUGH"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 11,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.104409734729,
-     "lat": -27.1943876500436,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-996364-g",
-     "location": "CURRIMUNDI",
-     "towns": [
-      "CURRIMUNDI"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 11,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.125019287254,
-     "lat": -26.7731436986339,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1001366-g",
-     "location": "BOONAH",
-     "towns": [
-      "BOONAH"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 11,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 152.658901063302,
-     "lat": -27.9931179181069,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-996553-g",
-     "location": "REESVILLE",
-     "towns": [
-      "REESVILLE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 11,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796706000000",
-     "restoreIso": "2026-12-08T05:00:00.000Z",
-     "lon": 152.799582174077,
-     "lat": -26.7485303969689,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-977225-g",
-     "location": "HAIGSLEA",
-     "towns": [
-      "HAIGSLEA"
-     ],
-     "status": "In Progress",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 11,
-     "start": "1796547600000",
-     "startIso": "2026-12-06T09:00:00.000Z",
-     "restore": "1796580000000",
-     "restoreIso": "2026-12-06T18:00:00.000Z",
-     "lon": 152.627903346121,
-     "lat": -27.5697968794127,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1003134-g",
-     "location": "BURLEIGH WATERS",
-     "towns": [
-      "BURLEIGH WATERS"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 10,
-     "start": "1796941800000",
-     "startIso": "2026-12-10T22:30:00.000Z",
-     "restore": "1796963400000",
-     "restoreIso": "2026-12-11T04:30:00.000Z",
-     "lon": 153.439270212978,
-     "lat": -28.0897326114415,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-993724-g",
-     "location": "WOODRIDGE",
-     "towns": [
-      "WOODRIDGE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 10,
-     "start": "1796940000000",
-     "startIso": "2026-12-10T22:00:00.000Z",
-     "restore": "1796968800000",
-     "restoreIso": "2026-12-11T06:00:00.000Z",
-     "lon": 153.098920044394,
-     "lat": -27.6295332831046,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1001875-g",
-     "location": "LOGANLEA",
-     "towns": [
-      "LOGANLEA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 10,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796882400000",
-     "restoreIso": "2026-12-10T06:00:00.000Z",
-     "lon": 153.121694147404,
-     "lat": -27.6785602670578,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1002172-g",
-     "location": "BANYO",
-     "towns": [
-      "BANYO"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 10,
-     "start": "1796718600000",
-     "startIso": "2026-12-08T08:30:00.000Z",
-     "restore": "1796774400000",
-     "restoreIso": "2026-12-09T00:00:00.000Z",
-     "lon": 153.077224250943,
-     "lat": -27.3752564640031,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000573-g",
-     "location": "NUNDAH",
-     "towns": [
-      "NUNDAH"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 10,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796707800000",
-     "restoreIso": "2026-12-08T05:30:00.000Z",
-     "lon": 153.061898462563,
-     "lat": -27.3984527377828,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-993227-g",
+     "id": "INCD-1001669-g",
      "location": "SOUTHPORT",
      "towns": [
       "SOUTHPORT"
@@ -7718,57 +7135,19 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 10,
-     "start": "1796594400000",
-     "startIso": "2026-12-06T22:00:00.000Z",
-     "restore": "1796623200000",
-     "restoreIso": "2026-12-07T06:00:00.000Z",
-     "lon": 153.402193027795,
-     "lat": -27.9794850674887,
-     "via": "ArcGIS Online"
+     "customers": 19,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797400800000",
+     "restoreIso": "2026-12-16T06:00:00.000Z",
+     "lon": 153.397687455233,
+     "lat": -27.9842545798176,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-1004785-g",
-     "location": "BRAY PARK",
-     "towns": [
-      "BRAY PARK"
-     ],
-     "status": "Awaiting",
-     "cause": "Emergency Repairs",
-     "kind": "unplanned",
-     "customers": 10,
-     "start": "1796535384973",
-     "startIso": "2026-12-06T05:36:24.973Z",
-     "restore": "1796558400000",
-     "restoreIso": "2026-12-06T12:00:00.000Z",
-     "lon": 152.968296619588,
-     "lat": -27.285953159947,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994238-g",
-     "location": "ASHMORE, NERANG",
-     "towns": [
-      "ASHMORE",
-      "NERANG"
-     ],
-     "status": "Completed",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 10,
-     "start": "1796508000000",
-     "startIso": "2026-12-05T22:00:00.000Z",
-     "restore": "1796535000000",
-     "restoreIso": "2026-12-06T05:30:00.000Z",
-     "lon": 153.340678747453,
-     "lat": -27.9848903240428,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999888-g",
+     "id": "INCD-1000210-g",
      "location": "INDOOROOPILLY",
      "towns": [
       "INDOOROOPILLY"
@@ -7776,327 +7155,902 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 9,
-     "start": "1796851800000",
-     "startIso": "2026-12-09T21:30:00.000Z",
-     "restore": "1796877000000",
-     "restoreIso": "2026-12-10T04:30:00.000Z",
-     "lon": 152.987173666682,
-     "lat": -27.5103132333358,
-     "via": "ArcGIS Online"
+     "customers": 19,
+     "start": "1797370200000",
+     "startIso": "2026-12-15T21:30:00.000Z",
+     "restore": "1797395400000",
+     "restoreIso": "2026-12-16T04:30:00.000Z",
+     "lon": 152.986764210864,
+     "lat": -27.5081603104533,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-996258-g",
-     "location": "BEECHMONT",
+     "id": "INCD-1004229-g",
+     "location": "SCARBOROUGH",
      "towns": [
-      "BEECHMONT"
+      "SCARBOROUGH"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 9,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796796000000",
-     "restoreIso": "2026-12-09T06:00:00.000Z",
-     "lon": 153.178344546781,
-     "lat": -28.1330314836007,
-     "via": "ArcGIS Online"
+     "customers": 18,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 153.110993399495,
+     "lat": -27.1956431144505,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-996463-g",
-     "location": "WOORIM",
+     "id": "INCD-1006273-g",
+     "location": "NARANGBA",
      "towns": [
-      "WOORIM"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 9,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796792400000",
-     "restoreIso": "2026-12-09T05:00:00.000Z",
-     "lon": 153.199186109145,
-     "lat": -27.0743797974078,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000325-g",
-     "location": "HOYA",
-     "towns": [
-      "HOYA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 8,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796878800000",
-     "restoreIso": "2026-12-10T05:00:00.000Z",
-     "lon": 152.676756225415,
-     "lat": -27.9755064015615,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-998242-g",
-     "location": "ASCOT",
-     "towns": [
-      "ASCOT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 8,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796794200000",
-     "restoreIso": "2026-12-09T05:30:00.000Z",
-     "lon": 153.061617515327,
-     "lat": -27.4285498956526,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999102-g",
-     "location": "DOONAN, NOOSAVILLE",
-     "towns": [
-      "DOONAN",
-      "NOOSAVILLE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 7,
-     "start": "1796769000000",
-     "startIso": "2026-12-08T22:30:00.000Z",
-     "restore": "1796790600000",
-     "restoreIso": "2026-12-09T04:30:00.000Z",
-     "lon": 153.027523536602,
-     "lat": -26.426471207948,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999206-g",
-     "location": "DOONAN, NOOSAVILLE",
-     "towns": [
-      "DOONAN",
-      "NOOSAVILLE"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 7,
-     "start": "1796769000000",
-     "startIso": "2026-12-08T22:30:00.000Z",
-     "restore": "1796790600000",
-     "restoreIso": "2026-12-09T04:30:00.000Z",
-     "lon": 153.031949450925,
-     "lat": -26.4299199895934,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1003439-g",
-     "location": "CAMP MOUNTAIN",
-     "towns": [
-      "CAMP MOUNTAIN"
+      "NARANGBA"
      ],
      "status": "Cancelled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 7,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796704200000",
-     "restoreIso": "2026-12-08T04:30:00.000Z",
-     "lon": 152.890318263568,
-     "lat": -27.3863572954444,
+     "customers": 18,
+     "start": "1797375600000",
+     "startIso": "2026-12-15T23:00:00.000Z",
+     "restore": "1797382800000",
+     "restoreIso": "2026-12-16T01:00:00.000Z",
+     "lon": 152.941726879445,
+     "lat": -27.1910494813293,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000250-g",
+     "location": "NARANGBA",
+     "towns": [
+      "NARANGBA"
+     ],
+     "status": "Cancelled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 18,
+     "start": "1797375600000",
+     "startIso": "2026-12-15T23:00:00.000Z",
+     "restore": "1797382800000",
+     "restoreIso": "2026-12-16T01:00:00.000Z",
+     "lon": 152.941726879445,
+     "lat": -27.1910494813293,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003959-g",
+     "location": "UPPER MT GRAVATT",
+     "towns": [
+      "UPPER MT GRAVATT"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 18,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 153.08384192798,
+     "lat": -27.54802802751,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999860-g",
+     "location": "MOOLOOLAH VALLEY",
+     "towns": [
+      "MOOLOOLAH VALLEY"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 18,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 152.980994359167,
+     "lat": -26.7657865376977,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002055-g",
+     "location": "ALLENVIEW, GLENEAGLE, VERESDALE",
+     "towns": [
+      "ALLENVIEW",
+      "GLENEAGLE",
+      "VERESDALE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 18,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797400800000",
+     "restoreIso": "2026-12-16T06:00:00.000Z",
+     "lon": 152.947635807983,
+     "lat": -27.910360501311,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000490-g",
+     "location": "CURRIMUNDI",
+     "towns": [
+      "CURRIMUNDI"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 17,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 153.127400643161,
+     "lat": -26.7730632622479,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000163-g",
+     "location": "BOONAH, HOYA, TEMPLIN",
+     "towns": [
+      "BOONAH",
+      "HOYA",
+      "TEMPLIN"
+     ],
+     "status": "Cancelled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 17,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.658879845774,
+     "lat": -27.9681929068595,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-982266-g",
+     "location": "SUNNYBANK HILLS",
+     "towns": [
+      "SUNNYBANK HILLS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 17,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 153.054215082019,
+     "lat": -27.5954578558897,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000861-g",
+     "location": "GREENBANK",
+     "towns": [
+      "GREENBANK"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 17,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 152.941794144547,
+     "lat": -27.7205900291188,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994495-g",
+     "location": "EBENEZER, ROSEWOOD",
+     "towns": [
+      "EBENEZER",
+      "ROSEWOOD"
+     ],
+     "status": "Cancelled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 17,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797393600000",
+     "restoreIso": "2026-12-16T04:00:00.000Z",
+     "lon": 152.576042031495,
+     "lat": -27.6785273089491,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001698-g",
+     "location": "ONE MILE",
+     "towns": [
+      "ONE MILE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 17,
+     "start": "1797197400000",
+     "startIso": "2026-12-13T21:30:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 152.743168932285,
+     "lat": -27.6318900342014,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994557-g",
+     "location": "TUGUN",
+     "towns": [
+      "TUGUN"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 16,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797573600000",
+     "restoreIso": "2026-12-18T06:00:00.000Z",
+     "lon": 153.488221954058,
+     "lat": -28.1455658866273,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001572-g",
+     "location": "COOTHARABA, KIN KIN",
+     "towns": [
+      "COOTHARABA",
+      "KIN KIN"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 16,
+     "start": "1797373800000",
+     "startIso": "2026-12-15T22:30:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 152.910659174161,
+     "lat": -26.2395288250921,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-992531-g",
+     "location": "BRIDGEMAN DOWNS",
+     "towns": [
+      "BRIDGEMAN DOWNS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 16,
+     "start": "1797370200000",
+     "startIso": "2026-12-15T21:30:00.000Z",
+     "restore": "1797399000000",
+     "restoreIso": "2026-12-16T05:30:00.000Z",
+     "lon": 152.998099652529,
+     "lat": -27.3549578165244,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999045-g",
+     "location": "LOGANLEA",
+     "towns": [
+      "LOGANLEA"
+     ],
+     "status": "In Progress",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 16,
+     "start": "1797109200000",
+     "startIso": "2026-12-12T21:00:00.000Z",
+     "restore": "1797141600000",
+     "restoreIso": "2026-12-13T06:00:00.000Z",
+     "lon": 153.138876395973,
+     "lat": -27.673138984393,
      "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
-     "id": "INCD-998896-g",
-     "location": "BROMELTON, GLENEAGLE",
+     "id": "INCD-999131-g",
+     "location": "BRIDGEMAN DOWNS",
      "towns": [
-      "BROMELTON",
+      "BRIDGEMAN DOWNS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 15,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 152.989331755422,
+     "lat": -27.350837392852,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-991592-g",
+     "location": "BONGAREE",
+     "towns": [
+      "BONGAREE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 15,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 153.159669286997,
+     "lat": -27.0796817405718,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999728-g",
+     "location": "FORESTDALE",
+     "towns": [
+      "FORESTDALE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 15,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 152.982503947585,
+     "lat": -27.6553031990358,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003047-g",
+     "location": "BORALLON",
+     "towns": [
+      "BORALLON"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 15,
+     "start": "1797283800000",
+     "startIso": "2026-12-14T21:30:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.696499977964,
+     "lat": -27.5129630450107,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001668-g",
+     "location": "UPPER MT GRAVATT",
+     "towns": [
+      "UPPER MT GRAVATT"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 15,
+     "start": "1797157800000",
+     "startIso": "2026-12-13T10:30:00.000Z",
+     "restore": "1797184800000",
+     "restoreIso": "2026-12-13T18:00:00.000Z",
+     "lon": 153.082216390111,
+     "lat": -27.559325759655,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-997381-g",
+     "location": "BOKARINA, WARANA",
+     "towns": [
+      "BOKARINA",
+      "WARANA"
+     ],
+     "status": "In Progress",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 15,
+     "start": "1797112800000",
+     "startIso": "2026-12-12T22:00:00.000Z",
+     "restore": "1797139800000",
+     "restoreIso": "2026-12-13T05:30:00.000Z",
+     "lon": 153.124458439428,
+     "lat": -26.7309300511355,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000659-g",
+     "location": "TOOGOOLAWAH",
+     "towns": [
+      "TOOGOOLAWAH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 14,
+     "start": "1797370200000",
+     "startIso": "2026-12-15T21:30:00.000Z",
+     "restore": "1797399000000",
+     "restoreIso": "2026-12-16T05:30:00.000Z",
+     "lon": 152.381491373435,
+     "lat": -27.090814114167,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000262-g",
+     "location": "FORESTDALE",
+     "towns": [
+      "FORESTDALE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 14,
+     "start": "1797287400000",
+     "startIso": "2026-12-14T22:30:00.000Z",
+     "restore": "1797312600000",
+     "restoreIso": "2026-12-15T05:30:00.000Z",
+     "lon": 152.982503947585,
+     "lat": -27.6553031990358,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001298-g",
+     "location": "KARALEE",
+     "towns": [
+      "KARALEE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 14,
+     "start": "1797283800000",
+     "startIso": "2026-12-14T21:30:00.000Z",
+     "restore": "1797307200000",
+     "restoreIso": "2026-12-15T04:00:00.000Z",
+     "lon": 152.819695491541,
+     "lat": -27.5714896465535,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1007519-g",
+     "location": "THAGOONA",
+     "towns": [
+      "THAGOONA"
+     ],
+     "status": "Awaiting",
+     "cause": "Under Investigation",
+     "kind": "unplanned",
+     "customers": 14,
+     "start": "1797108570367",
+     "startIso": "2026-12-12T20:49:30.367Z",
+     "restore": "1797118200000",
+     "restoreIso": "2026-12-12T23:30:00.000Z",
+     "lon": 152.626488831887,
+     "lat": -27.6200027840268,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-997343-g",
+     "location": "WOODRIDGE",
+     "towns": [
+      "WOODRIDGE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 13,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 153.099015494112,
+     "lat": -27.6314704377192,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999843-g",
+     "location": "GREENBANK",
+     "towns": [
+      "GREENBANK"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 13,
+     "start": "1797370200000",
+     "startIso": "2026-12-15T21:30:00.000Z",
+     "restore": "1797395400000",
+     "restoreIso": "2026-12-16T04:30:00.000Z",
+     "lon": 153.026133628473,
+     "lat": -27.7077434812952,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002452-g",
+     "location": "FOREST LAKE",
+     "towns": [
+      "FOREST LAKE"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 12,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397380000",
+     "restoreIso": "2026-12-16T05:03:00.000Z",
+     "lon": 152.952039467973,
+     "lat": -27.6079651639992,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002432-g",
+     "location": "GRIFFIN",
+     "towns": [
+      "GRIFFIN"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 12,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797301800000",
+     "restoreIso": "2026-12-15T02:30:00.000Z",
+     "lon": 153.021394779126,
+     "lat": -27.2746984884164,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001675-g",
+     "location": "HOLLAND PARK WEST",
+     "towns": [
+      "HOLLAND PARK WEST"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 11,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 153.068013192241,
+     "lat": -27.5312635109174,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-992168-g",
+     "location": "WOONGOOLBA",
+     "towns": [
+      "WOONGOOLBA"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 10,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797397200000",
+     "restoreIso": "2026-12-16T05:00:00.000Z",
+     "lon": 153.31840029469,
+     "lat": -27.7457224505263,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002168-g",
+     "location": "TOOWONG",
+     "towns": [
+      "TOOWONG"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 10,
+     "start": "1797283800000",
+     "startIso": "2026-12-14T21:30:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.992619537705,
+     "lat": -27.4891756779098,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001534-g",
+     "location": "BLACK MOUNTAIN",
+     "towns": [
+      "BLACK MOUNTAIN"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 9,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.838662310116,
+     "lat": -26.4216916820474,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001684-g",
+     "location": "WOONGOOLBA",
+     "towns": [
+      "WOONGOOLBA"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 9,
+     "start": "1797456600000",
+     "startIso": "2026-12-16T21:30:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 153.292003616883,
+     "lat": -27.7426242261076,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002036-g",
+     "location": "CHATSWORTH",
+     "towns": [
+      "CHATSWORTH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 8,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 152.614615889438,
+     "lat": -26.1442358915159,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003804-g",
+     "location": "GUANABA",
+     "towns": [
+      "GUANABA"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 8,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 153.260215418698,
+     "lat": -27.9573098628962,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001949-g",
+     "location": "WAMURAN",
+     "towns": [
+      "WAMURAN"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 8,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.877533103754,
+     "lat": -27.0013981605329,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002220-g",
+     "location": "WYNNUM WEST",
+     "towns": [
+      "WYNNUM WEST"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 8,
+     "start": "1797289200000",
+     "startIso": "2026-12-14T23:00:00.000Z",
+     "restore": "1797309000000",
+     "restoreIso": "2026-12-15T04:30:00.000Z",
+     "lon": 153.149227138125,
+     "lat": -27.4584247802674,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001354-g",
+     "location": "KULANGOOR",
+     "towns": [
+      "KULANGOOR"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 8,
+     "start": "1797201000000",
+     "startIso": "2026-12-13T22:30:00.000Z",
+     "restore": "1797222600000",
+     "restoreIso": "2026-12-14T04:30:00.000Z",
+     "lon": 152.963661988292,
+     "lat": -26.5837839799129,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000232-g",
+     "location": "CHAPEL HILL",
+     "towns": [
+      "CHAPEL HILL"
+     ],
+     "status": "Completed",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 8,
+     "start": "1797105600000",
+     "startIso": "2026-12-12T20:00:00.000Z",
+     "restore": "1797127200000",
+     "restoreIso": "2026-12-13T02:00:00.000Z",
+     "lon": 152.954645846492,
+     "lat": -27.5093664531705,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-994745-g",
+     "location": "EASTERN HEIGHTS",
+     "towns": [
+      "EASTERN HEIGHTS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 7,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797570000000",
+     "restoreIso": "2026-12-18T05:00:00.000Z",
+     "lon": 152.767181958255,
+     "lat": -27.6314679254613,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999795-g",
+     "location": "GLENEAGLE",
+     "towns": [
       "GLENEAGLE"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 6,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796796000000",
-     "restoreIso": "2026-12-09T06:00:00.000Z",
-     "lon": 152.972648146612,
-     "lat": -27.9532324572248,
-     "via": "ArcGIS Online"
+     "customers": 7,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797487200000",
+     "restoreIso": "2026-12-17T06:00:00.000Z",
+     "lon": 152.982339747925,
+     "lat": -27.9457880863222,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-996349-g",
-     "location": "ASCOT",
+     "id": "INCD-1001975-g",
+     "location": "WAMURAN",
      "towns": [
-      "ASCOT"
+      "WAMURAN"
      ],
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 6,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796707800000",
-     "restoreIso": "2026-12-08T05:30:00.000Z",
-     "lon": 153.061459113511,
-     "lat": -27.4265776623803,
-     "via": "ArcGIS Online"
+     "customers": 7,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.876770753941,
+     "lat": -26.9964324655056,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Energex",
-     "id": "INCD-978657-g",
-     "location": "HAIGSLEA",
-     "towns": [
-      "HAIGSLEA"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 6,
-     "start": "1796637600000",
-     "startIso": "2026-12-07T10:00:00.000Z",
-     "restore": "1796666400000",
-     "restoreIso": "2026-12-07T18:00:00.000Z",
-     "lon": 152.63014220101,
-     "lat": -27.5713804250602,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1000365-g",
-     "location": "VICTORIA POINT",
-     "towns": [
-      "VICTORIA POINT"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1796855400000",
-     "startIso": "2026-12-09T22:30:00.000Z",
-     "restore": "1796873400000",
-     "restoreIso": "2026-12-10T03:30:00.000Z",
-     "lon": 153.292637175458,
-     "lat": -27.584647410975,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-986500-g",
-     "location": "BEERWAH",
-     "towns": [
-      "BEERWAH"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1796853600000",
-     "startIso": "2026-12-09T22:00:00.000Z",
-     "restore": "1796880600000",
-     "restoreIso": "2026-12-10T05:30:00.000Z",
-     "lon": 152.922405569282,
-     "lat": -26.8612467855677,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999845-g",
-     "location": "BANYO",
-     "towns": [
-      "BANYO"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1796767200000",
-     "startIso": "2026-12-08T22:00:00.000Z",
-     "restore": "1796794200000",
-     "restoreIso": "2026-12-09T05:30:00.000Z",
-     "lon": 153.071979555851,
-     "lat": -27.3773417196895,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-999949-g",
-     "location": "ALLENVIEW",
-     "towns": [
-      "ALLENVIEW"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1796680800000",
-     "startIso": "2026-12-07T22:00:00.000Z",
-     "restore": "1796707800000",
-     "restoreIso": "2026-12-08T05:30:00.000Z",
-     "lon": 152.939917950111,
-     "lat": -27.9041750479329,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994740-g",
-     "location": "ARCHERFIELD, ROCKLEA",
-     "towns": [
-      "ARCHERFIELD",
-      "ROCKLEA"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1796549400000",
-     "startIso": "2026-12-06T09:30:00.000Z",
-     "restore": "1796578200000",
-     "restoreIso": "2026-12-06T17:30:00.000Z",
-     "lon": 152.99551502837,
-     "lat": -27.5726511242473,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-994870-g",
-     "location": "ARCHERFIELD, ROCKLEA",
-     "towns": [
-      "ARCHERFIELD",
-      "ROCKLEA"
-     ],
-     "status": "Cancelled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1796549400000",
-     "startIso": "2026-12-06T09:30:00.000Z",
-     "restore": "1796578200000",
-     "restoreIso": "2026-12-06T17:30:00.000Z",
-     "lon": 152.99551502837,
-     "lat": -27.5726511242473,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-988645-g",
+     "id": "INCD-1000553-g",
      "location": "YATALA",
      "towns": [
       "YATALA"
@@ -8104,14 +8058,258 @@
      "status": "Scheduled",
      "cause": "Planned Maintenance",
      "kind": "planned",
-     "customers": 4,
-     "start": "1796936400000",
-     "startIso": "2026-12-10T21:00:00.000Z",
-     "restore": "1796965200000",
-     "restoreIso": "2026-12-11T05:00:00.000Z",
-     "lon": 153.224857436593,
-     "lat": -27.7414134732223,
-     "via": "ArcGIS Online"
+     "customers": 7,
+     "start": "1797454800000",
+     "startIso": "2026-12-16T21:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 153.218780219703,
+     "lat": -27.7419071089372,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1000565-g",
+     "location": "WOOLLOONGABBA",
+     "towns": [
+      "WOOLLOONGABBA"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 7,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 153.026456703086,
+     "lat": -27.4912465508246,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-990135-g",
+     "location": "EAGLEBY",
+     "towns": [
+      "EAGLEBY"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 7,
+     "start": "1797199200000",
+     "startIso": "2026-12-13T22:00:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 153.20990784939,
+     "lat": -27.7148293101191,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001929-g",
+     "location": "MAIN BEACH",
+     "towns": [
+      "MAIN BEACH"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 6,
+     "start": "1797544800000",
+     "startIso": "2026-12-17T22:00:00.000Z",
+     "restore": "1797573600000",
+     "restoreIso": "2026-12-18T06:00:00.000Z",
+     "lon": 153.425924995539,
+     "lat": -27.9782680630562,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1006195-g",
+     "location": "BARINGA, BELLS CREEK",
+     "towns": [
+      "BARINGA",
+      "BELLS CREEK"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 6,
+     "start": "1797372000000",
+     "startIso": "2026-12-15T22:00:00.000Z",
+     "restore": "1797400800000",
+     "restoreIso": "2026-12-16T06:00:00.000Z",
+     "lon": 153.065326171833,
+     "lat": -26.8162622013972,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-999120-g",
+     "location": "TEWANTIN",
+     "towns": [
+      "TEWANTIN"
+     ],
+     "status": "Cancelled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 6,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797309000000",
+     "restoreIso": "2026-12-15T04:30:00.000Z",
+     "lon": 153.036752548487,
+     "lat": -26.3758963586242,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1004103-g",
+     "location": "DEAGON",
+     "towns": [
+      "DEAGON"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 6,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 153.064071377184,
+     "lat": -27.326622835619,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1005669-g",
+     "location": "TEWANTIN",
+     "towns": [
+      "TEWANTIN"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 6,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797309000000",
+     "restoreIso": "2026-12-15T04:30:00.000Z",
+     "lon": 153.036752548487,
+     "lat": -26.3758963586242,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1001295-g",
+     "location": "LOWOOD",
+     "towns": [
+      "LOWOOD"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 6,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 152.565102118895,
+     "lat": -27.4654484956936,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002182-g",
+     "location": "FOREST HILL, LAIDLEY HEIGHTS",
+     "towns": [
+      "FOREST HILL",
+      "LAIDLEY HEIGHTS"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 5,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.366443936569,
+     "lat": -27.6080311935169,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1003705-g",
+     "location": "BOONAH, COULSON",
+     "towns": [
+      "BOONAH",
+      "COULSON"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 5,
+     "start": "1797458400000",
+     "startIso": "2026-12-16T22:00:00.000Z",
+     "restore": "1797483600000",
+     "restoreIso": "2026-12-17T05:00:00.000Z",
+     "lon": 152.708377245355,
+     "lat": -27.9773925699738,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1005747-g",
+     "location": "MORAYFIELD",
+     "towns": [
+      "MORAYFIELD"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 5,
+     "start": "1797285600000",
+     "startIso": "2026-12-14T22:00:00.000Z",
+     "restore": "1797314400000",
+     "restoreIso": "2026-12-15T06:00:00.000Z",
+     "lon": 152.917587706686,
+     "lat": -27.1618978236694,
+     "via": "ArcGIS Online",
+     "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1002363-g",
+     "location": "BORALLON",
+     "towns": [
+      "BORALLON"
+     ],
+     "status": "Scheduled",
+     "cause": "Planned Maintenance",
+     "kind": "planned",
+     "customers": 5,
+     "start": "1797283800000",
+     "startIso": "2026-12-14T21:30:00.000Z",
+     "restore": "1797310800000",
+     "restoreIso": "2026-12-15T05:00:00.000Z",
+     "lon": 152.688402757159,
+     "lat": -27.4966287106979,
+     "via": "ArcGIS Online",
+     "upcoming": true
     },
     {
      "network": "Ergon Energy",
@@ -12960,45 +13158,6 @@
      "lon": 150.205639225445,
      "lat": -26.6424639848372,
      "via": "ArcGIS Online"
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26FN11415",
-     "location": "CROYDON, GEORGETOWN",
-     "towns": [
-      "CROYDON",
-      "GEORGETOWN"
-     ],
-     "status": "Work scheduled",
-     "cause": "The loss of supply is to upgrade equipment to meet customer demand for electricity and to improve reliability of supply in the area",
-     "kind": "planned",
-     "customers": 4,
-     "start": "1796941800000",
-     "startIso": "2026-12-10T22:30:00.000Z",
-     "restore": "1796956200000",
-     "restoreIso": "2026-12-11T02:30:00.000Z",
-     "lon": 142.294091364522,
-     "lat": -18.0714609304465,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26FN11517",
-     "location": "UPPER BARRON",
-     "towns": [
-      "UPPER BARRON"
-     ],
-     "status": "Work scheduled",
-     "cause": "The loss of supply is to replace power poles and improve the electricity network",
-     "kind": "planned",
-     "customers": 4,
-     "start": "1796941800000",
-     "startIso": "2026-12-10T22:30:00.000Z",
-     "restore": "1796958000000",
-     "restoreIso": "2026-12-11T03:00:00.000Z",
-     "lon": 145.514495650815,
-     "lat": -17.3831904392006,
-     "via": "ArcGIS Online"
     }
    ]
   },
@@ -13018,7 +13177,7 @@
      "count": 78,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=ausnet-services"
     },
@@ -13028,7 +13187,7 @@
      "count": 25,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656
+     "capturedAt": 1797116476377
     },
     {
      "name": "CitiPower",
@@ -13036,7 +13195,7 @@
      "count": 16,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656
+     "capturedAt": 1797116476377
     },
     {
      "name": "United Energy",
@@ -13044,7 +13203,7 @@
      "count": 4,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=united-energy"
     },
@@ -13054,7 +13213,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena"
     }
@@ -15169,7 +15328,7 @@
      "count": 68,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks"
     }
@@ -16375,10 +16534,10 @@
    "name": "Western Australia",
    "count": 261,
    "customers": 16264,
-   "unplannedCount": 109,
-   "unplannedCustomers": 7408,
-   "plannedCount": 152,
-   "plannedCustomers": 8856,
+   "unplannedCount": 112,
+   "unplannedCustomers": 8205,
+   "plannedCount": 149,
+   "plannedCustomers": 8059,
    "networks": [
     {
      "name": "Western Power",
@@ -16386,7 +16545,7 @@
      "count": 238,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656
+     "capturedAt": 1797116476377
     },
     {
      "name": "Horizon Power",
@@ -16394,7 +16553,7 @@
      "count": 23,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=horizon-power"
     }
@@ -16409,14 +16568,12 @@
       "KARAWARA",
       "WATERFORD"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 712,
      "start": "13/12/2026 07:00 AM",
      "restore": "13/12/2026 05:00 PM",
      "lon": 115.883211590108,
-     "lat": -32.0082480425401,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -32.0082480425401
     },
     {
      "network": "Western Power",
@@ -17476,14 +17633,12 @@
      "towns": [
       "FREMANTLE"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 60,
      "start": "13/12/2026 07:00 AM",
      "restore": "13/12/2026 06:00 PM",
      "lon": 115.753738549967,
-     "lat": -32.0463595518792,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -32.0463595518792
     },
     {
      "network": "Western Power",
@@ -18284,14 +18439,12 @@
       "SHACKLETON",
       "KWOLYIN"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 25,
      "start": "13/12/2026 07:00 AM",
      "restore": "13/12/2026 06:30 PM",
      "lon": 117.752561426485,
-     "lat": -32.0895383113514,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -32.0895383113514
     },
     {
      "network": "Western Power",
@@ -20611,7 +20764,7 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656
+     "capturedAt": 1797116476377
     }
    ],
    "outages": [
@@ -20669,7 +20822,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -20702,7 +20855,7 @@
      "count": 6,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797114674656,
+     "capturedAt": 1797116476377,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=evoenergy"
     }
