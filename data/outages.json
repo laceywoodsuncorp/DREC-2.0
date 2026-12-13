@@ -1,5 +1,5 @@
 {
- "capturedAt": 1797148876538,
+ "capturedAt": 1797150677967,
  "states": {
   "nsw": {
    "state": "NSW",
@@ -17,7 +17,7 @@
      "count": 11,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538
+     "capturedAt": 1797150677967
     },
     {
      "name": "Endeavour Energy",
@@ -25,7 +25,7 @@
      "count": 243,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538
+     "capturedAt": 1797150677967
     },
     {
      "name": "Essential Energy",
@@ -33,7 +33,7 @@
      "count": 44,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=essential-energy"
     }
@@ -5149,31 +5149,87 @@
    "state": "QLD",
    "name": "Queensland",
    "count": 400,
-   "customers": 19458,
-   "unplannedCount": 10,
-   "unplannedCustomers": 1613,
-   "plannedCount": 390,
-   "plannedCustomers": 17845,
+   "customers": 18839,
+   "unplannedCount": 15,
+   "unplannedCustomers": 1044,
+   "plannedCount": 385,
+   "plannedCustomers": 17795,
    "networks": [
     {
      "name": "Energex",
      "ok": true,
-     "count": 183,
+     "count": 184,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
+     "sourceUrl": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
+     "columns": [
+      "OBJECTID",
+      "EVENT_ID",
+      "TYPE",
+      "STATUS",
+      "CUSTOMERS_AFFECTED",
+      "SUBURBS",
+      "STREETS",
+      "START",
+      "FINISH",
+      "EST_FIX_TIME",
+      "REASON",
+      "CRC",
+      "EXTRACTED",
+      "SHAPE__Area",
+      "SHAPE__Length"
+     ],
      "via": "ArcGIS Online",
-     "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635"
+     "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635",
+     "attempts": [
+      {
+       "url": "https://www.energex.com.au/static/Energex/energex_po_current_unplanned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      },
+      {
+       "url": "https://www.energex.com.au/static/Energex/energex_po_current_planned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      }
+     ]
     },
     {
      "name": "Ergon Energy",
      "ok": true,
-     "count": 395,
+     "count": 396,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
+     "sourceUrl": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
+     "columns": [
+      "OBJECTID",
+      "EVENT_ID",
+      "TYPE",
+      "STATUS",
+      "CUSTOMERS_AFFECTED",
+      "SUBURBS",
+      "STREETS",
+      "START",
+      "FINISH",
+      "EST_FIX_TIME",
+      "REASON",
+      "CRC",
+      "EXTRACTED",
+      "SHAPE__Area",
+      "SHAPE__Length"
+     ],
      "via": "ArcGIS Online",
-     "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6"
+     "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6",
+     "attempts": [
+      {
+       "url": "https://www.ergon.com.au/static/Ergon/ergon_po_current_unplanned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      },
+      {
+       "url": "https://www.ergon.com.au/static/Ergon/ergon_po_current_planned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      }
+     ]
     }
    ],
    "outages": [
@@ -5421,6 +5477,25 @@
      "lat": -27.6001843185037,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1007715-g",
+     "location": "COOMERA",
+     "towns": [
+      "COOMERA"
+     ],
+     "status": "Awaiting",
+     "cause": "Under Investigation",
+     "kind": "unplanned",
+     "customers": 122,
+     "start": "1797149572083",
+     "startIso": "2026-12-13T08:12:52.083Z",
+     "restore": "1797154200000",
+     "restoreIso": "2026-12-13T09:30:00.000Z",
+     "lon": 153.356398780376,
+     "lat": -27.8446249788604,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -5796,7 +5871,7 @@
      "towns": [
       "BRENDALE"
      ],
-     "status": "In Progress",
+     "status": "Completed",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 64,
@@ -5898,7 +5973,7 @@
       "BOKARINA",
       "WARANA"
      ],
-     "status": "In Progress",
+     "status": "Completed",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 59,
@@ -5908,25 +5983,6 @@
      "restoreIso": "2026-12-13T05:30:00.000Z",
      "lon": 153.124772280556,
      "lat": -26.7308515500297,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1007545-g",
-     "location": "PADDINGTON",
-     "towns": [
-      "PADDINGTON"
-     ],
-     "status": "Awaiting",
-     "cause": "Under Investigation",
-     "kind": "unplanned",
-     "customers": 58,
-     "start": "1797114890340",
-     "startIso": "2026-12-12T22:34:50.340Z",
-     "restore": "1797121800000",
-     "restoreIso": "2026-12-13T00:30:00.000Z",
-     "lon": 152.995489927931,
-     "lat": -27.4614716645429,
      "via": "ArcGIS Online"
     },
     {
@@ -6296,6 +6352,25 @@
     },
     {
      "network": "Energex",
+     "id": "INCD-1007700-g",
+     "location": "MERMAID WATERS",
+     "towns": [
+      "MERMAID WATERS"
+     ],
+     "status": "Awaiting",
+     "cause": "Under Investigation",
+     "kind": "unplanned",
+     "customers": 34,
+     "start": "1797146582460",
+     "startIso": "2026-12-13T07:23:02.460Z",
+     "restore": "1797152400000",
+     "restoreIso": "2026-12-13T09:00:00.000Z",
+     "lon": 153.420287791676,
+     "lat": -28.0588577739184,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Energex",
      "id": "INCD-1003119-g",
      "location": "KIPPA-RING",
      "towns": [
@@ -6582,7 +6657,7 @@
       "HIGHGATE HILL",
       "SOUTH BRISBANE"
      ],
-     "status": "In Progress",
+     "status": "Completed",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 27,
@@ -7079,6 +7154,25 @@
     },
     {
      "network": "Energex",
+     "id": "INCD-1007720-g",
+     "location": "YATALA",
+     "towns": [
+      "YATALA"
+     ],
+     "status": "Awaiting",
+     "cause": "Under Investigation",
+     "kind": "unplanned",
+     "customers": 20,
+     "start": "1797150242230",
+     "startIso": "2026-12-13T08:24:02.230Z",
+     "restore": "1797156000000",
+     "restoreIso": "2026-12-13T10:00:00.000Z",
+     "lon": 153.199518656584,
+     "lat": -27.7633423365785,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Energex",
      "id": "INCD-1000152-g",
      "location": "GREENBANK",
      "towns": [
@@ -7570,7 +7664,7 @@
       "BOKARINA",
       "WARANA"
      ],
-     "status": "In Progress",
+     "status": "Completed",
      "cause": "Planned Maintenance",
      "kind": "planned",
      "customers": 15,
@@ -7641,25 +7735,6 @@
      "lat": -27.5714896465535,
      "via": "ArcGIS Online",
      "upcoming": true
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1007519-g",
-     "location": "THAGOONA",
-     "towns": [
-      "THAGOONA"
-     ],
-     "status": "Awaiting",
-     "cause": "Under Investigation",
-     "kind": "unplanned",
-     "customers": 14,
-     "start": "1797108570367",
-     "startIso": "2026-12-12T20:49:30.367Z",
-     "restore": "1797123600000",
-     "restoreIso": "2026-12-13T01:00:00.000Z",
-     "lon": 152.626488831887,
-     "lat": -27.6200027840268,
-     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -7803,25 +7878,6 @@
     },
     {
      "network": "Energex",
-     "id": "INCD-1007562-g",
-     "location": "NORTH MACLEAN",
-     "towns": [
-      "NORTH MACLEAN"
-     ],
-     "status": "Awaiting",
-     "cause": "Under Investigation",
-     "kind": "unplanned",
-     "customers": 10,
-     "start": "1797116727665",
-     "startIso": "2026-12-12T23:05:27.665Z",
-     "restore": "1797123600000",
-     "restoreIso": "2026-12-13T01:00:00.000Z",
-     "lon": 153.024628010244,
-     "lat": -27.7649392835052,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Energex",
      "id": "INCD-1001534-g",
      "location": "BLACK MOUNTAIN",
      "towns": [
@@ -7859,6 +7915,25 @@
      "lat": -27.7426242261076,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Energex",
+     "id": "INCD-1007691-g",
+     "location": "MOUNT TARAMPA",
+     "towns": [
+      "MOUNT TARAMPA"
+     ],
+     "status": "In Progress",
+     "cause": "Under Investigation",
+     "kind": "unplanned",
+     "customers": 9,
+     "start": "1797144700767",
+     "startIso": "2026-12-13T06:51:40.767Z",
+     "restore": "1797154200000",
+     "restoreIso": "2026-12-13T09:30:00.000Z",
+     "lon": 152.482803767213,
+     "lat": -27.4582321625908,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -8263,49 +8338,6 @@
      "upcoming": true
     },
     {
-     "network": "Energex",
-     "id": "INCD-1005747-g",
-     "location": "MORAYFIELD",
-     "towns": [
-      "MORAYFIELD"
-     ],
-     "status": "Scheduled",
-     "cause": "Planned Maintenance",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1797285600000",
-     "startIso": "2026-12-14T22:00:00.000Z",
-     "restore": "1797314400000",
-     "restoreIso": "2026-12-15T06:00:00.000Z",
-     "lon": 152.917587706686,
-     "lat": -27.1618978236694,
-     "via": "ArcGIS Online",
-     "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26NQ15435",
-     "location": "BREDDAN, BROUGHTON, CHARTERS TOWERS, CHARTERS TOWERS CITY, COLUMBIA, MILLCHESTER, QUEENTON",
-     "towns": [
-      "BREDDAN",
-      "BROUGHTON",
-      "CHARTERS TOWERS",
-      "CHARTERS TOWERS CITY",
-      "COLUMBIA",
-      "MILLCHESTER",
-      "QUEENTON"
-     ],
-     "status": "Outage reported",
-     "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
-     "kind": "unplanned",
-     "customers": 843,
-     "start": "1797142816000",
-     "startIso": "2026-12-13T06:20:16.000Z",
-     "lon": 146.258724058424,
-     "lat": -20.0741370422034,
-     "via": "ArcGIS Online"
-    },
-    {
      "network": "Ergon Energy",
      "id": "26NQ11191",
      "location": "PALM ISLAND",
@@ -8377,7 +8409,7 @@
       "THANGOOL"
      ],
      "status": "Outage reported",
-     "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+     "cause": "The loss of supply is due to fallen power lines.",
      "kind": "unplanned",
      "customers": 375,
      "start": "1797141324000",
@@ -8495,28 +8527,6 @@
      "lat": -19.9680699890559,
      "via": "ArcGIS Online",
      "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26SW17808",
-     "location": "BARGUNYAH, BOLLON, CUNNAMULLA, DIRRANBANDI, MITCHELL, ST GEORGE",
-     "towns": [
-      "BARGUNYAH",
-      "BOLLON",
-      "CUNNAMULLA",
-      "DIRRANBANDI",
-      "MITCHELL",
-      "ST GEORGE"
-     ],
-     "status": "Crews on route",
-     "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
-     "kind": "unplanned",
-     "customers": 191,
-     "start": "1797137206000",
-     "startIso": "2026-12-13T04:46:46.000Z",
-     "lon": 146.747535572017,
-     "lat": -28.3841173731848,
-     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -8678,6 +8688,27 @@
      "lat": -22.0565650441965,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Ergon Energy",
+     "id": "26SW17808",
+     "location": "BOLLON, CUNNAMULLA, ST GEORGE",
+     "towns": [
+      "BOLLON",
+      "CUNNAMULLA",
+      "ST GEORGE"
+     ],
+     "status": "Crews working on-site",
+     "cause": "The loss of supply is due to fallen power lines.",
+     "kind": "unplanned",
+     "customers": 145,
+     "start": "1797137206000",
+     "startIso": "2026-12-13T04:46:46.000Z",
+     "restore": "1797166800000",
+     "restoreIso": "2026-12-13T13:00:00.000Z",
+     "lon": 146.747535572017,
+     "lat": -28.3841173731848,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -9154,6 +9185,41 @@
      "lat": -19.3094475826173,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Ergon Energy",
+     "id": "26SW17824",
+     "location": "DALBY",
+     "towns": [
+      "DALBY"
+     ],
+     "status": "Crews on route",
+     "cause": "The loss of supply is due to damage requiring emergency repairs.",
+     "kind": "unplanned",
+     "customers": 85,
+     "start": "1797148940000",
+     "startIso": "2026-12-13T08:02:20.000Z",
+     "lon": 151.270632878816,
+     "lat": -27.170742957299,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Ergon Energy",
+     "id": "26WB12711",
+     "location": "BALLOGIE, DANGORE",
+     "towns": [
+      "BALLOGIE",
+      "DANGORE"
+     ],
+     "status": "Outage reported",
+     "cause": "The loss of supply is due to damage requiring emergency repairs.",
+     "kind": "unplanned",
+     "customers": 83,
+     "start": "1797149589000",
+     "startIso": "2026-12-13T08:13:09.000Z",
+     "lon": 151.509549609868,
+     "lat": -26.3765048244677,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -9711,6 +9777,23 @@
     },
     {
      "network": "Ergon Energy",
+     "id": "26CA15347",
+     "location": "CLINTON",
+     "towns": [
+      "CLINTON"
+     ],
+     "status": "Outage reported",
+     "cause": "The loss of supply is due to damage requiring emergency repairs.",
+     "kind": "unplanned",
+     "customers": 48,
+     "start": "1797149056000",
+     "startIso": "2026-12-13T08:04:16.000Z",
+     "lon": 151.209810645797,
+     "lat": -23.8856930805095,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Ergon Energy",
      "id": "26CA14091",
      "location": "COBRABALL, LAKE MARY, YEPPOON",
      "towns": [
@@ -10152,23 +10235,6 @@
      "lat": -16.3756188040861,
      "via": "ArcGIS Online",
      "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26SW17799",
-     "location": "CUNNAMULLA",
-     "towns": [
-      "CUNNAMULLA"
-     ],
-     "status": "Crews working on-site",
-     "cause": "The loss of supply is due to damage caused by storm activity.",
-     "kind": "unplanned",
-     "customers": 35,
-     "start": "1797130972000",
-     "startIso": "2026-12-13T03:02:52.000Z",
-     "lon": 145.709671630925,
-     "lat": -28.2171558655074,
-     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -10851,26 +10917,6 @@
     },
     {
      "network": "Ergon Energy",
-     "id": "26NQ13367",
-     "location": "BAMBAROO, COOLBIE",
-     "towns": [
-      "BAMBAROO",
-      "COOLBIE"
-     ],
-     "status": "Crews working on-site",
-     "cause": "The loss of supply is to replace power poles and improve the electricity network",
-     "kind": "planned",
-     "customers": 20,
-     "start": "1797114600000",
-     "startIso": "2026-12-12T22:30:00.000Z",
-     "restore": "1797145200000",
-     "restoreIso": "2026-12-13T07:00:00.000Z",
-     "lon": 146.215299892082,
-     "lat": -18.8780933419902,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Ergon Energy",
      "id": "26SW16568",
      "location": "GOOMBURRA",
      "towns": [
@@ -10930,6 +10976,23 @@
      "lat": -25.4282869747847,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Ergon Energy",
+     "id": "26SW17799",
+     "location": "CUNNAMULLA",
+     "towns": [
+      "CUNNAMULLA"
+     ],
+     "status": "Work delayed - crews unable to continue",
+     "cause": "The loss of supply is due to damage caused by storm activity.",
+     "kind": "unplanned",
+     "customers": 19,
+     "start": "1797130972000",
+     "startIso": "2026-12-13T03:02:52.000Z",
+     "lon": 146.034333793119,
+     "lat": -28.422633671115,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -11406,25 +11469,6 @@
     },
     {
      "network": "Ergon Energy",
-     "id": "26SW15813",
-     "location": "DALBY",
-     "towns": [
-      "DALBY"
-     ],
-     "status": "Crews working on-site",
-     "cause": "The loss of supply is to replace power poles and improve the electricity network",
-     "kind": "planned",
-     "customers": 15,
-     "start": "1797140250000",
-     "startIso": "2026-12-13T05:37:30.000Z",
-     "restore": "1797152400000",
-     "restoreIso": "2026-12-13T09:00:00.000Z",
-     "lon": 151.264816520516,
-     "lat": -27.1822567577295,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Ergon Energy",
      "id": "26WB11583",
      "location": "GUNALDA, THEEBINE",
      "towns": [
@@ -11880,12 +11924,14 @@
      "towns": [
       "DIRRANBANDI"
      ],
-     "status": "Crews on route",
+     "status": "Work delayed - crews unable to continue",
      "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
      "kind": "unplanned",
      "customers": 12,
      "start": "1797140375000",
      "startIso": "2026-12-13T05:39:35.000Z",
+     "restore": "1797213600000",
+     "restoreIso": "2026-12-14T02:00:00.000Z",
      "lon": 148.058211680008,
      "lat": -28.9760801163875,
      "via": "ArcGIS Online"
@@ -12282,6 +12328,24 @@
     },
     {
      "network": "Ergon Energy",
+     "id": "26SW17823",
+     "location": "DIRRANBANDI, THALLON",
+     "towns": [
+      "DIRRANBANDI",
+      "THALLON"
+     ],
+     "status": "Outage reported",
+     "cause": "The loss of supply is due to the operating of protective equipment.",
+     "kind": "unplanned",
+     "customers": 9,
+     "start": "1797142628000",
+     "startIso": "2026-12-13T06:17:08.000Z",
+     "lon": 148.638019250053,
+     "lat": -28.7367781668774,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Ergon Energy",
      "id": "26NQ14103",
      "location": "BOWEN, MERINDA",
      "towns": [
@@ -12480,6 +12544,25 @@
      "lat": -16.8094404254315,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Ergon Energy",
+     "id": "26SW17820",
+     "location": "ASCOT, GREENMOUNT, NOBBY",
+     "towns": [
+      "ASCOT",
+      "GREENMOUNT",
+      "NOBBY"
+     ],
+     "status": "Crews on route",
+     "cause": "The loss of supply is due to damage requiring emergency repairs.",
+     "kind": "unplanned",
+     "customers": 8,
+     "start": "1797146394000",
+     "startIso": "2026-12-13T07:19:54.000Z",
+     "lon": 151.954456215804,
+     "lat": -27.826068585731,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13364,46 +13447,6 @@
      "lat": -25.2848170812042,
      "via": "ArcGIS Online",
      "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26SW14480",
-     "location": "TARA",
-     "towns": [
-      "TARA"
-     ],
-     "status": "Work scheduled",
-     "cause": "The loss of supply is to replace power poles and improve the electricity network",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1797285600000",
-     "startIso": "2026-12-14T22:00:00.000Z",
-     "restore": "1797307200000",
-     "restoreIso": "2026-12-15T04:00:00.000Z",
-     "lon": 150.55455398667,
-     "lat": -27.0506669047626,
-     "via": "ArcGIS Online",
-     "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26SW15597",
-     "location": "WANDOAN",
-     "towns": [
-      "WANDOAN"
-     ],
-     "status": "Work scheduled",
-     "cause": "The loss of supply is to replace power poles and improve the electricity network",
-     "kind": "planned",
-     "customers": 5,
-     "start": "1797285600000",
-     "startIso": "2026-12-14T22:00:00.000Z",
-     "restore": "1797307200000",
-     "restoreIso": "2026-12-15T04:00:00.000Z",
-     "lon": 149.965409937982,
-     "lat": -26.1227293159457,
-     "via": "ArcGIS Online",
-     "upcoming": true
     }
    ]
   },
@@ -13423,7 +13466,7 @@
      "count": 78,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=ausnet-services"
     },
@@ -13433,7 +13476,7 @@
      "count": 25,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538
+     "capturedAt": 1797150677967
     },
     {
      "name": "CitiPower",
@@ -13441,7 +13484,7 @@
      "count": 16,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538
+     "capturedAt": 1797150677967
     },
     {
      "name": "United Energy",
@@ -13449,7 +13492,7 @@
      "count": 4,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=united-energy"
     },
@@ -13459,7 +13502,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena"
     }
@@ -15574,7 +15617,7 @@
      "count": 68,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks"
     }
@@ -16791,7 +16834,7 @@
      "count": 238,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538
+     "capturedAt": 1797150677967
     },
     {
      "name": "Horizon Power",
@@ -16799,7 +16842,7 @@
      "count": 23,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=horizon-power"
     }
@@ -21000,7 +21043,7 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538
+     "capturedAt": 1797150677967
     }
    ],
    "outages": [
@@ -21058,7 +21101,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -21091,7 +21134,7 @@
      "count": 6,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797148876538,
+     "capturedAt": 1797150677967,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=evoenergy"
     }
