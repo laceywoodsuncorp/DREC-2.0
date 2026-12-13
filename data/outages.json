@@ -1,5 +1,5 @@
 {
- "capturedAt": 1797154274918,
+ "capturedAt": 1797156077388,
  "states": {
   "nsw": {
    "state": "NSW",
@@ -17,7 +17,7 @@
      "count": 11,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918
+     "capturedAt": 1797156077388
     },
     {
      "name": "Endeavour Energy",
@@ -25,7 +25,7 @@
      "count": 243,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "reported": {
       "outages": 22,
       "customers": 317
@@ -38,7 +38,7 @@
      "count": 44,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=essential-energy"
     }
@@ -2714,8 +2714,7 @@
      "restoreIso": "2026-12-13T17:00:00.000Z",
      "lon": 150.90985199006516,
      "lat": -33.83635980996363,
-     "premises": 15,
-     "upcoming": true
+     "premises": 15
     },
     {
      "network": "Endeavour Energy",
@@ -5154,9 +5153,9 @@
    "state": "QLD",
    "name": "Queensland",
    "count": 400,
-   "customers": 18589,
+   "customers": 20285,
    "unplannedCount": 17,
-   "unplannedCustomers": 804,
+   "unplannedCustomers": 2500,
    "plannedCount": 383,
    "plannedCustomers": 17785,
    "networks": [
@@ -5166,9 +5165,37 @@
      "count": 184,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
+     "sourceUrl": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
+     "columns": [
+      "OBJECTID",
+      "EVENT_ID",
+      "TYPE",
+      "STATUS",
+      "CUSTOMERS_AFFECTED",
+      "SUBURBS",
+      "STREETS",
+      "START",
+      "FINISH",
+      "EST_FIX_TIME",
+      "REASON",
+      "CRC",
+      "EXTRACTED",
+      "SHAPE__Area",
+      "SHAPE__Length"
+     ],
      "via": "ArcGIS Online",
-     "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635"
+     "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635",
+     "attempts": [
+      {
+       "url": "https://www.energex.com.au/static/Energex/energex_po_current_unplanned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      },
+      {
+       "url": "https://www.energex.com.au/static/Energex/energex_po_current_planned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      }
+     ]
     },
     {
      "name": "Ergon Energy",
@@ -5176,12 +5203,61 @@
      "count": 399,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
+     "sourceUrl": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
+     "columns": [
+      "OBJECTID",
+      "EVENT_ID",
+      "TYPE",
+      "STATUS",
+      "CUSTOMERS_AFFECTED",
+      "SUBURBS",
+      "STREETS",
+      "START",
+      "FINISH",
+      "EST_FIX_TIME",
+      "REASON",
+      "CRC",
+      "EXTRACTED",
+      "SHAPE__Area",
+      "SHAPE__Length"
+     ],
      "via": "ArcGIS Online",
-     "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6"
+     "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6",
+     "attempts": [
+      {
+       "url": "https://www.ergon.com.au/static/Ergon/ergon_po_current_unplanned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      },
+      {
+       "url": "https://www.ergon.com.au/static/Ergon/ergon_po_current_planned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      }
+     ]
     }
    ],
    "outages": [
+    {
+     "network": "Energex",
+     "id": "INCD-1007737-g",
+     "location": "BURPENGARY, BURPENGARY EAST, MORAYFIELD",
+     "towns": [
+      "BURPENGARY",
+      "BURPENGARY EAST",
+      "MORAYFIELD"
+     ],
+     "status": "In Progress",
+     "cause": "Under Investigation",
+     "kind": "unplanned",
+     "customers": 1704,
+     "start": "1797155019943",
+     "startIso": "2026-12-13T09:43:39.943Z",
+     "restore": "1797163200000",
+     "restoreIso": "2026-12-13T12:00:00.000Z",
+     "lon": 152.948900855344,
+     "lat": -27.110458883069,
+     "via": "ArcGIS Online"
+    },
     {
      "network": "Energex",
      "id": "INCD-1005805-g",
@@ -5440,8 +5516,8 @@
      "customers": 122,
      "start": "1797149572083",
      "startIso": "2026-12-13T08:12:52.083Z",
-     "restore": "1797156000000",
-     "restoreIso": "2026-12-13T10:00:00.000Z",
+     "restore": "1797157800000",
+     "restoreIso": "2026-12-13T10:30:00.000Z",
      "lon": 153.356398780376,
      "lat": -27.8446249788604,
      "via": "ArcGIS Online"
@@ -7108,14 +7184,14 @@
      "towns": [
       "YATALA"
      ],
-     "status": "Awaiting",
+     "status": "In Progress",
      "cause": "Under Investigation",
      "kind": "unplanned",
      "customers": 20,
      "start": "1797150242230",
      "startIso": "2026-12-13T08:24:02.230Z",
-     "restore": "1797156000000",
-     "restoreIso": "2026-12-13T10:00:00.000Z",
+     "restore": "1797159600000",
+     "restoreIso": "2026-12-13T11:00:00.000Z",
      "lon": 153.199518656584,
      "lat": -27.7633423365785,
      "via": "ArcGIS Online"
@@ -7864,25 +7940,6 @@
      "lat": -27.7426242261076,
      "via": "ArcGIS Online",
      "upcoming": true
-    },
-    {
-     "network": "Energex",
-     "id": "INCD-1007691-g",
-     "location": "MOUNT TARAMPA",
-     "towns": [
-      "MOUNT TARAMPA"
-     ],
-     "status": "In Progress",
-     "cause": "Under Investigation",
-     "kind": "unplanned",
-     "customers": 9,
-     "start": "1797144700767",
-     "startIso": "2026-12-13T06:51:40.767Z",
-     "restore": "1797157800000",
-     "restoreIso": "2026-12-13T10:30:00.000Z",
-     "lon": 152.482803767213,
-     "lat": -27.4582321625908,
-     "via": "ArcGIS Online"
     },
     {
      "network": "Energex",
@@ -9099,6 +9156,27 @@
     },
     {
      "network": "Ergon Energy",
+     "id": "26SW17827",
+     "location": "ADAVALE, CHARLEVILLE, CHEEPIE, JUNDAH, QUILPIE",
+     "towns": [
+      "ADAVALE",
+      "CHARLEVILLE",
+      "CHEEPIE",
+      "JUNDAH",
+      "QUILPIE"
+     ],
+     "status": "Outage reported",
+     "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+     "kind": "unplanned",
+     "customers": 86,
+     "start": "1797154636000",
+     "startIso": "2026-12-13T09:37:16.000Z",
+     "lon": 143.59188459028,
+     "lat": -25.8588285239199,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Ergon Energy",
      "id": "26NQ14693",
      "location": "ANNANDALE",
      "towns": [
@@ -9116,23 +9194,6 @@
      "lat": -19.3094475826173,
      "via": "ArcGIS Online",
      "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26SW17824",
-     "location": "DALBY",
-     "towns": [
-      "DALBY"
-     ],
-     "status": "Crews working on-site",
-     "cause": "The loss of supply is due to damage requiring emergency repairs.",
-     "kind": "unplanned",
-     "customers": 85,
-     "start": "1797148940000",
-     "startIso": "2026-12-13T08:02:20.000Z",
-     "lon": 151.270632878816,
-     "lat": -27.170742957299,
-     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -9484,7 +9545,7 @@
       "PERSEVERANCE",
       "RAVENSBOURNE"
      ],
-     "status": "Crews on route",
+     "status": "Crews working on-site",
      "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
      "kind": "unplanned",
      "customers": 57,
@@ -11052,7 +11113,7 @@
       "WYANDRA"
      ],
      "status": "Crews on route",
-     "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+     "cause": "The loss of supply is due to fallen power lines.",
      "kind": "unplanned",
      "customers": 18,
      "start": "1797139330000",
@@ -13411,7 +13472,7 @@
      "count": 78,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=ausnet-services"
     },
@@ -13421,7 +13482,7 @@
      "count": 25,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "reported": {
       "outages": null,
       "customers": 23
@@ -13434,7 +13495,7 @@
      "count": 16,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "reported": {
       "outages": null,
       "customers": 23
@@ -13447,7 +13508,7 @@
      "count": 4,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=united-energy"
     },
@@ -13457,7 +13518,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena"
     }
@@ -15572,7 +15633,7 @@
      "count": 68,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks"
     }
@@ -16789,7 +16850,7 @@
      "count": 238,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918
+     "capturedAt": 1797156077388
     },
     {
      "name": "Horizon Power",
@@ -16797,7 +16858,7 @@
      "count": 23,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=horizon-power"
     }
@@ -20998,7 +21059,7 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918
+     "capturedAt": 1797156077388
     }
    ],
    "outages": [
@@ -21056,7 +21117,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -21089,7 +21150,7 @@
      "count": 6,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797154274918,
+     "capturedAt": 1797156077388,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=evoenergy"
     }
