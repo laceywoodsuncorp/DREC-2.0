@@ -1,5 +1,5 @@
 {
- "capturedAt": 1797208276678,
+ "capturedAt": 1797210078860,
  "states": {
   "nsw": {
    "state": "NSW",
@@ -17,7 +17,7 @@
      "count": 11,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678
+     "capturedAt": 1797210078860
     },
     {
      "name": "Endeavour Energy",
@@ -25,7 +25,7 @@
      "count": 243,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678
+     "capturedAt": 1797210078860
     },
     {
      "name": "Essential Energy",
@@ -33,7 +33,7 @@
      "count": 44,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=essential-energy"
     }
@@ -5135,11 +5135,11 @@
    "state": "QLD",
    "name": "Queensland",
    "count": 400,
-   "customers": 20340,
-   "unplannedCount": 9,
-   "unplannedCustomers": 2182,
-   "plannedCount": 391,
-   "plannedCustomers": 18158,
+   "customers": 20470,
+   "unplannedCount": 11,
+   "unplannedCustomers": 2328,
+   "plannedCount": 389,
+   "plannedCustomers": 18142,
    "networks": [
     {
      "name": "Energex",
@@ -5147,7 +5147,7 @@
      "count": 184,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635"
     },
@@ -5157,9 +5157,37 @@
      "count": 400,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
+     "sourceUrl": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
+     "columns": [
+      "OBJECTID",
+      "EVENT_ID",
+      "TYPE",
+      "STATUS",
+      "CUSTOMERS_AFFECTED",
+      "SUBURBS",
+      "STREETS",
+      "START",
+      "FINISH",
+      "EST_FIX_TIME",
+      "REASON",
+      "CRC",
+      "EXTRACTED",
+      "SHAPE__Area",
+      "SHAPE__Length"
+     ],
      "via": "ArcGIS Online",
-     "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6"
+     "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6",
+     "attempts": [
+      {
+       "url": "https://www.ergon.com.au/static/Ergon/ergon_po_current_unplanned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      },
+      {
+       "url": "https://www.ergon.com.au/static/Ergon/ergon_po_current_planned.geojson",
+       "error": "HTTP 403 — Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-syste…"
+      }
+     ]
     }
    ],
    "outages": [
@@ -8737,6 +8765,25 @@
     },
     {
      "network": "Ergon Energy",
+     "id": "26SW17853",
+     "location": "CONDAMINE, DOGWOOD CREEK, MILES",
+     "towns": [
+      "CONDAMINE",
+      "DOGWOOD CREEK",
+      "MILES"
+     ],
+     "status": "Outage reported",
+     "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+     "kind": "unplanned",
+     "customers": 123,
+     "start": "1797208333000",
+     "startIso": "2026-12-14T00:32:13.000Z",
+     "lon": 149.998216225432,
+     "lat": -26.8355542469926,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Ergon Energy",
      "id": "26SW15484",
      "location": "YOWAH",
      "towns": [
@@ -9108,29 +9155,6 @@
     },
     {
      "network": "Ergon Energy",
-     "id": "26SW17827",
-     "location": "ADAVALE, CHARLEVILLE, CHEEPIE, JUNDAH, QUILPIE",
-     "towns": [
-      "ADAVALE",
-      "CHARLEVILLE",
-      "CHEEPIE",
-      "JUNDAH",
-      "QUILPIE"
-     ],
-     "status": "Crews working on-site",
-     "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
-     "kind": "unplanned",
-     "customers": 86,
-     "start": "1797154636000",
-     "startIso": "2026-12-13T09:37:16.000Z",
-     "restore": "1797210000000",
-     "restoreIso": "2026-12-14T01:00:00.000Z",
-     "lon": 143.59188459028,
-     "lat": -25.8588285239199,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Ergon Energy",
      "id": "26NQ14693",
      "location": "ANNANDALE",
      "towns": [
@@ -9322,6 +9346,25 @@
      "lat": -23.3390698105183,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Ergon Energy",
+     "id": "26FN12333",
+     "location": "TRINITY BEACH",
+     "towns": [
+      "TRINITY BEACH"
+     ],
+     "status": "Crews working on-site",
+     "cause": "The loss of supply is to allow emergency maintenance of the electricity network.",
+     "kind": "unplanned",
+     "customers": 73,
+     "start": "1797208500000",
+     "startIso": "2026-12-14T00:35:00.000Z",
+     "restore": "1797213600000",
+     "restoreIso": "2026-12-14T02:00:00.000Z",
+     "lon": 145.693639758709,
+     "lat": -16.7979607097325,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -9914,6 +9957,23 @@
      "lat": -24.5668360394357,
      "via": "ArcGIS Online",
      "upcoming": true
+    },
+    {
+     "network": "Ergon Energy",
+     "id": "26NQ15475",
+     "location": "RAILWAY ESTATE",
+     "towns": [
+      "RAILWAY ESTATE"
+     ],
+     "status": "Crews working on-site",
+     "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+     "kind": "unplanned",
+     "customers": 40,
+     "start": "1797208412000",
+     "startIso": "2026-12-14T00:33:32.000Z",
+     "lon": 146.812560090857,
+     "lat": -19.2770297746886,
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -11865,25 +11925,6 @@
     },
     {
      "network": "Ergon Energy",
-     "id": "26SW17813",
-     "location": "DIRRANBANDI",
-     "towns": [
-      "DIRRANBANDI"
-     ],
-     "status": "Crews working on-site",
-     "cause": "The loss of supply is due to fallen power lines.",
-     "kind": "unplanned",
-     "customers": 12,
-     "start": "1797140375000",
-     "startIso": "2026-12-13T05:39:35.000Z",
-     "restore": "1797220800000",
-     "restoreIso": "2026-12-14T04:00:00.000Z",
-     "lon": 148.058211680008,
-     "lat": -28.9760801163875,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Ergon Energy",
      "id": "26WB12655",
      "location": "BOORAL",
      "towns": [
@@ -12253,25 +12294,6 @@
     },
     {
      "network": "Ergon Energy",
-     "id": "26CA14417",
-     "location": "WOODBURY",
-     "towns": [
-      "WOODBURY"
-     ],
-     "status": "Crews working on-site",
-     "cause": "The loss of supply is to allow maintenance of the electricity network",
-     "kind": "planned",
-     "customers": 9,
-     "start": "1797202800000",
-     "startIso": "2026-12-13T23:00:00.000Z",
-     "restore": "1797210000000",
-     "restoreIso": "2026-12-14T01:00:00.000Z",
-     "lon": 150.680490204869,
-     "lat": -23.0737050419233,
-     "via": "ArcGIS Online"
-    },
-    {
-     "network": "Ergon Energy",
      "id": "26NQ15201",
      "location": "MUNDINGBURRA",
      "towns": [
@@ -12513,6 +12535,25 @@
     },
     {
      "network": "Ergon Energy",
+     "id": "26SW17843",
+     "location": "MORVEN",
+     "towns": [
+      "MORVEN"
+     ],
+     "status": "Crews working on-site",
+     "cause": "The loss of supply is to allow emergency maintenance of the electricity network.",
+     "kind": "unplanned",
+     "customers": 8,
+     "start": "1797208200000",
+     "startIso": "2026-12-14T00:30:00.000Z",
+     "restore": "1797224400000",
+     "restoreIso": "2026-12-14T05:00:00.000Z",
+     "lon": 146.899694259017,
+     "lat": -26.8218395097513,
+     "via": "ArcGIS Online"
+    },
+    {
+     "network": "Ergon Energy",
      "id": "26NQ14843",
      "location": "RYAN",
      "towns": [
@@ -12750,25 +12791,6 @@
      "lat": -25.6717040904473,
      "via": "ArcGIS Online",
      "upcoming": true
-    },
-    {
-     "network": "Ergon Energy",
-     "id": "26FN11188",
-     "location": "MAREEBA",
-     "towns": [
-      "MAREEBA"
-     ],
-     "status": "Crews working on-site",
-     "cause": "The loss of supply is to replace power poles and improve the electricity network",
-     "kind": "planned",
-     "customers": 7,
-     "start": "1797201000000",
-     "startIso": "2026-12-13T22:30:00.000Z",
-     "restore": "1797217200000",
-     "restoreIso": "2026-12-14T03:00:00.000Z",
-     "lon": 145.425268605663,
-     "lat": -17.0378730022656,
-     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13392,7 +13414,7 @@
      "count": 78,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=ausnet-services"
     },
@@ -13402,7 +13424,7 @@
      "count": 25,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678
+     "capturedAt": 1797210078860
     },
     {
      "name": "CitiPower",
@@ -13410,7 +13432,7 @@
      "count": 16,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678
+     "capturedAt": 1797210078860
     },
     {
      "name": "United Energy",
@@ -13418,7 +13440,7 @@
      "count": 4,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=united-energy"
     },
@@ -13428,7 +13450,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena"
     }
@@ -15543,7 +15565,7 @@
      "count": 68,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks"
     }
@@ -16749,10 +16771,10 @@
    "name": "Western Australia",
    "count": 261,
    "customers": 16264,
-   "unplannedCount": 138,
-   "unplannedCustomers": 10416,
-   "plannedCount": 123,
-   "plannedCustomers": 5848,
+   "unplannedCount": 139,
+   "unplannedCustomers": 10422,
+   "plannedCount": 122,
+   "plannedCustomers": 5842,
    "networks": [
     {
      "name": "Western Power",
@@ -16760,7 +16782,7 @@
      "count": 238,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678
+     "capturedAt": 1797210078860
     },
     {
      "name": "Horizon Power",
@@ -16768,7 +16790,7 @@
      "count": 23,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=horizon-power"
     }
@@ -19764,14 +19786,12 @@
      "towns": [
       "WILYABRUP"
      ],
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 6,
      "start": "14/12/2026 09:00 AM",
      "restore": "14/12/2026 02:00 PM",
      "lon": 115.048889782326,
-     "lat": -33.7429124933076,
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "lat": -33.7429124933076
     },
     {
      "network": "Western Power",
@@ -20927,7 +20947,7 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678
+     "capturedAt": 1797210078860
     }
    ],
    "outages": [
@@ -20985,7 +21005,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -21018,7 +21038,7 @@
      "count": 6,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797208276678,
+     "capturedAt": 1797210078860,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=evoenergy"
     }
