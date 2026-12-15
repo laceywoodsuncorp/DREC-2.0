@@ -1,5 +1,5 @@
 {
- "capturedAt": 1797300076387,
+ "capturedAt": 1797301875547,
  "states": {
   "nsw": {
    "state": "NSW",
@@ -17,7 +17,7 @@
      "count": 11,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387
+     "capturedAt": 1797301875547
     },
     {
      "name": "Endeavour Energy",
@@ -25,7 +25,7 @@
      "count": 243,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387
+     "capturedAt": 1797301875547
     },
     {
      "name": "Essential Energy",
@@ -33,7 +33,7 @@
      "count": 44,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=essential-energy"
     }
@@ -5115,10 +5115,10 @@
    "name": "Queensland",
    "count": 400,
    "customers": 20470,
-   "unplannedCount": 17,
-   "unplannedCustomers": 2498,
-   "plannedCount": 383,
-   "plannedCustomers": 17972,
+   "unplannedCount": 18,
+   "unplannedCustomers": 2513,
+   "plannedCount": 382,
+   "plannedCustomers": 17957,
    "networks": [
     {
      "name": "Energex",
@@ -5126,7 +5126,7 @@
      "count": 184,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=22eb173943984e86a9e03c3e04b64635"
     },
@@ -5136,7 +5136,7 @@
      "count": 400,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "via": "ArcGIS Online",
      "viaUrl": "https://www.arcgis.com/home/item.html?id=bc6a594873cb40208a9f81fdedcfb9c6"
     }
@@ -11239,7 +11239,7 @@
      ],
      "status": "Work scheduled",
      "cause": "The loss of supply is to allow emergency maintenance of the electricity network",
-     "kind": "planned",
+     "kind": "unplanned",
      "customers": 15,
      "start": "1797301800000",
      "startIso": "2026-12-15T02:30:00.000Z",
@@ -11247,9 +11247,7 @@
      "restoreIso": "2026-12-15T04:30:00.000Z",
      "lon": 145.41441605968,
      "lat": -17.0172837569766,
-     "via": "ArcGIS Online",
-     "upcoming": true,
-     "kindReported": "unplanned"
+     "via": "ArcGIS Online"
     },
     {
      "network": "Ergon Energy",
@@ -13261,12 +13259,12 @@
   "vic": {
    "state": "VIC",
    "name": "Victoria",
-   "count": 125,
-   "customers": 5686,
-   "unplannedCount": 34,
-   "unplannedCustomers": 795,
-   "plannedCount": 91,
-   "plannedCustomers": 4891,
+   "count": 127,
+   "customers": 5636,
+   "unplannedCount": 35,
+   "unplannedCustomers": 728,
+   "plannedCount": 92,
+   "plannedCustomers": 4908,
    "networks": [
     {
      "name": "AusNet Services",
@@ -13274,17 +13272,31 @@
      "count": 78,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=ausnet-services"
     },
     {
      "name": "Powercor",
      "ok": true,
-     "count": 27,
+     "count": 29,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387
+     "capturedAt": 1797301875547,
+     "sourceUrl": "https://s3-ap-southeast-2.amazonaws.com/cppc-outage/outages.json",
+     "columns": [
+      "ORDER_ID",
+      "BUSINESS",
+      "AREA",
+      "TOWN",
+      "POSTCODE",
+      "CUSTOMERS",
+      "ETR",
+      "CREW_STATUS",
+      "CAUSE",
+      "START_TIME",
+      "PRIVATISED"
+     ]
     },
     {
      "name": "CitiPower",
@@ -13292,7 +13304,7 @@
      "count": 16,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387
+     "capturedAt": 1797301875547
     },
     {
      "name": "United Energy",
@@ -13300,7 +13312,7 @@
      "count": 4,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=united-energy"
     },
@@ -13310,7 +13322,7 @@
      "count": 0,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=jemena"
     }
@@ -14730,25 +14742,6 @@
     },
     {
      "network": "Powercor",
-     "id": "F-16189-i",
-     "location": "KERRIE, ROMSEY, RIDDELLS CREEK, CHEROKEE",
-     "towns": [
-      "KERRIE",
-      "ROMSEY",
-      "RIDDELLS CREEK",
-      "CHEROKEE"
-     ],
-     "status": "Partially Restored",
-     "cause": "Under investigation",
-     "customers": 69,
-     "start": "12:00 15-12-2026",
-     "restore": "Unknown",
-     "lon": 144.648984266979,
-     "lat": -37.4176639495943,
-     "premises": 4
-    },
-    {
-     "network": "Powercor",
      "id": "J-49978-m",
      "location": "TOOLAMBA WEST, TOOLAMBA, TATURA, TATURA EAST",
      "towns": [
@@ -14775,7 +14768,7 @@
       "LEXTON",
       "BURNBANK"
      ],
-     "status": "Partially Restored",
+     "status": "Outage Reported",
      "cause": "Planned outage",
      "kind": "planned",
      "customers": 60,
@@ -14801,6 +14794,24 @@
      "restore": "16:00 15-12-2026",
      "lon": 142.0307358020799,
      "lat": -37.7021787080457,
+     "premises": 2
+    },
+    {
+     "network": "Powercor",
+     "id": "J-49881-m",
+     "location": "STRATHMERTON, BEARII",
+     "towns": [
+      "STRATHMERTON",
+      "BEARII"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 31,
+     "start": "08:00 15-12-2026",
+     "restore": "15:30 15-12-2026",
+     "lon": 145.390706761086,
+     "lat": -35.9042617802105,
      "premises": 2
     },
     {
@@ -14833,7 +14844,7 @@
      "cause": "Under investigation",
      "customers": 28,
      "start": "06:24 15-12-2026",
-     "restore": "Unknown",
+     "restore": "15:00 15-12-2026",
      "lon": 144.3473431799069,
      "lat": -38.1311505967056
     },
@@ -14876,24 +14887,6 @@
     },
     {
      "network": "Powercor",
-     "id": "J-49821-m",
-     "location": "VICTORIA POINT, KARABEAL",
-     "towns": [
-      "VICTORIA POINT",
-      "KARABEAL"
-     ],
-     "status": "Partially Restored",
-     "cause": "Planned outage",
-     "kind": "planned",
-     "customers": 13,
-     "start": "08:30 15-12-2026",
-     "restore": "16:00 15-12-2026",
-     "lon": 142.2090342556179,
-     "lat": -37.5982273678435,
-     "premises": 2
-    },
-    {
-     "network": "Powercor",
      "id": "J-49885-m",
      "location": "MELTON",
      "towns": [
@@ -14925,22 +14918,6 @@
      "lon": 144.6619378508309,
      "lat": -37.775363619776,
      "premises": 2
-    },
-    {
-     "network": "Powercor",
-     "id": "J-49908-m",
-     "location": "ENFIELD",
-     "towns": [
-      "ENFIELD"
-     ],
-     "status": "Partially Restored",
-     "cause": "Planned outage",
-     "kind": "planned",
-     "customers": 4,
-     "start": "09:00 15-12-2026",
-     "restore": "14:30 15-12-2026",
-     "lon": 143.8025475628869,
-     "lat": -37.7214390038338
     },
     {
      "network": "Powercor",
@@ -15009,6 +14986,22 @@
     },
     {
      "network": "Powercor",
+     "id": "J-49485-m",
+     "location": "YIELIMA",
+     "towns": [
+      "YIELIMA"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 2,
+     "start": "09:00 15-12-2026",
+     "restore": "15:30 15-12-2026",
+     "lon": 145.185442901321,
+     "lat": -35.9407676211918
+    },
+    {
+     "network": "Powercor",
      "id": "2431230-1",
      "location": "ANGLESEA",
      "towns": [
@@ -15069,12 +15062,58 @@
     },
     {
      "network": "Powercor",
+     "id": "2431621-1",
+     "location": "SPRINGBANK",
+     "towns": [
+      "SPRINGBANK"
+     ],
+     "status": "Outage Reported",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "13:22 15-12-2026",
+     "restore": "17:30 15-12-2026",
+     "lon": 144.0746049984859,
+     "lat": -37.5314206504445
+    },
+    {
+     "network": "Powercor",
+     "id": "J-49821-m",
+     "location": "VICTORIA POINT",
+     "towns": [
+      "VICTORIA POINT"
+     ],
+     "status": "Partially Restored",
+     "cause": "Planned outage",
+     "kind": "planned",
+     "customers": 1,
+     "start": "08:30 15-12-2026",
+     "restore": "16:00 15-12-2026",
+     "lon": 142.2325413692479,
+     "lat": -37.5266862293265
+    },
+    {
+     "network": "Powercor",
+     "id": "2431615-1",
+     "location": "KYNETON",
+     "towns": [
+      "KYNETON"
+     ],
+     "status": "Outage Reported",
+     "cause": "Under investigation",
+     "customers": 1,
+     "start": "13:14 15-12-2026",
+     "restore": "17:30 15-12-2026",
+     "lon": 144.4494996521779,
+     "lat": -37.2408660817324
+    },
+    {
+     "network": "Powercor",
      "id": "2431556-1",
      "location": "TRENTHAM",
      "towns": [
       "TRENTHAM"
      ],
-     "status": "Outage Reported",
+     "status": "Crews Attending",
      "cause": "Under investigation",
      "customers": 1,
      "start": "12:24 15-12-2026",
@@ -15099,18 +15138,18 @@
     },
     {
      "network": "Powercor",
-     "id": "2431211-1",
-     "location": "SEA LAKE",
+     "id": "2431587-1",
+     "location": "ST ALBANS",
      "towns": [
-      "SEA LAKE"
+      "ST ALBANS"
      ],
-     "status": "Crews Attending",
+     "status": "Outage Reported",
      "cause": "Under investigation",
      "customers": 1,
-     "start": "23:50 14-12-2026",
-     "restore": "15:30 15-12-2026",
-     "lon": 142.8562440770609,
-     "lat": -35.506523423358
+     "start": "12:48 15-12-2026",
+     "restore": "17:00 15-12-2026",
+     "lon": 144.8229273926109,
+     "lat": -37.7460839243994
     },
     {
      "network": "Powercor",
@@ -15454,7 +15493,7 @@
      "count": 68,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks"
     }
@@ -16671,7 +16710,7 @@
      "count": 238,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387
+     "capturedAt": 1797301875547
     },
     {
      "name": "Horizon Power",
@@ -16679,7 +16718,7 @@
      "count": 23,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "via": "Power Outages Australia",
      "viaUrl": "https://poweroutagesaustralia.com.au/map/?distributor=horizon-power"
     }
@@ -20752,7 +20791,7 @@
      "count": 3,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387
+     "capturedAt": 1797301875547
     }
    ],
    "outages": [
@@ -20810,7 +20849,7 @@
      "ok": false,
      "count": 0,
      "source": "none",
-     "capturedAt": 1797300076387,
+     "capturedAt": 1797301875547,
      "error": "This operator blocks automated access to its outage page (bot challenge). Their own map is linked and still works in a browser.",
      "blocked": true,
      "attempts": [
@@ -20843,7 +20882,7 @@
      "count": 6,
      "source": "feed",
      "origin": "feed",
-     "capturedAt": 1797300076387
+     "capturedAt": 1797301875547
     }
    ],
    "outages": [
