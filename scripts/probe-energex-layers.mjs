@@ -16,7 +16,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 
 const UA = 'Mozilla/5.0 (compatible; NewsRadar/1.0; +https://drec-oncall-updates-site.lacey-wood.workers.dev)';
 const out = { at: new Date().toISOString(), layers: [], search: [] };
-const iso = (ms) => (ms ? new Date(ms).toISOString() : null);
+const iso = (ms) => (Number.isFinite(ms) && ms > 0 ? new Date(ms).toISOString() : null);
 async function getJson(url) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 45000);
@@ -59,7 +59,6 @@ async function summarise(label, base) {
 
 await summarise('VwEnergexOutages layer 0 (areas)', 'https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0');
 await summarise('VwEnergexOutages layer 1 (points)', 'https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/1');
-await summarise('VwErgonOutages-equivalent check: Ergon layer 0', 'https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwErgonOutages/FeatureServer/0');
 
 /* Every other public layer carrying Energex outages. */
 for (const q of ['energex outages', 'energex unplanned', 'energex', 'power outages south east queensland']) {
