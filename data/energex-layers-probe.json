@@ -1,0 +1,567 @@
+{
+ "at": "2026-12-17T02:54:39.858Z",
+ "layers": [
+  {
+   "label": "VwEnergexOutages layer 0 (areas)",
+   "base": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0",
+   "status": 200,
+   "name": "OutageArea",
+   "fields": [
+    "OBJECTID",
+    "EVENT_ID",
+    "TYPE",
+    "STATUS",
+    "CUSTOMERS_AFFECTED",
+    "SUBURBS",
+    "STREETS",
+    "START",
+    "FINISH",
+    "EST_FIX_TIME",
+    "REASON",
+    "CRC",
+    "EXTRACTED",
+    "SHAPE__Area",
+    "SHAPE__Length"
+   ],
+   "lastEdit": "2026-12-17T02:50:24.397Z",
+   "dataLastEdit": "2026-12-17T02:50:24.397Z",
+   "rows": 126,
+   "byType": {
+    "PLANNED": 121,
+    "UNPLANNED": 5
+   },
+   "byStatus": {
+    "In Progress": 30,
+    "Scheduled": 72,
+    "Completed": 9,
+    "Cancelled": 13,
+    "Awaiting": 2
+   },
+   "extractedNewest": "2026-12-17T02:50:03.954Z",
+   "extractedOldest": "2026-12-15T13:55:05.218Z",
+   "unplanned": [
+    {
+     "id": "INCD-1008775-g",
+     "status": "Awaiting",
+     "start": "2026-12-16T06:05:40.213Z",
+     "customers": 50,
+     "suburbs": "BURLEIGH HEADS",
+     "extracted": "2026-12-16T08:55:05.547Z"
+    },
+    {
+     "id": "INCD-1009072-g",
+     "status": "In Progress",
+     "start": "2026-12-16T19:46:11.664Z",
+     "customers": 2,
+     "suburbs": "NORTHGATE",
+     "extracted": "2026-12-16T23:45:05.652Z"
+    },
+    {
+     "id": "INCD-1009187-g",
+     "status": "Awaiting",
+     "start": "2026-12-17T01:07:12.444Z",
+     "customers": 7,
+     "suburbs": "PALMWOODS, WOOMBYE",
+     "extracted": "2026-12-17T02:50:03.954Z"
+    },
+    {
+     "id": "INCD-1009217-g",
+     "status": "In Progress",
+     "start": "2026-12-17T02:23:29.901Z",
+     "customers": 704,
+     "suburbs": "CAROLE PARK, ELLEN GROVE, WACOL",
+     "extracted": "2026-12-17T02:30:05.305Z"
+    },
+    {
+     "id": "INCD-1009220-g",
+     "status": "In Progress",
+     "start": "2026-12-17T02:28:04.784Z",
+     "customers": 23,
+     "suburbs": "JINDALEE",
+     "extracted": "2026-12-17T02:50:03.954Z"
+    }
+   ]
+  },
+  {
+   "label": "VwEnergexOutages layer 1 (points)",
+   "base": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/1",
+   "status": 200,
+   "name": "OutagePoint",
+   "fields": [
+    "OBJECTID",
+    "EVENT_ID",
+    "TYPE",
+    "STATUS",
+    "CUSTOMERS_AFFECTED",
+    "SUBURBS",
+    "STREETS",
+    "START",
+    "FINISH",
+    "EST_FIX_TIME",
+    "REASON",
+    "CRC",
+    "EXTRACTED"
+   ],
+   "lastEdit": "2026-12-17T02:50:24.397Z",
+   "dataLastEdit": "2026-12-17T02:50:23.529Z",
+   "rows": 126,
+   "byType": {
+    "PLANNED": 121,
+    "UNPLANNED": 5
+   },
+   "byStatus": {
+    "In Progress": 30,
+    "Scheduled": 72,
+    "Completed": 9,
+    "Cancelled": 13,
+    "Awaiting": 2
+   },
+   "extractedNewest": "2026-12-17T02:50:03.954Z",
+   "extractedOldest": "2026-12-15T13:55:05.218Z",
+   "unplanned": [
+    {
+     "id": "INCD-1008775-g",
+     "status": "Awaiting",
+     "start": "2026-12-16T06:05:40.213Z",
+     "customers": 50,
+     "suburbs": "BURLEIGH HEADS",
+     "extracted": "2026-12-16T08:55:05.547Z"
+    },
+    {
+     "id": "INCD-1009072-g",
+     "status": "In Progress",
+     "start": "2026-12-16T19:46:11.664Z",
+     "customers": 2,
+     "suburbs": "NORTHGATE",
+     "extracted": "2026-12-16T23:45:05.652Z"
+    },
+    {
+     "id": "INCD-1009187-g",
+     "status": "Awaiting",
+     "start": "2026-12-17T01:07:12.444Z",
+     "customers": 7,
+     "suburbs": "PALMWOODS, WOOMBYE",
+     "extracted": "2026-12-17T02:50:03.954Z"
+    },
+    {
+     "id": "INCD-1009217-g",
+     "status": "In Progress",
+     "start": "2026-12-17T02:23:29.901Z",
+     "customers": 704,
+     "suburbs": "CAROLE PARK, ELLEN GROVE, WACOL",
+     "extracted": "2026-12-17T02:30:05.305Z"
+    },
+    {
+     "id": "INCD-1009220-g",
+     "status": "In Progress",
+     "start": "2026-12-17T02:28:04.784Z",
+     "customers": 23,
+     "suburbs": "JINDALEE",
+     "extracted": "2026-12-17T02:50:03.954Z"
+    }
+   ]
+  }
+ ],
+ "search": [
+  {
+   "q": "energex outages",
+   "total": 2,
+   "items": [
+    {
+     "id": "b568ce59af7c4f848705a7b600f66334",
+     "title": "EnergexOutagePoint",
+     "owner": "BrisbaneCityCouncil",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/1",
+     "modified": "2023-06-05T00:22:10.000Z",
+     "snippet": "Link to Energex outages - points"
+    },
+    {
+     "id": "22eb173943984e86a9e03c3e04b64635",
+     "title": "EnergexOutageArea",
+     "owner": "BrisbaneCityCouncil",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
+     "modified": "2023-06-05T00:21:51.000Z",
+     "snippet": "Link to Energex Outage Area for use in resident severe weather dashboard"
+    }
+   ]
+  },
+  {
+   "q": "energex unplanned",
+   "total": 0,
+   "items": []
+  },
+  {
+   "q": "energex",
+   "total": 49,
+   "items": [
+    {
+     "id": "2cc63780e16747abb76dcc9db0bdc6aa",
+     "title": "DAPR 2026",
+     "owner": "AGOL_ENERGEX_ADMIN",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/DAPR_2026/FeatureServer",
+     "modified": "2026-12-02T04:47:15.000Z",
+     "snippet": "DAPR 2026 - DO NOT USE"
+    },
+    {
+     "id": "8ebc204df9714c5391f61556dbdb4762",
+     "title": "Energex_Line",
+     "owner": "mike@enhar.com.au",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/Energex_Line/FeatureServer",
+     "modified": "2026-11-27T02:30:18.000Z",
+     "snippet": "Shows the locations of Energex distribution lines across Queensland, Australia, for electricity network mapping and spatial analysis.\n"
+    },
+    {
+     "id": "8db9d8901fa4489993d0e7ff90a08bb5",
+     "title": "Energex_Substations_WGS 1984 Web Mercator _auxiliary sphere_",
+     "owner": "mike@enhar.com.au",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/Energex_Substations_WGS_1984_Web_Mercator__auxiliary_sphere_/FeatureServer",
+     "modified": "2026-11-26T05:47:20.000Z",
+     "snippet": "Shows the locations of Energex distribution substations across Queensland, Australia, for electricity network mapping and spatial analysis."
+    },
+    {
+     "id": "81fc10cb76d0473e874e170958353811",
+     "title": "Network_Energex",
+     "owner": "AGOL_ENERGEX_ADMIN",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/Network_Energex/FeatureServer",
+     "modified": "2026-09-21T23:37:23.000Z",
+     "snippet": "Extract of overhead and underground conductors, distribution and zone substations, poles and pillars as at 9/10/2024."
+    },
+    {
+     "id": "54222eb659f44778b678fdf91714595f",
+     "title": "NEM QLD ENERGEX",
+     "owner": "evenergi",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/4TNjTqjusZrfpdYy/arcgis/rest/services/NEM_QLD_ENERGEX/FeatureServer",
+     "modified": "2026-06-12T05:59:34.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "dd729227e44e481da144ef41efd2238e",
+     "title": "ExclusionZoneQLD",
+     "owner": "administrator@byda",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/k80Uc1xPs09BfQyv/arcgis/rest/services/ExclusionZoneQLD/FeatureServer",
+     "modified": "2026-06-04T01:54:19.000Z",
+     "snippet": "Look up and Live Map is the basemap for the of the Lookup and Live app (id =2ef48ad879b6488e9239298dd45f71ed)"
+    },
+    {
+     "id": "5142c228af094c2b9696756fab8d9cf3",
+     "title": "City Plan Version 12 Open Data",
+     "owner": "CoGC_Admin",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/lnVW0dLI3fvST2hd/arcgis/rest/services/City_Plan_Version_12_Open_Data/FeatureServer",
+     "modified": "2026-06-01T22:38:55.000Z",
+     "snippet": "City Plan Version 12 open data layers. These layers are also available in Council’s City Plan interactive mapping tool. For further information on City Plan, pl"
+    },
+    {
+     "id": "f07aa0156e8f4f13a2dfa0329993e864",
+     "title": "City Plan Version 13 Open Data",
+     "owner": "CoGC_Admin",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/lnVW0dLI3fvST2hd/arcgis/rest/services/City_Plan_Version_13_Open_Data/FeatureServer",
+     "modified": "2026-06-01T08:18:48.000Z",
+     "snippet": "City Plan Version 13 Open Data layers. These layers are also available in Council’s City Plan interactive mapping tool. For further information on City Plan, pl"
+    },
+    {
+     "id": "b3b8fdf4279449c68e23573668d80d50",
+     "title": "Energex Network",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/Network_Energex/FeatureServer",
+     "modified": "2026-05-25T20:54:33.000Z",
+     "snippet": "Energex network data."
+    },
+    {
+     "id": "ba23213fd1e34d228d0bef70dcfcf5a9",
+     "title": "Energex LUAL_Network_TR_Public",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/ug6sGLFkytbXYo4f/ArcGIS/rest/services/LUAL_Network_TR_Public/FeatureServer",
+     "modified": "2026-05-22T00:00:47.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "aed6298b73994fa2bb168b41539d9815",
+     "title": "Network_Energex - Poles",
+     "owner": "frankli2506239",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/Network_Energex/FeatureServer",
+     "modified": "2026-03-29T22:23:51.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "5d1ceef3a69b4a539ad6dcdeb0fdacf3",
+     "title": "Current Version 14 City Plan Zones and Overlays",
+     "owner": "RCC.Open.Data",
+     "access": "public",
+     "url": "https://services7.arcgis.com/VGRM775aS3HJEeB7/arcgis/rest/services/Current_Version_14_City_Plan_Zones_and_Overlays/FeatureServer",
+     "modified": "2026-03-09T21:54:32.000Z",
+     "snippet": "Current Version 14 City Plan Zones and Overlays"
+    },
+    {
+     "id": "16b752a23f7c4f5badd6cd41dfadaf8d",
+     "title": "EnergexOutageArea",
+     "owner": "Amanda.Smedts@brisbane.qld.gov.au_BrisbaneInnovate",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
+     "modified": "2026-01-09T01:12:25.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "f1c5c7d5146f43e3af19df042a7f49ba",
+     "title": "energex_dapr_2025",
+     "owner": "sr075_energex",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr_2025/FeatureServer",
+     "modified": "2025-12-16T00:48:06.000Z",
+     "snippet": "DAPR 2025"
+    },
+    {
+     "id": "440c63c3e5364a66a6604570cc317214",
+     "title": "Energex_LCC_Streetlights",
+     "owner": "LindaLin@logan.qld.gov.au_LoganCity",
+     "access": "public",
+     "url": "https://services5.arcgis.com/ZUCWDRj8F77Xo351/arcgis/rest/services/Energex_LCC_Streetlights/FeatureServer",
+     "modified": "2025-12-03T05:23:22.000Z",
+     "snippet": "Energex LCC Street Lights"
+    },
+    {
+     "id": "a6e28898b985489f95d98aa7637580b5",
+     "title": "Distribution Substations",
+     "owner": "jwhitegetelectric",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/Network_Energex/FeatureServer",
+     "modified": "2025-10-13T23:20:09.000Z",
+     "snippet": "Extract of overhead and underground conductors, distribution and zone substations, poles and pillars. The feature layer is from energex's ArcGIS Online account."
+    },
+    {
+     "id": "319ff6db6a8241c68393137f2a49257d",
+     "title": "Regional Infrastructure Overlay_ii_ Electricity",
+     "owner": "PlanningScheme_scrcpublic",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/YQyt7djuXN7rQyg4/arcgis/rest/services/Regional_Infrastructure_Overlay_ii__Electricity/FeatureServer",
+     "modified": "2025-09-24T04:12:43.000Z",
+     "snippet": "Proposed Sunshine Coast Planning Scheme - Public Consultation 2025"
+    },
+    {
+     "id": "a1e0956166584546a7e4141c11bd0f09",
+     "title": "energex_dapr_2020",
+     "owner": "sr075_energex",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr_2020/FeatureServer",
+     "modified": "2025-06-16T22:11:49.000Z",
+     "snippet": "Energex DAPR Map 2020"
+    },
+    {
+     "id": "b55faf4cf84f43429a4df2742253aa6f",
+     "title": "energex_dapr_2022",
+     "owner": "sr075_energex",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr_2022/FeatureServer",
+     "modified": "2025-06-16T22:11:44.000Z",
+     "snippet": "dapr"
+    },
+    {
+     "id": "3a5e5bf306994695b3465a04753e210c",
+     "title": "energex_dapr_2021",
+     "owner": "sr075_energex",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr_2021/FeatureServer",
+     "modified": "2025-06-16T22:11:43.000Z",
+     "snippet": "dapr"
+    },
+    {
+     "id": "1ff6673c9362480da1c84daace9f04d6",
+     "title": "energex_dapr_2024",
+     "owner": "sr075_energex",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr_2024/FeatureServer",
+     "modified": "2025-06-16T22:11:42.000Z",
+     "snippet": "Energex DAPR Map 2024"
+    },
+    {
+     "id": "532ab80e4af6457ebb35c4ccf49b0a2c",
+     "title": "energex_dapr_2023",
+     "owner": "sr075_energex",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr_2023/FeatureServer",
+     "modified": "2025-06-16T22:11:41.000Z",
+     "snippet": "DAPR"
+    },
+    {
+     "id": "97f3d5db842d4ef683d3be94a8e2616c",
+     "title": "energex_dapr_2019",
+     "owner": "sr075_energex",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr_2019/FeatureServer",
+     "modified": "2025-06-16T22:11:37.000Z",
+     "snippet": "dapr"
+    },
+    {
+     "id": "c99373870c9e4559b8bae81bf8d35010",
+     "title": "Energex LUAL_Network_HV_Public",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/ug6sGLFkytbXYo4f/ArcGIS/rest/services/LUAL_Network_HV_Public/FeatureServer",
+     "modified": "2024-11-12T20:54:48.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "da2e29ec7a654ed181eef2728c7f4c70",
+     "title": "Energex LUAL_Network_LV_Public",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/ug6sGLFkytbXYo4f/ArcGIS/rest/services/LUAL_Network_LV_Public/FeatureServer",
+     "modified": "2024-11-12T20:54:40.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "26632f1fc0a240a0abcd571ff829147b",
+     "title": "Energex LUAL_Network_Other_Public",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/ug6sGLFkytbXYo4f/ArcGIS/rest/services/LUAL_Network_Other_Public/FeatureServer",
+     "modified": "2024-11-12T20:54:34.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "1bdd1b1d46e94b8686f11fa36812bbdf",
+     "title": "Energex LUAL_Poles_Public",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/ug6sGLFkytbXYo4f/ArcGIS/rest/services/LUAL_Poles_Public/FeatureServer",
+     "modified": "2024-11-12T20:54:33.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "6aa80ad5fc3f4505aad1ff2da5327526",
+     "title": "Energex LUAL_Network_Device_Public",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/ug6sGLFkytbXYo4f/ArcGIS/rest/services/LUAL_Network_Device_Public/FeatureServer",
+     "modified": "2024-11-12T20:54:31.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "49d914e6bc3143029e690c0a01b072cf",
+     "title": "Energex Network",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/Network_Energex/FeatureServer",
+     "modified": "2024-11-12T20:53:49.000Z",
+     "snippet": "Extract of overhead and underground conductors, distribution and zone substations, poles and pillars. The feature layer is from energex's ArcGIS Online account."
+    },
+    {
+     "id": "28e419e3b600416187998afb3ec121b9",
+     "title": "Energex LUAL_Network_SWER_Public",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/ug6sGLFkytbXYo4f/ArcGIS/rest/services/LUAL_Network_SWER_Public/FeatureServer",
+     "modified": "2024-11-12T20:53:47.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "4df2b11dc1ba4f728481da170c33e97d",
+     "title": "Equipment_Energex",
+     "owner": "AGOL_ENERGEX_ADMIN",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/Equipment_Energex/FeatureServer",
+     "modified": "2024-11-10T10:50:09.000Z",
+     "snippet": "Extract of network equipment as at 9/10/2024."
+    },
+    {
+     "id": "deba6e4dfe3842b1940755e3fb8c9ee6",
+     "title": "Energex and Ergon Boundaries_WFL1",
+     "owner": "AGOL_ENERGEX_ADMIN",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/Energex_and_Ergon_Boundaries_WFL1/FeatureServer",
+     "modified": "2024-07-24T07:52:14.000Z",
+     "snippet": "Energex Depot extents"
+    },
+    {
+     "id": "d02e772ef5644630a76f3c152b00d57c",
+     "title": "Structures_Energex",
+     "owner": "AGOL_ENERGEX_ADMIN",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/Structures_Energex/FeatureServer",
+     "modified": "2024-06-27T21:12:30.000Z",
+     "snippet": "Energex Sites "
+    },
+    {
+     "id": "6372628d45e446bba4dabbf0ef8393ee",
+     "title": "City Plan Version 11 Open Data",
+     "owner": "CoGC_Admin",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/lnVW0dLI3fvST2hd/arcgis/rest/services/City_Plan_Version_11_Open_Data/FeatureServer",
+     "modified": "2024-02-08T02:31:13.000Z",
+     "snippet": "City Plan Version 11 open data layers. These layers are also available in Council’s City Plan interactive mapping tool. For further information on City Plan, pl"
+    },
+    {
+     "id": "fdfcfc2d26c9419fae7df6230633b7fb",
+     "title": "City Plan Version 11 - Open Data",
+     "owner": "opendata_goldcoast",
+     "access": "public",
+     "url": "https://services.arcgis.com/3vStCH7NDoBOZ5zn/arcgis/rest/services/City_Plan_Version_11_Open_Data/FeatureServer",
+     "modified": "2024-02-07T22:48:36.000Z",
+     "snippet": "City Plan Version 11 open data layers. These layers are also available in Council’s City Plan interactive mapping tool. For further information on City Plan, pl"
+    },
+    {
+     "id": "ae54024970b14ea6a5f617c2de3c37b8",
+     "title": "SS_Results_2_WFL1",
+     "owner": "uqaquin6_UQmaps",
+     "access": "public",
+     "url": "https://services1.arcgis.com/0BLakgVcDpWpuh4i/arcgis/rest/services/SS_Results_2_WFL1/FeatureServer",
+     "modified": "2023-07-24T18:47:36.000Z",
+     "snippet": ""
+    },
+    {
+     "id": "946bd68836334bc1b2628be7ddad4749",
+     "title": "MBRC Planning Scheme - Infrastructure Buffers Overlay polygons",
+     "owner": "moretonbaygis",
+     "access": "public",
+     "url": "https://services-ap1.arcgis.com/152ojN3Ts9H3cdtl/arcgis/rest/services/OM_Infrastructure_Buffers_polygons_WebMercator_OpenData/FeatureServer",
+     "modified": "2023-07-20T01:19:20.000Z",
+     "snippet": "The Infrastructure Buffers Overlay contains information sourced from various external stakeholders - polygon features."
+    },
+    {
+     "id": "6a396ecea5bd4e63a0972e45d5e09168",
+     "title": "Combined Current Energex Lines",
+     "owner": "mwalker_seqcatchments",
+     "access": "public",
+     "url": "https://services6.arcgis.com/sbUjYcF5FKWKRP5Q/arcgis/rest/services/Combined_Current_Energex_Lines/FeatureServer",
+     "modified": "2023-07-17T03:29:03.000Z",
+     "snippet": "for LACS solar assessment"
+    },
+    {
+     "id": "b568ce59af7c4f848705a7b600f66334",
+     "title": "EnergexOutagePoint",
+     "owner": "BrisbaneCityCouncil",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/1",
+     "modified": "2023-06-05T00:22:10.000Z",
+     "snippet": "Link to Energex outages - points"
+    },
+    {
+     "id": "22eb173943984e86a9e03c3e04b64635",
+     "title": "EnergexOutageArea",
+     "owner": "BrisbaneCityCouncil",
+     "access": "public",
+     "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
+     "modified": "2023-06-05T00:21:51.000Z",
+     "snippet": "Link to Energex Outage Area for use in resident severe weather dashboard"
+    }
+   ]
+  },
+  {
+   "q": "power outages south east queensland",
+   "total": 0,
+   "items": []
+  }
+ ]
+}
