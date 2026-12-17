@@ -257,6 +257,13 @@
     font-size:.8rem;color:#4a5a5a}
   .outage-summary b{font-size:1.15rem;color:var(--heritage-green);margin-right:4px}
   .outage-summary .warn{color:#8a5200}
+  /* Zoomed into part of the map: the totals are that area's, and say so. */
+  .outage-summary.area{background:#eef6f8}
+  .outage-area{font-weight:700;color:var(--heritage-green)}
+  .outage-area button{margin-left:8px;border:1px solid rgba(0,67,70,.25);background:var(--true-white);color:var(--heritage-green);
+    font:inherit;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;cursor:pointer}
+  .outage-area button:hover{border-color:var(--neutral-green)}
+  .outage-summary .fine{font-size:.72rem;color:#6a7a7a}
   /* Sixteen operators in one row, so each carries the state it covers. */
   .outage-net-st{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;
     background:#eceff0;color:#5a6a6a;font-size:.64rem;font-weight:700;letter-spacing:.04em;
@@ -2717,7 +2724,7 @@ window.addEventListener('resize',()=>map.invalidateSize());
      in Tasmania, and a name-only lookup would put one state's outage in the
      other's suburb. */
   function mergeStates(results){
-    const outages=[],networks=[],failed=[];
+    const outages=[],networks=[],failed=[],truncated=[];
     /* Every summed field is listed by hand here, so a new one has to be
        added in three places in this function or the national view quietly
        drops it -- the same explicit-list trap that has swallowed five
@@ -2728,6 +2735,9 @@ window.addEventListener('resize',()=>map.invalidateSize());
     results.forEach(({st,payload})=>{
       if(!payload||payload.error&&!payload.networks){failed.push(st);return;}
       (payload.outages||[]).forEach(o=>outages.push(Object.assign({},o,{state:st})));
+      /* The Worker sends at most the 400 largest outages per state; the map
+         can only place what it was sent. */
+      if((payload.count||0)>(payload.outages||[]).length)truncated.push(st);
       (payload.networks||[]).forEach(n=>networks.push(Object.assign({},n,{state:st})));
       count+=payload.count||0;
       customers+=payload.customers||0;
@@ -2756,13 +2766,37 @@ window.addEventListener('resize',()=>map.invalidateSize());
       count:outages.length,customers,
       unplannedCount,unplannedCustomers,plannedCount,plannedCustomers,
       upcomingCount,upcomingCustomers,
-      outages,networks,failedStates:failed,
+      outages,networks,failedStates:failed,truncatedStates:truncated,
       cacheAgeSeconds:cacheAge,
       snapshotAgeSeconds:snapshotAge};
   }
 
-  function renderSummary(payload){
+  /* The map's view decides which totals the bar shows. With every dot in
+     view it is the national picture, exactly as the Worker counted it. Once
+     the reader zooms or pans so that some dots are out of view, the bar
+     shows the outages on screen instead -- counted by the Worker's own
+     rules (planned is kind "planned", everything else unplanned; "not
+     started yet" is the upcoming flag), each outage once however many of
+     its towns are in view. */
+  function areaTotals(outages){
+    const t={count:0,customers:0,unplannedCount:0,unplannedCustomers:0,plannedCount:0,plannedCustomers:0,upcomingCount:0,upcomingCustomers:0};
+    outages.forEach(o=>{
+      const c=o.customers||0;
+      t.count++;t.customers+=c;
+      if(o.kind==='planned'){t.plannedCount++;t.plannedCustomers+=c;}else{t.unplannedCount++;t.unplannedCustomers+=c;}
+      if(o.upcoming){t.upcomingCount++;t.upcomingCustomers+=c;}
+    });
+    return t;
+  }
+  function renderSummary(payload,area){
     const bits=[];
+    summaryEl.classList.toggle('area',!!area);
+    if(area){
+      /* Said first, so a smaller number is never read as the national one. */
+      bits.push('<span class="outage-area">\uD83D\uDD0E Totals for the map area in view'+
+        '<button type="button" id="outageShowAll">Show all of Australia</button></span>');
+      payload=Object.assign({},payload,area);
+    }
     /* Faults first and on their own. Planned work is mostly scheduled, often
        for a date that hasn't arrived, and it outnumbers live faults several
        times over on these lists -- one combined "customers affected" reads as
@@ -2790,7 +2824,15 @@ window.addEventListener('resize',()=>map.invalidateSize());
        total, because it is a different kind of number -- second-hand, and
        with no town behind it. */
     const reportedOnly=nets.filter(n=>!n.count&&n.reported&&n.reported.customers!=null);
-    if(reportedOnly.length){
+    if(area){
+      /* What an area total cannot include, said once in small print rather
+         than left to be guessed from a smaller number. */
+      const fine=['Only outages placed on the map are counted'];
+      if(reportedOnly.length)fine.push('operators that publish only a state total are not');
+      if(area.truncatedHere&&area.truncatedHere.length)fine.push('the map holds the largest 400 outages per state, and '+
+        area.truncatedHere.join(', ')+' has more');
+      bits.push('<span class="fine">'+fine.join('; ')+'.</span>');
+    }else if(reportedOnly.length){
       const extra=reportedOnly.reduce((t,n)=>t+n.reported.customers,0);
       bits.push('<span class="warn">+ '+num(extra)+' customers off reported by '+
         reportedOnly.length+' operator'+(reportedOnly.length===1?'':'s')+
@@ -2817,6 +2859,8 @@ window.addEventListener('resize',()=>map.invalidateSize());
       bits.push('<span'+(mins>120?' class="warn"':'')+'>\uD83D\uDCF7 Captured '+label+' ago</span>');
     }
     summaryEl.innerHTML=bits.join('');
+    const all=document.getElementById('outageShowAll');
+    if(all)all.addEventListener('click',showAllOfAustralia);
   }
 
   /* Matching is on the towns an operator named, not on the row's display
@@ -3172,6 +3216,9 @@ window.addEventListener('resize',()=>map.invalidateSize());
   }
 
   let oMap=null,oLayer=null;
+  /* What renderMap last drew, so a move of the map can re-total without
+     placing every town again. */
+  let lastPts=[],lastQuery=null,readerView=false;
   function ensureMap(){
     if(oMap)return oMap;
     const el=document.getElementById('outageMap');
@@ -3182,7 +3229,31 @@ window.addEventListener('resize',()=>map.invalidateSize());
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       {attribution:'© OpenStreetMap',maxZoom:12}).addTo(oMap);
     oLayer=L.layerGroup().addTo(oMap);
+    oMap.on('moveend',viewChanged);
     return oMap;
+  }
+
+  function viewChanged(){
+    if(!oMap||!national)return;
+    const b=oMap.getBounds();
+    const inView=lastPts.filter(p=>b.contains([p.lat,p.lon]));
+    /* Every dot on screen: the national figures, untouched. */
+    if(!lastPts.length||inView.length===lastPts.length){
+      readerView=false;
+      renderSummary(national);
+      return;
+    }
+    readerView=true;
+    const seen=new Set(),rows=[];
+    inView.forEach(p=>{if(!seen.has(p.outage)){seen.add(p.outage);rows.push(p.outage);}});
+    const area=areaTotals(rows);
+    area.truncatedHere=(national.truncatedStates||[]).filter(st=>rows.some(o=>o.state===st));
+    renderSummary(national,area);
+  }
+  function showAllOfAustralia(){
+    readerView=false;
+    if(oMap&&lastPts.length)oMap.fitBounds(L.latLngBounds(lastPts.map(p=>[p.lat,p.lon])).pad(0.25),{maxZoom:10});
+    else if(oMap)oMap.setView([-25.6,134.3],4);
   }
 
   /* One dot per town, not per outage: an event covering four towns is four
@@ -3307,6 +3378,13 @@ window.addEventListener('resize',()=>map.invalidateSize());
       ? Object.assign({},payload,{outages:(payload.outages||[]).filter(o=>matchesTown(o,q))})
       : payload;
     const {pts}=outagePoints(view);
+    lastPts=pts;
+    /* A new search is a new question, so the map moves to its answer. A
+       refresh of the same data is not: a reader zoomed into an area keeps
+       it, and its totals are recounted from the new data. */
+    const searchChanged=q!==lastQuery;
+    lastQuery=q;
+    if(searchChanged)readerView=false;
 
     /* Searched a place with no outage: show where it is rather than leaving
        the map wherever it happened to be. "Nothing is out here" is easier to
@@ -3335,7 +3413,9 @@ window.addEventListener('resize',()=>map.invalidateSize());
         fillColor:planned?'#9fb3c2':'#d9522c',fillOpacity:up?0.08:(planned?0.45:0.62)
       }).bindPopup(popupHtml(p)).addTo(oLayer);
     });
-    if(pts.length){
+    if(readerView){
+      viewChanged();
+    }else if(pts.length){
       const b=L.latLngBounds(pts.map(p=>[p.lat,p.lon]));
       m.fitBounds(b.pad(0.25),{maxZoom:10});
     }else{

@@ -87,6 +87,60 @@ const check = (n, c, x) => {
     await p.close();
   }
 
+  console.log('\n== zooming the map totals the area in view ==');
+  {
+    /* Asked for: zoom into an area on the electricity map and the customers
+       out update to the area in view. */
+    const p = await open('live');
+    await p.waitForTimeout(800);
+    const national = await summary(p);
+    check('with every dot in view the bar shows the national totals', /5 unplanned outages · 906 customers off/.test(national) && !/area in view/.test(national), national);
+    /* Zoom in on the westernmost dot, as a reader would: double-click it. */
+    await p.$eval('#outageMap', e => e.scrollIntoView({ block: 'center' }));
+    const zoomWest = async () => {
+      const pt = await p.$$eval('#outageMap path.outage-dot', es => {
+        const m = document.getElementById('outageMap').getBoundingClientRect();
+        return es.map(e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })
+          .filter(([x, y]) => x > m.left + 5 && x < m.right - 5 && y > m.top + 5 && y < m.bottom - 5)
+          .sort((a, b) => a[0] - b[0])[0];
+      });
+      await p.mouse.dblclick(pt[0], pt[1]);
+      await p.waitForTimeout(700);
+    };
+    for (let i = 0; i < 3; i++) await zoomWest();
+    const area = await summary(p);
+    check('zoomed in, the bar says it is the area in view', /Totals for the map area in view/.test(area), area);
+    const unpl = (t) => Number(((/(\d[\d,]*) unplanned outage/.exec(t) || [])[1] || 'NaN').replace(/,/g, ''));
+    const off = (t) => Number(((/· ([\d,]+) customers off/.exec(t) || [])[1] || '0').replace(/,/g, ''));
+    check('and its totals are that area\'s, smaller than Australia\'s', unpl(area) >= 0 && (unpl(area) < 5 || off(area) < 906), area);
+    check('only outages on the map are counted, and it says so', /Only outages placed on the map are counted/.test(area), area);
+    const inView = await p.$$eval('#outageMap path.outage-dot', es => {
+      const m = document.getElementById('outageMap').getBoundingClientRect();
+      /* Leaflet parks a dot that is out of view as an empty box at the
+         map's corner, so a dot with no size is not in view. */
+      return es.filter(e => { const r = e.getBoundingClientRect(); const x = r.x + r.width / 2, y = r.y + r.height / 2;
+        return r.width > 0 && x >= m.left && x <= m.right && y >= m.top && y <= m.bottom; }).length;
+    });
+    check('fewer dots are in view than in all', inView >= 1 && inView < 4, inView);
+    check('and the bar counts exactly the outage in view', /1 unplanned outage · 88 customers off/.test(area) && /0 planned/.test(area), area);
+    check('the bar is marked as an area total', await p.$eval('#outageSummary', e => e.classList.contains('area')));
+    await p.click('#outageShowAll');
+    await p.waitForTimeout(900);
+    const back = await summary(p);
+    check('"Show all of Australia" brings back the national totals exactly', back === national, [back, national]);
+    check('and the bar is no longer marked', !(await p.$eval('#outageSummary', e => e.classList.contains('area'))));
+    /* A search is a new question: the map moves to its answer, and clearing
+       it shows all of Australia again. */
+    for (let i = 0; i < 2; i++) await zoomWest();
+    await searchRows(p, 'Wyong');
+    await p.waitForTimeout(700);
+    await p.fill('#outageFilter', '');
+    await p.waitForTimeout(900);
+    check('clearing a search shows all of Australia again', (await summary(p)) === national, await summary(p));
+    check('no page errors', p._errs.length === 0, p._errs);
+    await p.close();
+  }
+
   console.log('\n== biggest outage first, planned work marked as such ==');
   {
     const p = await open('live');
