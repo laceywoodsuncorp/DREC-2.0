@@ -25,6 +25,7 @@ on:
           - bom-storages
           - dams-now
           - energex-text
+          - energex-layers
 
 permissions:
   contents: write
@@ -107,10 +108,15 @@ jobs:
         if: ${{ inputs.probe == 'energex-text' }}
         run: node scripts/probe-energex-text.mjs
 
+      # Every public layer carrying Energex outages, and what each holds.
+      - name: Energex outage layers
+        if: ${{ inputs.probe == 'energex-layers' }}
+        run: node scripts/probe-energex-layers.mjs
+
       - name: Keep the findings
         if: always()
         run: |
           set -e
-          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/adri-probe.json data/dams-probe.json data/dam-sources-probe.json data/dam-sources-probe-2.json data/bom-storages-probe.json data/dams.json data/energex-text-probe.json data/bom-samples/*.txt 2>/dev/null || true)
+          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/adri-probe.json data/dams-probe.json data/dam-sources-probe.json data/dam-sources-probe-2.json data/bom-storages-probe.json data/dams.json data/energex-text-probe.json data/energex-layers-probe.json data/bom-samples/*.txt 2>/dev/null || true)
           [ -n "$files" ] || { echo "nothing to keep"; exit 0; }
           BRANCH="${{ github.ref_name }}" scripts/commit-data.sh "Record probe findings" $files
