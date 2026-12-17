@@ -2915,7 +2915,22 @@ window.addEventListener('resize',()=>map.invalidateSize());
      of its map -- so that tab carries no frame, only a link to the
      operator. */
   const POA_MAP='https://poweroutagesaustralia.com.au/map/?distributor=';
+  /* Aussie Outage Tracker's national map, as a tab of its own, always
+     there. Asked for on 17 December, after Energex's own outage list turned
+     out to be closed to automated readers and the public layer we read
+     carried only a handful of its unplanned outages. Its terms
+     (aussieoutagetracker.com.au/legal/terms/, 19 Nov 2026) make the map
+     free to use and to link, forbid scraping it, and sell programmatic
+     access as a paid API -- so it is framed here, served by them and
+     credited, and its figures are not read into ours. Its pages send no
+     X-Frame-Options or frame-ancestors (checked 17 Dec), so framing is
+     theirs to allow and they allow it. Like every other frame here it is
+     sandboxed, and the tab says it is not an official source, as its terms
+     require. */
+  const AOT_MAP={id:'aot',always:true,op:'Aussie Outage Tracker',label:'Aussie Outage Tracker map',
+    url:'https://aussieoutagetracker.com.au/',embedUrl:'https://aussieoutagetracker.com.au/'};
   const OPERATOR_EMBEDS=[
+    AOT_MAP,
     {id:'nt',op:'Power and Water Corporation',short:'Power and Water',state:'NT',region:'the NT',area:'the Northern Territory',
       url:'https://www.powerwater.com.au/outages/current-outages',noEmbed:'Power Outages Australia doesn’t cover the NT, and Power and Water’s own map can’t be shown inside other websites',
       why:'Power and Water blocks automated access to its outage list'},
@@ -2953,8 +2968,9 @@ window.addEventListener('resize',()=>map.invalidateSize());
   let outageTabSel='all',lastTabsHtml='';
   function visibleEmbeds(payload){
     const nets=(payload&&payload.networks)||null;
-    if(!nets)return OPERATOR_EMBEDS.filter(e=>!e.embedUrl);
+    if(!nets)return OPERATOR_EMBEDS.filter(e=>e.always||!e.embedUrl);
     return OPERATOR_EMBEDS.filter(e=>{
+      if(e.always)return true;
       const n=nets.find(x=>x.name===e.op);
       return !n||(!n.ok&&!n.mergedInto);
     });
@@ -2964,8 +2980,10 @@ window.addEventListener('resize',()=>map.invalidateSize());
     const shown=visibleEmbeds(payload);
     if(outageTabSel!=='all'&&!shown.some(e=>e.id===outageTabSel))selectOutageTab('all');
     const tabs=[{id:'all',label:'Outages we can read',ext:false}]
-      .concat(shown.map(e=>({id:e.id,label:'Search outages in '+e.region,ext:true,op:e.op,
-        tip:e.op+(e.embedUrl?' outages, on the Power Outages Australia map':' outage map, on their own site')})));
+      .concat(shown.map(e=>e.always
+        ?{id:e.id,label:e.label,ext:true,op:e.op,tip:'Every network’s published outages on one map, from Aussie Outage Tracker (independent, not an official source)'}
+        :{id:e.id,label:'Search outages in '+e.region,ext:true,op:e.op,
+          tip:e.op+(e.embedUrl?' outages, on the Power Outages Australia map':' outage map, on their own site')}));
     const html=tabs.map(t=>
       '<button type="button" role="tab" class="outage-tab'+(t.ext?' ext':'')+'" id="otab-'+t.id+'"'+
       ' data-tab="'+t.id+'" aria-selected="'+(t.id===outageTabSel)+'" tabindex="'+(t.id===outageTabSel?'0':'-1')+'"'+
@@ -2976,7 +2994,20 @@ window.addEventListener('resize',()=>map.invalidateSize());
     if(html!==lastTabsHtml){outageTabsEl.innerHTML=html;lastTabsHtml=html;}
   }
 
+  function aotPaneHtml(e){
+    return '<div class="op-embed-head"><h4>Aussie Outage Tracker — live outage map for every network</h4>'+
+      '<p><b>Aussie Outage Tracker</b> is an independent site that puts every Australian distributor’s published outages on one map, '+
+      'refreshed every few minutes — including Energex and Ergon in Queensland. It is <b>not an official source</b> and not affiliated with any distributor: '+
+      'confirm anything you act on with the distributor. Shown here as published by Aussie Outage Tracker; its figures are not part of the totals on our own map.</p></div>'+
+      '<div class="ca-embed-wrap op-embed-frame"><iframe src="'+escapeHtml(e.embedUrl)+'"'+
+      ' title="Aussie Outage Tracker — live outage map for Australia" loading="lazy"'+
+      ' referrerpolicy="strict-origin-when-cross-origin"'+
+      ' sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe></div>'+
+      '<div class="op-embed-link">Map © Aussie Outage Tracker (MODLL Pty Ltd), from each distributor’s published feeds. '+
+      'Not loading? <a href="'+escapeHtml(e.url)+'" target="_blank" rel="noopener">open it in a new tab ↗</a></div>';
+  }
   function operatorPaneHtml(e){
+    if(e.always)return aotPaneHtml(e);
     const name=e.short||e.op;
     const own='<a href="'+escapeHtml(e.url)+'" target="_blank" rel="noopener">'+escapeHtml(name)+'’s own outage map ↗</a>';
     const head='<div class="op-embed-head"><h4>'+escapeHtml(e.op)+' — outages in '+escapeHtml(e.area)+'</h4>'+

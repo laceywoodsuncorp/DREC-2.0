@@ -594,8 +594,10 @@ const check = (n, c, x) => {
     const p = await open('blind');
     const labels = await p.$$eval('#outageTabs [role=tab]', e => e.map(x => x.textContent.trim()));
     check('the first tab is the map we draw', labels[0] === 'Outages we can read', labels);
+    /* Asked for 17 Dec: Aussie Outage Tracker's national map, always there. */
+    check('the second tab is Aussie Outage Tracker’s map, whatever we can read', labels[1] === 'Aussie Outage Tracker map', labels);
     check('each operator tab is named for its region',
-      labels.slice(1).every(l => /^Search outages in /.test(l)) && labels.includes('Search outages in the NT'), labels);
+      labels.slice(2).every(l => /^Search outages in /.test(l)) && labels.includes('Search outages in the NT'), labels);
     /* Asked for: operators read through Power Outages Australia are on our
        map, not in a tab. Only the ones we cannot read at all get one. */
     check('an operator read through Power Outages Australia gets no tab',
@@ -604,18 +606,31 @@ const check = (n, c, x) => {
     check('and the footer says whose figures they are',
       /AusNet Services, United Energy and Jemena outages come via Power Outages Australia/.test(await foot(p)), await foot(p));
 
+    await p.click('#otab-aot');
+    const aot = await p.$eval('#outagePaneOperator', e => {
+      const v = [...e.querySelectorAll('.op-embed')].find(x => !x.hidden);
+      const f = v && v.querySelector('iframe');
+      return { src: f && f.src, sb: f && f.getAttribute('sandbox'), text: v ? v.innerText : '' };
+    });
+    check('the Aussie Outage Tracker tab frames its full map', aot.src === 'https://aussieoutagetracker.com.au/', aot.src);
+    check('sandboxed like the others', /allow-scripts/.test(aot.sb || '') && !/allow-top-navigation/.test(aot.sb || ''), aot.sb);
+    check('credited, and said not to be an official source, as its terms require',
+      /Aussie Outage Tracker/.test(aot.text) && /not an official source/.test(aot.text) && /MODLL/.test(aot.text), aot.text);
+    check('and its figures are said not to be in our totals', /not part of the totals on our own map/.test(aot.text));
+
     await p.click('#otab-sa');
     check('opening one hides our map',
       await p.$eval('#outagePaneAll', e => e.hidden) && !(await p.$eval('#outagePaneOperator', e => e.hidden)));
     /* The operators' own pages refuse a frame or put a bot check in it
        (data/embed-render.json), so the tab frames the aggregator page that
        renders, and says whose figures they are. */
-    const f = await p.$eval('#outagePaneOperator iframe', e => ({ src: e.src, sb: e.getAttribute('sandbox') }));
+    const f = await p.$eval('#outagePaneOperator', e => { const v = [...e.querySelectorAll('.op-embed')].find(x => !x.hidden);
+      const fr = v && v.querySelector('iframe'); return { src: fr && fr.src, sb: fr && fr.getAttribute('sandbox') }; });
     check('and frames a map that can be shown in a frame',
       f.src === 'https://poweroutagesaustralia.com.au/map/?distributor=sa-power-networks', f);
     check('which cannot navigate the dashboard away',
       /allow-scripts/.test(f.sb) && !/allow-top-navigation/.test(f.sb), f);
-    const pane = await p.$eval('#outagePaneOperator', e => e.innerText);
+    const pane = await p.$eval('#outagePaneOperator', e => ([...e.querySelectorAll('.op-embed')].find(x => !x.hidden) || e).innerText);
     check('it says the figures are second-hand', /Power Outages Australia/.test(pane) && /indicative/i.test(pane), pane);
     check('and the operator’s own map is one click away',
       await p.$$eval('#outagePaneOperator a', as => as.some(a => /sapowernetworks\.com\.au/.test(a.href))));
