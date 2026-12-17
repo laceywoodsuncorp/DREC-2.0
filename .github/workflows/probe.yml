@@ -24,6 +24,7 @@ on:
           - dam-sources
           - bom-storages
           - dams-now
+          - energex-text
 
 permissions:
   contents: write
@@ -101,10 +102,15 @@ jobs:
           FORCE: '1'
         run: node scripts/capture-dams.mjs
 
+      # Whether Energex's own text view answers a plain request.
+      - name: Energex text view
+        if: ${{ inputs.probe == 'energex-text' }}
+        run: node scripts/probe-energex-text.mjs
+
       - name: Keep the findings
         if: always()
         run: |
           set -e
-          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/adri-probe.json data/dams-probe.json data/dam-sources-probe.json data/dam-sources-probe-2.json data/bom-storages-probe.json data/dams.json data/bom-samples/*.txt 2>/dev/null || true)
+          files=$(ls data/bom-terms.txt data/bom-fwo-list.txt data/bom-river-probe.json data/bom-product-titles.tsv data/bom-stations-probe.json data/gauge-coords-probe.json data/gauge-sources-probe.json data/road-flooding-probe.json data/suncorp-news-probe.json data/adri-probe.json data/dams-probe.json data/dam-sources-probe.json data/dam-sources-probe-2.json data/bom-storages-probe.json data/dams.json data/energex-text-probe.json data/bom-samples/*.txt 2>/dev/null || true)
           [ -n "$files" ] || { echo "nothing to keep"; exit 0; }
           BRANCH="${{ github.ref_name }}" scripts/commit-data.sh "Record probe findings" $files
