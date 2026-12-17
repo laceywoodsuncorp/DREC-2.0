@@ -102,13 +102,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # The safety net only. If something captured in the last 25 minutes,
-      # this run has nothing to add, and committing would only trigger a
-      # Cloudflare rebuild for the same data.
+      # this run has nothing to add. Judged by the river capture: the
+      # electricity capture stopped on 17 December (below).
       - name: Is a capture needed?
         id: fresh
         run: |
-          if [ "${{ github.event.schedule }}" = "23 */6 * * *" ] && [ -f data/outages.json ]; then
-            age=$(node -e 'const j=JSON.parse(require("fs").readFileSync("data/outages.json","utf8")); console.log(Math.round((Date.now()-(j.capturedAt||0))/60000))')
+          if [ "${{ github.event.schedule }}" = "23 */6 * * *" ] && [ -f data/rivers.json ]; then
+            age=$(node -e 'const j=JSON.parse(require("fs").readFileSync("data/rivers.json","utf8")); console.log(Math.round((Date.now()-(j.capturedAt||0))/60000))')
             echo "last capture is ${age} minutes old"
             if [ "$age" -lt 25 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
           fi
@@ -116,13 +116,15 @@ jobs:
         if: steps.fresh.outputs.skip != '1'
         with:
           node-version: '22'
-      - name: Capture every state through the Worker's own code
-        if: steps.fresh.outputs.skip != '1'
-        run: node scripts/capture-outages.mjs
+      # Electricity outages are no longer captured (17 December): the page
+      # shows Aussie Outage Tracker's map instead of drawing its own. The
+      # script (scripts/capture-outages.mjs) is kept; to capture again, put
+      # back a step running it and add data/outages.json to the commit.
+      # This workflow keeps its name and file because the Worker's cron
+      # dispatches it by file name.
+      #
       # BOM river heights and flood warnings, over BOM's anonymous FTP --
-      # which a Worker cannot speak, so it is captured here on the same
-      # schedule. Its own step, and allowed to fail: a BOM outage must not
-      # cost the electricity snapshot its commit.
+      # which a Worker cannot speak, so it is captured here.
       # Dam levels (BOM's water data web service) run at the same time as the
       # river capture rather than after it: the job is billed by the minute,
       # rounded up. They refresh every three hours at most -- BOM's storage
@@ -146,5 +148,5 @@ jobs:
         if: steps.fresh.outputs.skip != '1'
         run: |
           BRANCH="${{ github.ref_name }}" \
-            scripts/commit-data.sh "Capture outage snapshot [skip ci]" data/outages.json \
+            scripts/commit-data.sh "Capture river and dam levels [skip ci]" \
               $(ls data/rivers.json data/dams.json 2>/dev/null)

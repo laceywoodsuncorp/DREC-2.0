@@ -17,12 +17,14 @@
 name: Scrape outages
 
 on:
-  schedule:
+  # Not scheduled since 17 December: the page no longer draws electricity
+  # outages (Aussie Outage Tracker's map instead). Still runnable by hand.
+  # schedule:
     # 7am and 3pm AEST. Was four a day across every state; it is now only
     # needed where a browser still adds something -- see the Scrape step.
     # :13 rather than :00 -- GitHub's busiest minute, on which every
     # scheduled run measured on 16 October started 1-10 hours late.
-    - cron: '13 21,5 * * *'
+  #   - cron: '13 21,5 * * *'
   workflow_dispatch:
     inputs:
       only:
