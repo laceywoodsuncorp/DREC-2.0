@@ -483,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-12-10-dams';
+const WORKER_BUILD = '2026-12-17-energex-status';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -3142,11 +3142,12 @@ function classifyOutage(kindText, statusText, causeText) {
    separate files rather than flagging it on the record -- Energy Queensland
    does this -- so the file the row came from is the only thing that knows. A
    value carried on the record itself still wins. */
+const FINISHED_STATUS_RE = /^(?:cancell?ed|completed?|restored|power restored|resolved|closed|finished)$/i;
 function normaliseOutages(json, opts) {
   const kindHint = (opts && opts.kindHint) || '';
   const { records, envelope } = collectRecords(json);
   const outages = [];
-  let staleDropped = 0;
+  let staleDropped = 0, finishedDropped = 0;
   records.forEach(({ props, geometry }) => {
     const lowered = lowerKeyMap(props);
     const townsRaw = pickOutageField(lowered, 'towns', props);
@@ -3167,6 +3168,12 @@ function normaliseOutages(json, opts) {
        "no outages" and "the feed was filtered" look identical otherwise,
        and telling those apart is most of this file. */
     if (outageIsStale(start.when, restore.when)) { staleDropped++; return; }
+    /* A job the operator itself says is over or called off is not a current
+       outage. Reported 17 December: Energex's public layer carried 9
+       "Completed" and 13 "Cancelled" jobs among its 126 rows, and every one
+       was drawn and counted as live. Only a status that is exactly one of
+       these words: "Partially Restored" is still an outage. */
+    if (FINISHED_STATUS_RE.test(String(status || '').trim())) { finishedDropped++; return; }
     const split = splitTowns(townsRaw || location);
     outages.push(Object.assign({
       id: id || undefined,
@@ -3195,13 +3202,16 @@ function normaliseOutages(json, opts) {
 
   const result = { outages: grouped };
   if (staleDropped) result.staleDropped = staleDropped;
+  if (finishedDropped) result.finishedDropped = finishedDropped;
   /* The field names that were actually there, reported on success as well as
      on failure -- the same reason a scrape reports its headings. A feed that
      reads but yields three fields has columns going unread, and this is the
      only way to see which. */
   if (records.length && records[0].props) result.columns = Object.keys(records[0].props).slice(0, 30);
   const noListFound = envelope === 'unrecognised';
-  if (!grouped.length && (records.length > 0 || noListFound)) {
+  /* Every row read and every one finished is a quiet network, not a feed
+     that could not be read. */
+  if (!grouped.length && !finishedDropped && (records.length > 0 || noListFound)) {
     result.diagnostics = { envelope, recordsSeen: records.length, sampleKeys: result.columns || [] };
   }
   return result;

@@ -2007,6 +2007,50 @@ console.log('\n== an array of towns is a town list ==');
     row && row.towns);
 }
 
+console.log('\n== a job the operator says is over is not a current outage ==');
+{
+  /* Reported 17 December: Energex's public ArcGIS layer (the QRA's
+     VwEnergexOutages, which the dashboard reads because Energex's own site
+     challenges automated requests) carried 9 "Completed" and 13 "Cancelled"
+     jobs among 126 rows, and every one was counted as live. Rows below are
+     that layer's real shape. */
+  reset();
+  const now = Date.now();
+  const row = (id, status, type, cust, suburb) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [153.0, -27.5] },
+    properties: { EVENT_ID: id, TYPE: type, STATUS: status, CUSTOMERS_AFFECTED: cust, SUBURBS: suburb, STREETS: 'X ST',
+      START: now - 3600e3, FINISH: null, EST_FIX_TIME: now + 3600e3, REASON: 'Under Investigation' } });
+  upstream['energex_po_current_unplanned'] = () => new Response('<html><title>Just a moment...</title></html>', { status: 403 });
+  upstream['energex_po_current_planned'] = () => new Response('<html><title>Just a moment...</title></html>', { status: 403 });
+  upstream['VwEnergexOutages/FeatureServer/0'] = json({ type: 'FeatureCollection', features: [
+    row('INCD-1009217-g', 'In Progress', 'UNPLANNED', 704, 'CAROLE PARK, ELLEN GROVE, WACOL'),
+    row('INCD-1009187-g', 'Awaiting', 'UNPLANNED', 7, 'PALMWOODS, WOOMBYE'),
+    row('INCD-2', 'Completed', 'PLANNED', 30, 'SOUTHPORT'),
+    row('INCD-3', 'Cancelled', 'PLANNED', 302, 'SOUTHPORT'),
+    row('INCD-4', 'Partially Restored', 'UNPLANNED', 40, 'JINDALEE')
+  ] });
+  upstream['ergon_po_current_unplanned'] = json({ type: 'FeatureCollection', features: [] });
+  upstream['ergon_po_current_planned'] = json({ type: 'FeatureCollection', features: [] });
+  const b = await (await call('/api/outages/qld')).json();
+  const ex = b.networks.find((n) => n.name === 'Energex');
+  const ids = b.outages.filter((o) => o.network === 'Energex').map((o) => o.id).sort();
+  check('Energex is read from the public layer when its own files are challenged', ex && ex.ok && ex.via === 'ArcGIS Online', ex && [ex.ok, ex.via, ex.error]);
+  check('completed and cancelled jobs are not outages', ids.join() === 'INCD-1009187-g,INCD-1009217-g,INCD-4', ids);
+  check('"Partially Restored" is still an outage', ids.includes('INCD-4'));
+  check('the unplanned ones are counted as unplanned', b.unplannedCount === 3 && b.unplannedCustomers === 751, [b.unplannedCount, b.unplannedCustomers]);
+
+  /* Every row finished: a quiet network, not a feed that could not be read. */
+  reset();
+  upstream['energex_po_current_unplanned'] = () => new Response('<html><title>Just a moment...</title></html>', { status: 403 });
+  upstream['energex_po_current_planned'] = () => new Response('<html><title>Just a moment...</title></html>', { status: 403 });
+  upstream['VwEnergexOutages/FeatureServer/0'] = json({ type: 'FeatureCollection', features: [
+    row('INCD-2', 'Completed', 'PLANNED', 30, 'SOUTHPORT'), row('INCD-3', 'Cancelled', 'PLANNED', 302, 'SOUTHPORT')] });
+  upstream['ergon_po_current_unplanned'] = json({ type: 'FeatureCollection', features: [] });
+  upstream['ergon_po_current_planned'] = json({ type: 'FeatureCollection', features: [] });
+  const q = await (await call('/api/outages/qld')).json();
+  const qx = q.networks.find((n) => n.name === 'Energex');
+  check('a network whose rows were all finished is quiet, not unreadable', qx && qx.ok && qx.count === 0, qx && [qx.ok, qx.count, qx.error]);
+}
+
 console.log('\n----------------------------------------');
 console.log('passed: ' + pass + '   failed: ' + fail);
 process.exit(fail ? 1 : 0);
