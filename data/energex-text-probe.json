@@ -1,0 +1,62 @@
+{
+ "at": "2026-12-17T02:50:33.706Z",
+ "requests": [
+  {
+   "label": "Energex text view",
+   "url": "https://www.energex.com.au/outages/outage-finder/emergency-outages-text-view/",
+   "status": 403,
+   "type": "text/html",
+   "size": 5790,
+   "server": "cloudflare",
+   "cfRay": true,
+   "challenged": true,
+   "title": "Just a moment...",
+   "head": "Just a moment... Enable JavaScript and cookies to continue"
+  },
+  {
+   "label": "Energex unplanned GeoJSON",
+   "url": "https://www.energex.com.au/static/Energex/energex_po_current_unplanned.geojson",
+   "status": 403,
+   "type": "text/html",
+   "size": 5750,
+   "server": "cloudflare",
+   "cfRay": true,
+   "challenged": true,
+   "title": "Just a moment...",
+   "head": "Just a moment... Enable JavaScript and cookies to continue"
+  },
+  {
+   "label": "ArcGIS layer (current source)",
+   "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=400&f=geojson",
+   "status": 200,
+   "type": "application/json",
+   "size": 126452,
+   "server": null,
+   "cfRay": false,
+   "title": "",
+   "tables": 0,
+   "rowCount": 0,
+   "sampleRows": [],
+   "dataUrls": [],
+   "text": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}},\"features\":[{\"type\":\"Feature\",\"id\":418042,\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[152.877533103754,-27.0013981605329],[152.877254669394,-27.0006470500027],[152.878726110361,-26.9992268640927],[152.879121788255,-26.9990831398233],[152.884874515951,-26.9993522878247],[152.885292394178,-26.9995898077245],[152.886844381718,-27.0021829425656],[152.886309308184,-27.0028402652707],[152.877533103754,-27.0013981605329]]]},\"properties\":{\"OBJECTID\":418042,\"EVENT_ID\":\"INCD-1001949-g\",\"TYPE\":\"PLANNED\",\"STATUS\":\"In Progress\",\"CUSTOMERS_AFFECTED\":8,\"SUBURBS\":\"WAMURAN\",\"STREETS\":\"PATES RD\",\"START\":1797458400000,\"FINISH\":null,\"EST_FIX_TIME\":1797483600000,\"REASON\":\"Planned Maintenance\",\"CRC\":\"B8EDBF92\",\"EXTRACTED\":1797455106096,\"SHAPE__Area\":333792.72265625,\"SHAPE__Length\":2546.3826169223576}},{\"type\":\"Feature\",\"id\":418043,\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[152.755316253828,-27.6149715373328],[152.755114790366,-27.6145963250556],[152.755126891921,-27.6142665345573],[152.755228155007,-27.6140102268578],[152.75535066455,-27.6138649073605],[152.755524563943,-27.613734340444],[152.756073613021,-27.6134834313543],[152.756097934396,-27.6134730355893],[152.757828229834,-27.6127832885371],[152.758295119504,-27.6128078097149],[152.758761178518,-27.6130558584723],[152.758763835354,-27.6138294187682],[152.757126790456,-27.6147128216129],[152.757119548729,-27.6147166564731],[152.756697797862,-27.6149357877008],[152.756595597378,-27.6149761692051],[152.756179795909,-27.6150935691985],[152.756099561023,-27.6151099746652],[152.755824860162,-27.6151455348684],[152.755446983795,-27.6150593072075],[152.755316253828,-27.6149715373328]]]},\"properties\":{\"OBJECTID\":418043,\"EVENT_ID\":\"INCD-1005643-g\",\"TYPE\":\"PLANNED\",\"STATUS\":\"Scheduled\",\"CUSTOMERS_AFFECTED\":107,\"SUBURBS\":\"IPSWICH\",\"STREETS\":\"BRISBANE ST, ELLENBOROUGH ST, NICHOLAS ST, WEST ST\",\"START\":1797769800000,\"FINISH\":null,\"EST_FIX_TIME\":1797784200000,\"REASON\":\"Planned Maintenance\",\"CRC\":\"C68C5BFD\",\"EXTRACTED\":1797342905218,\"SHAPE__Area\":73446.8671875,\"SHAPE__Length\":1100.2224074053654}},{\"type\":\"Feature\",\"id\":418045,\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[152.958756547313,-26.8610042835098],[152.958704915415,-26.8604579224729],[152.959219080739,-26.8597354475316],[152.959251984765,-26.85969446303],[152.959391554559,-26.8595396741603],[152.95969404741,-26.8593792010993],[152.959907537067,-26.8593448513323],[152.960414402486,-26.8595377013384],[152.961204205803,-26.8605936384623],[152.961289451677,-26.8608362018699],[152.961290851515,-26.8608996221553],[152.960938948356,-26.8613391070696],[152.959813104811,-26.8616574277241],[152.959289131843,-26.8615303484631],[152.958756547313,-26.8610042835098]]]},\"properties\":{\"OBJECTID\":418045,\"EVENT_ID\":\"INCD-1000188-g\",\"TYPE\":\"PLANNED\",\"STATUS\":\"Scheduled\",\"CUSTOMERS_AFFECTED\":24,\"SUBURBS\":\"BEERWAH\",\"STREETS\":\"BEERWAH PDE, LAUREL ST, SWAN ST\",\"START\":1797544800000,\"FINISH\":null,\"EST_FIX",
+   "features": 126,
+   "sampleProps": {
+    "OBJECTID": 418042,
+    "EVENT_ID": "INCD-1001949-g",
+    "TYPE": "PLANNED",
+    "STATUS": "In Progress",
+    "CUSTOMERS_AFFECTED": 8,
+    "SUBURBS": "WAMURAN",
+    "STREETS": "PATES RD",
+    "START": 1797458400000,
+    "FINISH": null,
+    "EST_FIX_TIME": 1797483600000,
+    "REASON": "Planned Maintenance",
+    "CRC": "B8EDBF92",
+    "EXTRACTED": 1797455106096,
+    "SHAPE__Area": 333792.72265625,
+    "SHAPE__Length": 2546.3826169223576
+   }
+  }
+ ]
+}
