@@ -57,6 +57,27 @@ async function take(label, path, accept, keep) {
   return row;
 }
 
+/* Round two: the terms, pricing and feeds pages the first round found
+   linked, and whether the site lets other pages frame it. */
+if (process.env.ROUND !== '1') {
+  for (const pth of ['/legal/terms/', '/pricing/', '/feeds/']) await take(pth, pth, null, 20000);
+  out.frame = [];
+  for (const pth of ['/', '/locations/qld/', '/locations/qld/brisbane/', '/embed/', '/map/']) {
+    try {
+      const res = await fetch(BASE + pth, { headers: { 'User-Agent': UA }, redirect: 'follow' });
+      await res.text();
+      const csp = res.headers.get('content-security-policy') || '';
+      const row = { path: pth, status: res.status, xfo: res.headers.get('x-frame-options'), frameAncestors: (csp.match(/frame-ancestors[^;]*/) || [])[0] || null };
+      out.frame.push(row);
+      console.log('frame ' + pth + ': ' + JSON.stringify(row));
+    } catch (e) { console.log('frame ' + pth + ': ' + e.message); }
+    await sleep(1200);
+  }
+  mkdirSync('data', { recursive: true });
+  writeFileSync('data/aot-probe-2.json', JSON.stringify(out, null, 1) + '\n');
+  console.log('wrote data/aot-probe-2.json');
+  process.exit(0);
+}
 const home = await take('home', '/', null, 6000);
 if (home.challenged || home.status !== 200) {
   mkdirSync('data', { recursive: true });
