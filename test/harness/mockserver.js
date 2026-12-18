@@ -342,6 +342,24 @@ const server = http.createServer((req, res) => {
     /* ?news=suncorp: the reported miss. ABC's Suncorp story two days old,
        beside an ordinary story of the same age and a stadium that only
        shares the name. */
+    /* ?news=insurance: the /suncorp view's cases -- inside and outside its
+       48 hours, a peer insurer, a health insurer, a stadium, and news
+       that is not about insurance at all. */
+    if (u.searchParams.get('news') === 'insurance') {
+      const H = 3600e3, now = Date.now();
+      const a = (id, h, title, summary, source, domain) => ({ title, url: 'https://example.test/' + id, domain: domain || 'abc.net.au',
+        source: source || 'ABC News', group: 'national', summary: summary || '', pubMs: now - h * H });
+      return send(200, { build: 'test', feeds: [{ name: 'ABC News', ok: true }, { name: 'AFR', ok: true }], articles: [
+        a('aami', 3, 'AAMI lifts car insurance premiums for Queensland drivers', 'The Suncorp-owned brand says repair costs are up.'),
+        a('qbe', 5, 'QBE profit beats forecasts as catastrophe claims ease', 'The insurer said its Australian arm performed strongly.', 'AFR', 'afr.com'),
+        a('hail', 6, 'Insurance claims climb past 10,000 after Brisbane hail storm', 'Insurers expect more claims as residents assess damage.'),
+        a('medibank', 4, 'Medibank lifts private health insurance premiums', 'The health insurer will raise premiums from April.'),
+        a('stadium', 2, 'Broncos thrash Titans at Suncorp Stadium', 'A big crowd watched the derby.'),
+        a('other', 1, 'Council approves new library for Toowoomba', 'The library opens next year.'),
+        a('suncorp30', 30, "Suncorp accused of 'making a mockery' of people's pain as profit culture exposed", 'A whistleblower says staff were rewarded for denying claims.'),
+        a('suncorp60', 60, 'Suncorp shares fall after profit warning', 'Older than the window.')
+      ] });
+    }
     if (u.searchParams.get('news') === 'suncorp') {
       const H = 3600e3, now = Date.now();
       const a = (id, h, title, summary) => ({ title, url: 'https://www.abc.net.au/news/' + id, domain: 'abc.net.au', source: 'ABC News',

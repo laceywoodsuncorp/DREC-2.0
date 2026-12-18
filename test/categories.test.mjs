@@ -29,7 +29,7 @@ const base = [
   grab(/const SUBCATS=\{[\s\S]*?\n  \};/, 'SUBCATS'),
   grab(/function subsFor\(title,summary\)\{[\s\S]*?\n  \}/, 'subsFor'),
   grab(/const SUMMARY_SAFE=\{[\s\S]*?\n  \};/, 'SUMMARY_SAFE'),
-  grab(/const CAT_LABEL=\{[\s\S]*?\n    health[^\n]*\n/, 'CAT_LABEL'),
+  grab(/const CAT_LABEL=\{[\s\S]*?\};/, 'CAT_LABEL'),
   grab(/function classify\(title,domain,source,summary\)\{[\s\S]*?\n  \}/, 'classify')
 ].join('\n');
 const classify = new Function(base + '; return classify;')();
@@ -46,7 +46,10 @@ const cat = (t, c) => classify(t, 'abc.net.au', 'ABC News').includes(c);
 const sub = (t, s) => subsFor(t).includes(s);
 
 console.log('== the chips, in the order they were asked for ==');
-const order = [...page.matchAll(/data-cat="([^"]+)"/g)].map((m) => m[1]);
+/* The home page's chip row only: the /suncorp view swaps in two chips of
+   its own from the script. */
+const chipRow = (/<div class="filters" id="filters">[\s\S]*?<\/div>/.exec(page) || [''])[0];
+const order = [...chipRow.matchAll(/data-cat="([^"]+)"/g)].map((m) => m[1]);
 const want = ['all', 'insurance', 'fire', 'bushfire', 'flood', 'peril', 'environment', 'ai',
   'politics', 'economy', 'roads', 'crime', 'health', 'sport', 'world'];
 ck('order matches', JSON.stringify(order) === JSON.stringify(want), { got: order, want });

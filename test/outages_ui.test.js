@@ -430,6 +430,54 @@ const check = (n, c, x) => {
     await p.close();
   }
 
+  console.log('\n== the Suncorp news page ==');
+  {
+    /* Asked for 18 Dec: a second page of Suncorp news, same feed format, the
+       last 48 hours, with a second category for general insurance (not
+       health). Served at /suncorp; the harness opens it as ?view=suncorp. */
+    const p = await open('view=suncorp&news=insurance');
+    await p.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    const visible = async (sel) => p.$eval(sel, e => getComputedStyle(e).display !== 'none' && e.offsetParent !== null).catch(() => false);
+    check('only the news feed is shown', await visible('#section-news') && !(await visible('#section-outages')) && !(await visible('#section-rivers')) &&
+      !(await visible('#section-census')) && !(await visible('#section-firemap')) && !(await visible('#section-incidents')));
+    check('headed as Suncorp news', /Suncorp News/.test(await p.$eval('#section-news h2', e => e.innerText)));
+    check('with a way back to the full dashboard', await visible('.section-nav a.view-back') && !(await visible('.section-nav a.view-sun')));
+    const chips = await p.$$eval('#filters .chip', es => es.map(e => [e.dataset.cat, e.innerText.replace(/\s+/g, ' '), e.classList.contains('active')]));
+    check('two categories: Suncorp Group (first, selected) and general insurance', chips.length === 2 && chips[0][0] === 'suncorp' && chips[0][2] && chips[1][0] === 'geninsurance', chips);
+    const titles = async () => p.$$eval('#feed .item h4', es => es.map(e => e.innerText));
+    let t = await titles();
+    check('Suncorp Group shows Suncorp and its brands', t.some(x => /AAMI lifts/.test(x)) && t.some(x => /making a mockery/.test(x)), t);
+    check('from the last 48 hours: a 30-hour-old story is in', t.some(x => /making a mockery/.test(x)));
+    check('a 60-hour-old one is not', !t.some(x => /shares fall/.test(x)), t);
+    check('a stadium named Suncorp is not Suncorp news', !t.some(x => /Suncorp Stadium/.test(x)));
+    check('nor are other insurers', !t.some(x => /QBE/.test(x)));
+    check('the chip counts what it shows', /Suncorp Group\s*\(2\)/.test(chips[0][1]) || /\(2\)/.test(await p.$eval('#filters .chip', e => e.innerText)), chips);
+    await p.click('#filters .chip[data-cat="geninsurance"]');
+    await p.waitForTimeout(300);
+    t = await titles();
+    check('general insurance shows insurers and claims news', t.some(x => /QBE profit/.test(x)) && t.some(x => /hail storm/.test(x)), t);
+    check('Suncorp\'s own insurance stories count as general insurance too', t.some(x => /AAMI lifts/.test(x)));
+    check('health insurance is left out', !t.some(x => /Medibank/.test(x)), t);
+    check('and news that is not about insurance never appears', !t.some(x => /library|Stadium/.test(x)), t);
+    check('the cards are the home page\'s cards', (await p.$$('#feed .item .tags')).length === t.length && (await p.$$('#feed .item .src-pill')).length === t.length);
+    check('without breaking the page', p._errs.length === 0, p._errs);
+    /* The feed caches what it fetched for ten minutes, per site; left in
+       place it would stand in for the next test's scenario. */
+    await p.evaluate(() => localStorage.clear());
+    await p.close();
+  }
+  {
+    /* The home page is unchanged by it. */
+    const p = await open('news=insurance');
+    await p.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
+    check('the home page keeps every section and its 15 chips', (await p.$$('#filters .chip')).length === 15 &&
+      await p.$eval('#section-outages', e => e.offsetParent !== null));
+    check('and links to the Suncorp page', await p.$eval('.section-nav a.view-sun', a => /\/suncorp$/.test(a.href)));
+    await p.evaluate(() => localStorage.clear());
+    await p.close();
+  }
+
   console.log('\n== news about Suncorp reaches the page ==');
   {
     /* Reported: a big ABC story about Suncorp never reached the site. The

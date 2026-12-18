@@ -558,6 +558,14 @@
   footer{max-width:1280px;margin:0 auto;padding:20px 24px 40px;font-size:.76rem;color:#5a6a6a;border-top:1px solid #dcdedb}
   footer strong{color:var(--heritage-green)}
   @media(max-width:640px){header h1{font-size:1.5rem}}
+  /* ---- /suncorp: Suncorp and general-insurance news only ---- */
+  .view-suncorp main>.tile,.view-suncorp .layout>.tile:not(#section-news){display:none}
+  .view-suncorp .layout{grid-template-columns:1fr}
+  .view-suncorp .tile-news{min-height:80vh}
+  .view-suncorp .section-nav a{display:none}
+  .view-suncorp .section-nav a.view-back{display:inline-block}
+  .section-nav a.view-sun{background:var(--primary-yellow);color:var(--heritage-green)}
+  .section-nav a.view-back{display:none}
 </style>
 </head>
 <body>
@@ -578,6 +586,8 @@
   <a href="#section-firemap">🛰️ Fire Map</a>
   <a href="#section-incidents">🚒 Incidents</a>
   <a href="#section-census">🏘️ Town Explorer</a>
+  <a href="/suncorp" class="view-sun">🟨 Suncorp News</a>
+  <a href="/" class="view-back">← Full dashboard</a>
 </div>
 
 <div class="layout">
@@ -884,9 +894,34 @@
   /* The window the feed prefers to show. Not a hard cut-off: if nothing this
      recent is available, older headlines are shown instead (clearly labelled)
      rather than leaving the feed empty -- see presentArticles(). */
-  const MAX_ARTICLE_AGE_HOURS=24;
-  const SUNCORP_MAX_AGE_HOURS=7*24;
+  /* /suncorp (asked for 18 Dec): the same page showing only news about
+     Suncorp Group and general insurance, over 48 hours, in the same feed.
+     Also reachable as ?view=suncorp, which is how the test harness opens it. */
+  const SUNCORP_VIEW=/^\/suncorp\/?$/.test(location.pathname)||new URL(location.href).searchParams.get('view')==='suncorp';
+  const MAX_ARTICLE_AGE_HOURS=SUNCORP_VIEW?48:24;
+  const SUNCORP_MAX_AGE_HOURS=SUNCORP_VIEW?48:7*24;
   const isSuncorp=(a)=>(a.subs||[]).includes('insurance:suncorp');
+  /* General insurance means not health insurance: a story about a health
+     fund or a health insurer is left out of that category. Read across the
+     headline and summary. */
+  const HEALTH_INSURANCE_RE=/\b(health insur\w*|private health|health funds?|health cover|hospital cover|extras cover|medibank|ahm\b|bupa|nib\b|hcf\b|hbf health|gmhba|cbhs|westfund|teachers health|frank health|dental cover)/i;
+  const isGeneralInsurance=(a)=>(a.cats||[]).includes('insurance')&&!HEALTH_INSURANCE_RE.test((a.title||'')+' '+(a.summary||''));
+  /* In the Suncorp view each article is matched by these two categories
+     instead of the home page's; its own tags still show on the card. */
+  const viewCatsOf=(a)=>[isSuncorp(a)?'suncorp':null,isGeneralInsurance(a)?'geninsurance':null].filter(Boolean);
+  if(SUNCORP_VIEW){
+    document.body.classList.add('view-suncorp');
+    document.title='Suncorp News — News Radar';
+    const head=document.querySelector('#section-news .tile-head');
+    if(head){
+      head.querySelector('h2').textContent='🟨 Suncorp News';
+      head.querySelector('.src').innerHTML='News about <b>Suncorp Group</b> (Suncorp, AAMI, GIO, Apia, Shannons, Bingle, Vero) and <b>general insurance</b> '+
+        '(health insurance left out) from the last <b>48 hours</b>, from every outlet the dashboard reads. Venues named after insurers, such as Suncorp Stadium, are not counted.';
+    }
+    const filters=document.getElementById('filters');
+    if(filters)filters.innerHTML='<button class="chip active" data-cat="suncorp">🟨 Suncorp Group</button>'+
+      '<button class="chip" data-cat="geninsurance">🛡️ General insurance</button>';
+  }
   /* GDELT's DOC API rejects overly-long query strings ("Your query was too
      short or too long") -- an earlier 17-domain OR-clause plus a
      sourcecountry filter exceeded that limit. Kept to the highest-traffic AU
@@ -1179,7 +1214,8 @@
   const CAT_LABEL={insurance:'🛡️ Insurance',fire:'🔥 House Fires',bushfire:'🌲 Bushfires',
     flood:'🌊 Floods',peril:'⛈️ Other Natural Perils',environment:'🌱 Environment',ai:'🤖 AI',
     politics:'🏛️ Politics',economy:'💰 Economy',roads:'🚗 Road Accidents',crime:'🚔 Crime',
-    health:'🩺 Health',sport:'🏅 Sport',world:'🌏 World',general:'📰 General'};
+    health:'🩺 Health',sport:'🏅 Sport',world:'🌏 World',general:'📰 General',
+    suncorp:'🟨 Suncorp Group',geninsurance:'🛡️ General insurance'};
 
   /* A second level of filtering for the two categories broad enough to need
      it. Each entry is matched the same way a keyword is, so the same stem
@@ -1266,7 +1302,7 @@
         cacheNote=document.getElementById('cacheNote'),refreshBtn=document.getElementById('newsRefresh'),
         catChips=document.querySelectorAll('#filters .chip');
 
-  let currentCat='all',currentSub='',currentArticles=null;
+  let currentCat=SUNCORP_VIEW?'suncorp':'all',currentSub='',currentArticles=null;
   /* Source filtering runs alongside the category chips. `lastFeeds` is the
      per-outlet status from /api/news, kept so the dropdown can list every
      configured source -- including ones that returned nothing -- rather than
@@ -1567,7 +1603,7 @@
      hand, and a mismatch has repeatedly been mistaken for a code fault -- so
      the page checks and says so rather than silently running against an old
      Worker. */
-  const EXPECTED_WORKER_BUILD='2026-12-17-energex-status';
+  const EXPECTED_WORKER_BUILD='2026-12-18-suncorp-view';
   /* Which of the two is behind, rather than assuming.
   
      Both the page and the Worker carry a build stamp and the page warns when
@@ -1718,6 +1754,7 @@
      category", so a count and the rows under it cannot disagree. */
   function matchesCat(a){
     if(currentCat==='all')return true;
+    if(SUNCORP_VIEW)return viewCatsOf(a).includes(currentCat);
     if(!a.cats.includes(currentCat))return false;
     if(!currentSub)return true;
     return (a.subs||[]).includes(currentCat+':'+currentSub);
@@ -1752,7 +1789,7 @@
       const cat=ch.dataset.cat;
       const base=(cat==='all')?'All':CAT_LABEL[cat];
       if(!currentArticles){ch.innerHTML=base;return;}
-      const n=currentArticles.filter(a=>matchesSource(a)&&(cat==='all'||a.cats.includes(cat))).length;
+      const n=currentArticles.filter(a=>matchesSource(a)&&(cat==='all'||(SUNCORP_VIEW?viewCatsOf(a):a.cats).includes(cat))).length;
       /* Deliberately the category total, not the sub-filtered one: the chip
          says how much is there, the dropdown says how much of it you are
          looking at. */
@@ -1794,8 +1831,10 @@
       }else if(selectedSources){
         const n=selectedSources.size;
         empty.textContent='No articles in this category from the '+n+' selected source'+(n===1?'':'s')+'.';
+      }else if(SUNCORP_VIEW){
+        empty.textContent='No '+(currentCat==='suncorp'?'Suncorp Group':'general-insurance')+' news in the last 48 hours from the outlets the dashboard reads.';
       }else{
-        empty.textContent='No articles in this category for the last 24 hours.';
+        empty.textContent='No articles in this category for the last '+MAX_ARTICLE_AGE_HOURS+' hours.';
       }
     }
     feed.scrollTop=0;
@@ -1813,6 +1852,16 @@
      Returns true if anything was displayed. */
   function presentArticles(pool,context){
     if(!pool||!pool.length)return false;
+    if(SUNCORP_VIEW){
+      const inView=pool.filter(a=>viewCatsOf(a).length&&(Date.now()-a.pubMs)/3600000<=MAX_ARTICLE_AGE_HOURS);
+      currentArticles=inView;
+      const nS=inView.filter(isSuncorp).length;
+      setCacheNote(nS+' Suncorp Group stor'+(nS===1?'y':'ies')+' and '+inView.filter(isGeneralInsurance).length+
+        ' general-insurance stories in the last 48 hours · '+context(inView.length).replace(/^Showing [^·]*·\s*/,''));
+      buildSourcePanel();
+      applyFilters();
+      return true;
+    }
     /* Suncorp Group stories stay for the whole week the server keeps: a
        two-day-old story about Suncorp is still the one a reader here needs,
        and its age is on the card. */

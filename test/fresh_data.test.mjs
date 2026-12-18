@@ -120,6 +120,17 @@ console.log('\n== the Worker starts the capture with either token ==');
   ck('and never shows the secret itself', !crons.includes('scrape-secret-value'));
 }
 
+console.log('\n== /suncorp is the same page ==');
+{
+  let asked = null;
+  const env = { ASSETS: { fetch: async (req) => { asked = new URL(req.url).pathname; return new Response('page', { status: 200 }); } } };
+  for (const path of ['/suncorp', '/suncorp/']) {
+    asked = null;
+    await worker.fetch(new Request('https://x.test' + path), env, ctx);
+    ck(path + ' serves the dashboard page, which reads its own path', asked === '/index_updated_abc_emergency_map.html', asked);
+  }
+}
+
 console.log('\n----------------------------------------');
 console.log('passed: ' + pass + '   failed: ' + fail);
 process.exit(fail ? 1 : 0);

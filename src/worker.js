@@ -483,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-12-17-energex-status';
+const WORKER_BUILD = '2026-12-18-suncorp-view';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -4879,7 +4879,9 @@ export default {
       if (res) return res;
     }
 
-    if (url.pathname === '/') {
+    /* /suncorp is the same page in its Suncorp-news view (the page reads its
+       own path); served from the one file so the two never drift apart. */
+    if (url.pathname === '/' || url.pathname === '/suncorp' || url.pathname === '/suncorp/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/index_updated_abc_emergency_map.html';
       return env.ASSETS.fetch(new Request(assetUrl, request));
