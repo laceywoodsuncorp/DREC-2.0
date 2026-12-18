@@ -24,6 +24,7 @@ sed -e 's#https://unpkg.com/leaflet@[^/]*/dist/#/leaflet-pkg/dist/#g' \
     -e "s#'/api/data/rivers.json'#'/api/data/rivers.json'+location.search#g" \
     -e "s#'/api/data/dams.json'#'/api/data/dams.json'+location.search#g" \
     -e "s#'/data/adri.json'#'/data/adri.json'+location.search#g" \
+    -e "s#const SEARCH_ROUTE='/api/data/news-search.json';#const SEARCH_ROUTE='/api/data/news-search.json'+location.search;#" \
     -e "s#'/api/capture'#'/api/capture'+location.search#g" \
     -e "s#const NEWS_ROUTE='/api/news';#const NEWS_ROUTE='/api/news'+location.search;#" \
     -e "s#'/api/outages/'+st.toLowerCase()#'/api/outages/'+st.toLowerCase()+location.search#g" \

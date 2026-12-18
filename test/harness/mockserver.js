@@ -283,6 +283,21 @@ const server = http.createServer((req, res) => {
   }
   /* Dam levels: a trim of a real capture, times moved to now (the capture
      half an hour ago, each reading as many days old as it was). */
+  /* The scheduled web search's file for /suncorp: ?search=found serves two
+     finds (one a duplicate of a feed item), anything else a 404 -- the
+     state before the search has ever run. */
+  if (u.pathname === '/api/data/news-search.json') {
+    if (u.searchParams.get('search') !== 'found') return send(404, 'not found', 'text/plain');
+    const now = Date.now(), H = 3600e3;
+    return send(200, { capturedAt: now - 20 * 60000, keepHours: 72, articles: [
+      { title: 'Suncorp names new chief executive of its consumer insurance arm', url: 'https://www.theguardian.com/business/suncorp-ceo',
+        domain: 'theguardian.com', source: 'Guardian Australia', summary: 'Suncorp Group announced the appointment on Thursday.', pubMs: now - 8 * H, topic: 'suncorp' },
+      { title: 'AAMI lifts car insurance premiums for Queensland drivers', url: 'https://example.test/aami-again',
+        domain: 'example.test', source: 'Somewhere', summary: 'Duplicate of a feed headline.', pubMs: now - 3 * H, topic: 'suncorp' },
+      { title: 'Youi expands home insurance in regional NSW', url: 'https://www.insurancebusinessmag.com/au/youi',
+        domain: 'insurancebusinessmag.com', source: 'Insurance Business', summary: 'The insurer is adding cover in flood-prone towns.', pubMs: now - 20 * H, topic: 'insurance' }
+    ] });
+  }
   if (u.pathname === '/api/data/dams.json') {
     const sc = u.searchParams.get('dams');
     if (sc === 'off') return send(404, 'not found', 'text/plain');

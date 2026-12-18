@@ -85,6 +85,9 @@ console.log('\n== the page reads it through the Worker ==');
   ck('dam levels too', dams.status === 200);
   const roads = await worker.fetch(new Request('https://x.test/api/data/road-flooding.json'), env, ctx);
   ck('flooded roads are off the page, and not served', roads.status === 404);
+  repo['news-search.json'] = JSON.stringify({ capturedAt: T_REPO, articles: [] });
+  const ns = await worker.fetch(new Request('https://x.test/api/data/news-search.json'), env, ctx);
+  ck('the scheduled news search file too', ns.status === 200 && ns.headers.get('X-Data-From') === 'repository');
   const bad = await worker.fetch(new Request('https://x.test/api/data/secrets.json'), env, ctx);
   ck('anything else is not found', bad.status === 404);
 }

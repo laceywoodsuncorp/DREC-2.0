@@ -561,6 +561,7 @@
   /* ---- /suncorp: Suncorp and general-insurance news only ---- */
   .view-suncorp main>.tile,.view-suncorp .layout>.tile:not(#section-news){display:none}
   .view-suncorp .layout{grid-template-columns:1fr}
+  .item .foot .via-search{font-size:.68rem;font-weight:700;color:#5a4a00;background:#fff4c2;padding:1px 7px;border-radius:999px}
   .view-suncorp .tile-news{min-height:80vh}
   .view-suncorp .section-nav a{display:none}
   .view-suncorp .section-nav a.view-back{display:inline-block}
@@ -1302,7 +1303,7 @@
         cacheNote=document.getElementById('cacheNote'),refreshBtn=document.getElementById('newsRefresh'),
         catChips=document.querySelectorAll('#filters .chip');
 
-  let currentCat=SUNCORP_VIEW?'suncorp':'all',currentSub='',currentArticles=null;
+  let currentCat=SUNCORP_VIEW?'suncorp':'all',currentSub='',currentArticles=null,searchCapturedAt=null;
   /* Source filtering runs alongside the category chips. `lastFeeds` is the
      per-outlet status from /api/news, kept so the dropdown can list every
      configured source -- including ones that returned nothing -- rather than
@@ -1327,7 +1328,7 @@
     }catch(e){}
   }
   selectedSources=readSourcePref();
-  const GROUP_LABEL={national:'National & wire',capital:'Capital city',regional:'Regional & rural',business:'Business',trade:'Trade press',world:'World',other:'Other'};
+  const GROUP_LABEL={national:'National & wire',capital:'Capital city',regional:'Regional & rural',business:'Business',trade:'Trade press',world:'World',search:'Found by web search',other:'Other'};
   function sourceNameOf(a){return a.source||a.domain||'Unknown';}
   function matchesSource(a){
     if(selectedSources===null)return true;
@@ -1369,7 +1370,7 @@
   function buildSourcePanel(){
     if(!sourcePanelList)return;
     const {groups}=sourceInventory();
-    const order=['national','capital','regional','business','trade','world','other'];
+    const order=['national','capital','regional','business','trade','world','search','other'];
     const html=[];
     order.filter(g=>groups[g]&&groups[g].length).forEach(g=>{
       const names=groups[g].map(o=>o.name);
@@ -1599,11 +1600,14 @@
      3) GDELT direct, then public CORS proxies -- last resort for a plain
         static host with no Worker in front of it. */
   const NEWS_ROUTE='/api/news';
+  /* What the scheduled web search found (docs/news-search-job.md), for the
+     /suncorp page only. Served by the Worker from the repository. */
+  const SEARCH_ROUTE='/api/data/news-search.json';
   /* Must match WORKER_BUILD in src/worker.js. The two files are deployed by
      hand, and a mismatch has repeatedly been mistaken for a code fault -- so
      the page checks and says so rather than silently running against an old
      Worker. */
-  const EXPECTED_WORKER_BUILD='2026-12-18-suncorp-view';
+  const EXPECTED_WORKER_BUILD='2026-12-18-news-search';
   /* Which of the two is behind, rather than assuming.
   
      Both the page and the Worker carry a build stamp and the page warns when
@@ -1689,7 +1693,7 @@
       /* `group` must survive here -- it's what the source filter's group
          options key off. Rebuilding the object without it silently put every
          article in "Other" and made every group count zero. */
-      out.push({title:a.title,url:a.url,domain:a.domain||'',source:a.source||'',group:a.group||'other',summary:a.summary||'',pubMs:a.pubMs,cats,subs});
+      out.push({title:a.title,url:a.url,domain:a.domain||'',source:a.source||'',group:a.group||'other',summary:a.summary||'',pubMs:a.pubMs,cats,subs,viaSearch:!!a.viaSearch});
     });
     out.sort((x,y)=>y.pubMs-x.pubMs);
     return out;
@@ -1706,7 +1710,19 @@
     /* Preferred: the Worker's merged RSS feed. */
     try{
       const j=await fetchJsonWithTimeout(NEWS_ROUTE,20000);
-      const articles=buildArticles(j.articles||[],true); // outlets' own feeds
+      let raw=j.articles||[];
+      /* On /suncorp, the scheduled web search's finds join the outlets'
+         feeds. The same classifier decides what each one is, so a search
+         result is held to the same rules as a feed item. A missing or
+         unreadable file only means the search has not run yet. */
+      if(SUNCORP_VIEW){
+        const found=await fetchJsonWithTimeout(SEARCH_ROUTE,15000).catch(()=>null);
+        if(found&&Array.isArray(found.articles)){
+          searchCapturedAt=found.capturedAt||null;
+          raw=raw.concat(found.articles.map(a=>Object.assign({},a,{group:'search',viaSearch:true})));
+        }
+      }
+      const articles=buildArticles(raw,true); // outlets' own feeds, and on /suncorp the web search
       workerBuildSeen=j.build||'(pre-build-stamp)';
       if(j.feeds&&j.feeds.length)lastFeeds=j.feeds; // keep the roster even if no articles came through
       const pending=(j.feeds||[]).filter(f=>f.pending).length;
@@ -1820,7 +1836,8 @@
         '<div class="tags">'+(isSuncorp(a)?'<span class="t sun">Suncorp Group</span>':'')+tagHtml+'</div>'+
         '<h4><a class="headline-link" href="'+safeUrl+'" target="_blank" rel="noopener">'+escapeHtml(a.title)+'</a></h4>'+
         summaryHtml+
-        '<div class="foot"><span class="src-pill">'+escapeHtml(a.source||a.domain||'source')+'</span><span>'+agoText(a.pubMs)+'</span></div></div>';
+        '<div class="foot"><span class="src-pill">'+escapeHtml(a.source||a.domain||'source')+'</span>'+
+        (a.viaSearch?'<span class="via-search" title="Found by the scheduled web search">🔎 web search</span>':'')+'<span>'+agoText(a.pubMs)+'</span></div></div>';
       feed.insertBefore(el,empty);
     });
     shown.textContent=visible.length;total.textContent=currentArticles.length;
@@ -1856,8 +1873,11 @@
       const inView=pool.filter(a=>viewCatsOf(a).length&&(Date.now()-a.pubMs)/3600000<=MAX_ARTICLE_AGE_HOURS);
       currentArticles=inView;
       const nS=inView.filter(isSuncorp).length;
+      const nW=inView.filter(a=>a.viaSearch).length;
       setCacheNote(nS+' Suncorp Group stor'+(nS===1?'y':'ies')+' and '+inView.filter(isGeneralInsurance).length+
-        ' general-insurance stories in the last 48 hours · '+context(inView.length).replace(/^Showing [^·]*·\s*/,''));
+        ' general-insurance stories in the last 48 hours · '+
+        (searchCapturedAt?nW+' found by web search, last searched '+agoText(searchCapturedAt):'web search not run yet')+
+        ' · '+context(inView.length).replace(/^Showing [^·]*·\s*/,''));
       buildSourcePanel();
       applyFilters();
       return true;

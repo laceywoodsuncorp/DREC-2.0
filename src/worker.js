@@ -483,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-12-18-suncorp-view';
+const WORKER_BUILD = '2026-12-18-news-search';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -4266,7 +4266,8 @@ const SNAPSHOT_URL = 'https://assets.local/data/outages.json';
    A capture now reaches the page within minutes, with or without a
    deploy; if GitHub cannot be reached, the deployed copy still answers. */
 /* road-flooding.json is off the page for now (10 December); dams.json took its place. */
-const FRESH_DATA_FILES = ['outages.json', 'rivers.json', 'dams.json'];
+/* news-search.json: the scheduled web search for the /suncorp page (docs/news-search-job.md). */
+const FRESH_DATA_FILES = ['outages.json', 'rivers.json', 'dams.json', 'news-search.json'];
 const FRESH_DATA_RAW_BASE = 'https://raw.githubusercontent.com/' + CAPTURE_DISPATCH.repo + '/' + CAPTURE_DISPATCH.ref + '/data/';
 const FRESH_DATA_MEMO_MS = 60000;
 const freshDataMemo = new WeakMap();

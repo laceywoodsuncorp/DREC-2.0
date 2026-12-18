@@ -468,6 +468,34 @@ const check = (n, c, x) => {
     await p.close();
   }
   {
+    /* With the scheduled web search's finds (docs/news-search-job.md). */
+    const p = await open('view=suncorp&news=insurance&search=found');
+    await p.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    const items = async () => p.$$eval('#feed .item', es => es.map(e => ({ t: e.querySelector('h4').innerText, web: !!e.querySelector('.via-search') })));
+    let it = await items();
+    const ceo = it.find(x => /new chief executive/.test(x.t));
+    check('a Suncorp story the outlets\' feeds missed comes in from the web search', !!ceo, it.map(x => x.t));
+    check('marked as found by web search', ceo && ceo.web);
+    check('a story both found is shown once, as the outlet\'s', it.filter(x => /AAMI lifts/.test(x.t)).length === 1 && !it.find(x => /AAMI lifts/.test(x.t)).web, it);
+    check('the note says how many came from the search, and when it ran', /2 found by web search, last searched 20m ago/.test(await p.$eval('#cacheNote', e => e.innerText)),
+      await p.$eval('#cacheNote', e => e.innerText));
+    await p.click('#filters .chip[data-cat="geninsurance"]');
+    await p.waitForTimeout(300);
+    it = await items();
+    check('search finds go through the same categories: Youi is general insurance', it.some(x => /Youi expands/.test(x.t) && x.web), it.map(x => x.t));
+    await p.evaluate(() => localStorage.clear());
+    await p.close();
+  }
+  {
+    const p = await open('view=suncorp&news=insurance');
+    await p.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
+    check('before the search has ever run, the page says so and still works', /web search not run yet/.test(await p.$eval('#cacheNote', e => e.innerText)) &&
+      (await p.$$('#feed .item')).length === 2);
+    await p.evaluate(() => localStorage.clear());
+    await p.close();
+  }
+  {
     /* The home page is unchanged by it. */
     const p = await open('news=insurance');
     await p.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
