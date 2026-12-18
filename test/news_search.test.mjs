@@ -43,6 +43,9 @@ console.log('\n== a date from the article\'s own address ==');
   const today = checkCandidate(good({ published: '', url: 'https://www.abc.net.au/news/2026-12-18/suncorp-today/1' }), Date.parse('2026-12-17T22:00:00Z'));
   ck('a date of today, before midday, is not put in the future', today.article && today.article.pubMs === Date.parse('2026-12-17T22:00:00Z'), today);
   ck('a real time always wins over the address', checkCandidate(good(), NOW).article.dateOnly === undefined);
+  const day = checkCandidate(good({ published: '2026-12-16', url: 'https://www.businessinsurance.com/suncorp-faces-probe/' }), NOW);
+  ck('a published date with no time: a date only, midday AEST', day.article && day.article.dateOnly === true && day.article.pubMs === Date.parse('2026-12-16T02:00:00Z'), day);
+  ck('a published date that is not a real day is rejected', /not a real date/.test(checkCandidate(good({ published: '2026-02-30' }), NOW).reject));
   ck('an old date in the address is still too old', /older than/.test(checkCandidate(good({ published: '', url: 'https://www.abc.net.au/news/2026-12-10/x/1' }), NOW).reject));
 }
 

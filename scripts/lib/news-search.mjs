@@ -62,9 +62,18 @@ export function checkCandidate(c, now) {
   if (NOT_A_SOURCE.test(host)) return { reject: 'a search or social page, not an article: ' + host };
   const title = clean(c.title, 300);
   if (title.length < 8) return { reject: 'no headline' };
-  let pubMs = typeof c.published === 'number' ? c.published : Date.parse(String(c.published || ''));
+  const pubStr = String(c.published || '').trim();
+  let pubMs = typeof c.published === 'number' ? c.published : Date.parse(pubStr);
   let dateOnly = false;
-  if (!Number.isFinite(pubMs)) {
+  /* A date with no time ("2026-12-16", as search results often give it):
+     a date only, midday Australian Eastern time, as for a date in the URL. */
+  const dayOnly = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(pubStr);
+  if (dayOnly) {
+    pubMs = dateFromUrl('/' + pubStr + '/');
+    if (pubMs === null) return { reject: 'not a real date: ' + pubStr };
+    dateOnly = true;
+    if (pubMs > now) pubMs = now;
+  } else if (!Number.isFinite(pubMs)) {
     /* No time found: the date in the article's own address, if it has one. */
     pubMs = dateFromUrl(c.url);
     if (pubMs === null) return { reject: 'no publication time, and none in its address' };

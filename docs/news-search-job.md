@@ -13,16 +13,18 @@ the Worker serves to the page straight from the repository
 
 1. `git pull` on `claude/news-feed-loading-yx55qa` (the session's checkout).
 
-2. Search the web (the WebSearch tool, standard mode) for news from the
-   **last 48 hours**:
-   - **Suncorp Group:** `Suncorp`, `Suncorp Group news`, `AAMI insurance`,
-     `GIO insurance`, `Apia insurance`, `Shannons insurance`,
-     `Vero insurance`, `Bingle insurance`.
-   - **General insurance (Australia):** `Australian insurance news`,
-     `insurance claims Australia`, `home insurance premiums Australia`,
-     `car insurance Australia`, `IAG insurance`, `QBE Australia`,
-     `Allianz Australia insurance`, `Youi insurance`,
-     `Insurance Council of Australia`, `insurance catastrophe declared Australia`.
+2. Search the web with the WebSearch tool in **extended** mode. Standard
+   mode returns mostly older, undated pages (the first two runs on 18 Dec
+   found nothing from the last 48 hours with it); extended mode returns
+   recent stories with their dates. Run these five searches, in one turn:
+   - `Suncorp news last 48 hours`
+   - `AAMI GIO Apia Shannons Vero Bingle insurance news this week`
+   - `Australian general insurance news last 48 hours`
+   - `IAG QBE Allianz Youi insurance Australia news this week`
+   - `Insurance Council of Australia catastrophe claims news this week`
+
+   Add one standard-mode search only to check a story's date when the
+   extended results did not give one.
 
 3. Keep only **news articles** (an outlet's own story, or a company's own
    media release), published in the last 48 hours. Leave out:
@@ -35,7 +37,9 @@ the Worker serves to the page straight from the repository
 
 4. For each article, give its **publication time** if you found it — in the
    search result, or by opening the article where the session's network
-   allows. If you did not find it, leave `published` empty: the merge
+   allows. When the search result gives a date but no time ("reported
+   Dec 16"), write the date alone as `2026-12-16`: the merge script marks it
+   as a date only. If you found no date at all, leave `published` empty: the merge
    script then takes the date from the article's own address where the
    outlet put one there (ABC, SMH/The Age/AFR/Brisbane Times, The Guardian
    and others), marks it as a date only, and otherwise leaves the article
@@ -47,7 +51,7 @@ the Worker serves to the page straight from the repository
    [{ "title": "Headline as published",
       "url": "https://the-article-url",
       "source": "Outlet name",
-      "published": "2026-12-18T09:15:00+10:00 (or empty if not found)",
+      "published": "2026-12-18T09:15:00+10:00, or 2026-12-18, or empty",
       "summary": "One factual sentence that names the company or insurer.",
       "topic": "suncorp" }]
    ```
