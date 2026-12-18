@@ -483,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-12-18-news-search';
+const WORKER_BUILD = '2026-12-18-suncorp-route';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -4883,9 +4883,20 @@ export default {
     /* /suncorp is the same page in its Suncorp-news view (the page reads its
        own path); served from the one file so the two never drift apart. */
     if (url.pathname === '/' || url.pathname === '/suncorp' || url.pathname === '/suncorp/') {
+      /* Asked for without ".html": Cloudflare's asset server answers
+         "/x.html" with a 307 to "/x" (html_handling auto-trailing-slash),
+         and passing that redirect on sent /suncorp back to the full
+         dashboard -- the "button does nothing" of 18 Dec. Any redirect
+         that still comes back is followed here, so the browser keeps the
+         address it asked for. */
       const assetUrl = new URL(request.url);
-      assetUrl.pathname = '/index_updated_abc_emergency_map.html';
-      return env.ASSETS.fetch(new Request(assetUrl, request));
+      assetUrl.pathname = '/index_updated_abc_emergency_map';
+      let res = await env.ASSETS.fetch(new Request(assetUrl, { method: request.method, headers: request.headers }));
+      for (let hop = 0; hop < 2 && res.status >= 300 && res.status < 400 && res.headers.get('Location'); hop++) {
+        const next = new URL(res.headers.get('Location'), assetUrl);
+        res = await env.ASSETS.fetch(new Request(next, { method: request.method, headers: request.headers }));
+      }
+      return res;
     }
 
     return env.ASSETS.fetch(request);

@@ -125,13 +125,28 @@ console.log('\n== the Worker starts the capture with either token ==');
 
 console.log('\n== /suncorp is the same page ==');
 {
-  let asked = null;
-  const env = { ASSETS: { fetch: async (req) => { asked = new URL(req.url).pathname; return new Response('page', { status: 200 }); } } };
-  for (const path of ['/suncorp', '/suncorp/']) {
-    asked = null;
-    await worker.fetch(new Request('https://x.test' + path), env, ctx);
-    ck(path + ' serves the dashboard page, which reads its own path', asked === '/index_updated_abc_emergency_map.html', asked);
+  /* Like Cloudflare's asset server (html_handling auto-trailing-slash):
+     "/x" serves x.html, and "/x.html" answers 307 -> "/x". */
+  let asked = [];
+  const PAGE = '/index_updated_abc_emergency_map';
+  const env = { ASSETS: { fetch: async (req) => {
+    const p = new URL(req.url).pathname; asked.push(p);
+    if (p === PAGE + '.html') return new Response(null, { status: 307, headers: { Location: PAGE } });
+    if (p === PAGE) return new Response('page', { status: 200 });
+    return new Response('not found', { status: 404 });
+  } } };
+  for (const path of ['/suncorp', '/suncorp/', '/']) {
+    asked = [];
+    const res = await worker.fetch(new Request('https://x.test' + path), env, ctx);
+    ck(path + ' serves the dashboard page itself, no redirect (the page reads its own path)',
+      res.status === 200 && (await res.text()) === 'page' && asked[0] === PAGE, { status: res.status, asked });
   }
+  /* Had the asset server redirected anyway, the Worker follows it rather than
+     sending the browser away from /suncorp. */
+  const redirecting = { ASSETS: { fetch: async (req) => new URL(req.url).pathname === '/elsewhere'
+    ? new Response('page', { status: 200 }) : new Response(null, { status: 308, headers: { Location: '/elsewhere' } }) } };
+  const r2 = await worker.fetch(new Request('https://x.test/suncorp'), redirecting, ctx);
+  ck('a redirect from the asset server is followed, not passed to the browser', r2.status === 200, r2.status);
 }
 
 console.log('\n----------------------------------------');
