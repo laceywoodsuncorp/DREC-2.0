@@ -477,8 +477,10 @@ const check = (n, c, x) => {
     const ceo = it.find(x => /new chief executive/.test(x.t));
     check('a Suncorp story the outlets\' feeds missed comes in from the web search', !!ceo, it.map(x => x.t));
     check('marked as found by web search', ceo && ceo.web);
+    const gio = await p.$$eval('#feed .item', es => { const e = es.find(x => /GIO customers wait/.test(x.innerText)); return e && e.querySelector('.foot span:last-child') && e.querySelector('.foot span:last-child').innerText; });
+    check('one dated only by its address shows its date, not an hour', /^\d{1,2} [A-Z][a-z]{2}$/.test(gio || ''), gio);
     check('a story both found is shown once, as the outlet\'s', it.filter(x => /AAMI lifts/.test(x.t)).length === 1 && !it.find(x => /AAMI lifts/.test(x.t)).web, it);
-    check('the note says how many came from the search, and when it ran', /2 found by web search, last searched 20m ago/.test(await p.$eval('#cacheNote', e => e.innerText)),
+    check('the note says how many came from the search, and when it ran', /3 found by web search, last searched 20m ago/.test(await p.$eval('#cacheNote', e => e.innerText)),
       await p.$eval('#cacheNote', e => e.innerText));
     await p.click('#filters .chip[data-cat="geninsurance"]');
     await p.waitForTimeout(300);

@@ -1,6 +1,6 @@
 /* Web-search results for the /suncorp page: checked, merged, kept small.
 
-   A scheduled Claude session searches the web every two hours for news
+   A scheduled Claude session searches the web every four hours for news
    about Suncorp Group and Australian general insurance (asked for on 18
    December: "do a full web search for Suncorp news and add those"; see
    docs/news-search-job.md). It writes what it found as a list of
@@ -17,6 +17,33 @@
    and the same story is kept once (by URL, then by headline). */
 
 export const KEEP_HOURS = 72;
+
+/* The date an outlet wrote into the article's own address, when the
+   search session could not find a publication time (its first run, 18
+   Dec, could not open articles at all). Day precision only: the article is
+   marked dateOnly, and the page shows its date, not "3 hours ago". Taken
+   as midday Australian Eastern time that day, so a story is neither pushed
+   out of nor kept in the 48-hour window by more than half a day.
+     ABC        /news/2026-12-18/...
+     many       /2026/12/18/...
+     Guardian   /2026/dec/18/...
+     Nine/Fairfax mastheads (SMH, The Age, AFR, Brisbane Times) ...-20261218-p5abcd.html */
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+export function dateFromUrl(url) {
+  const s = String(url || '');
+  let m;
+  let y, mo, d;
+  if ((m = /\/(20\d\d)-(\d\d)-(\d\d)(?:\/|$)/.exec(s))) [y, mo, d] = [m[1], m[2], m[3]];
+  else if ((m = /\/(20\d\d)\/(\d\d)\/(\d\d)(?:\/|$)/.exec(s))) [y, mo, d] = [m[1], m[2], m[3]];
+  else if ((m = /\/(20\d\d)\/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\/(\d\d)(?:\/|$)/i.exec(s))) [y, mo, d] = [m[1], MONTHS[m[2].toLowerCase()], m[3]];
+  else if ((m = /-(20\d\d)(\d\d)(\d\d)-p5[a-z0-9]+(?:\.html)?/i.exec(s))) [y, mo, d] = [m[1], m[2], m[3]];
+  else return null;
+  const yy = Number(y), mm = Number(mo), dd = Number(d);
+  const ms = Date.UTC(yy, mm - 1, dd, 2, 0, 0);   // 12:00 AEST
+  const check = new Date(ms);
+  if (check.getUTCFullYear() !== yy || check.getUTCMonth() !== mm - 1 || check.getUTCDate() !== dd) return null;
+  return ms;
+}
 export const MAX_ARTICLES = 300;
 /* Not articles: search engines, news aggregators and social posts link to
    stories rather than being them. */
@@ -35,13 +62,21 @@ export function checkCandidate(c, now) {
   if (NOT_A_SOURCE.test(host)) return { reject: 'a search or social page, not an article: ' + host };
   const title = clean(c.title, 300);
   if (title.length < 8) return { reject: 'no headline' };
-  const pubMs = typeof c.published === 'number' ? c.published : Date.parse(String(c.published || ''));
-  if (!Number.isFinite(pubMs)) return { reject: 'no publication time' };
+  let pubMs = typeof c.published === 'number' ? c.published : Date.parse(String(c.published || ''));
+  let dateOnly = false;
+  if (!Number.isFinite(pubMs)) {
+    /* No time found: the date in the article's own address, if it has one. */
+    pubMs = dateFromUrl(c.url);
+    if (pubMs === null) return { reject: 'no publication time, and none in its address' };
+    dateOnly = true;
+    /* Midday today has not happened yet: it was published today, so now. */
+    if (pubMs > now) pubMs = now;
+  }
   if (pubMs > now + 3600e3) return { reject: 'published in the future' };
   if (now - pubMs > KEEP_HOURS * 3600e3) return { reject: 'older than ' + KEEP_HOURS + ' hours' };
   u.hash = '';
   return { article: { title, url: u.toString(), domain: host, source: clean(c.source, 80) || host,
-    summary: clean(c.summary, 300), pubMs, topic: c.topic === 'suncorp' ? 'suncorp' : 'insurance', foundAt: now } };
+    summary: clean(c.summary, 300), pubMs, ...(dateOnly ? { dateOnly: true } : {}), topic: c.topic === 'suncorp' ? 'suncorp' : 'insurance', foundAt: now } };
 }
 
 /* Existing file + this run's candidates -> the new file. */

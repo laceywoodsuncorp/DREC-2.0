@@ -4,7 +4,7 @@ Asked for on 18 December 2026: instead of relying only on a fixed list of
 outlets, search the web for Suncorp news and add what is found to the
 `/suncorp` page, with a second category for general insurance (not health).
 
-A dedicated Claude Code session, woken by a scheduled task every two hours,
+A dedicated Claude Code session, woken by a scheduled task every four hours,
 follows the steps below. Its results go into `data/news-search.json`, which
 the Worker serves to the page straight from the repository
 (`/api/data/news-search.json`), so no deploy is needed.
@@ -33,9 +33,13 @@ the Worker serves to the page straight from the repository
    - anything behind a bot check or paywall that cannot be read as a normal
      visitor. Never try to get around either.
 
-4. For each article, find its **publication time**. If the search result
-   does not show it, open the article and read it there. If it still cannot
-   be found, **leave the article out**. Never guess a date.
+4. For each article, give its **publication time** if you found it — in the
+   search result, or by opening the article where the session's network
+   allows. If you did not find it, leave `published` empty: the merge
+   script then takes the date from the article's own address where the
+   outlet put one there (ABC, SMH/The Age/AFR/Brisbane Times, The Guardian
+   and others), marks it as a date only, and otherwise leaves the article
+   out. Never guess or invent a date.
 
 5. Write the results to a JSON file in the session's scratchpad, as an array:
 
@@ -43,7 +47,7 @@ the Worker serves to the page straight from the repository
    [{ "title": "Headline as published",
       "url": "https://the-article-url",
       "source": "Outlet name",
-      "published": "2026-12-18T09:15:00+10:00",
+      "published": "2026-12-18T09:15:00+10:00 (or empty if not found)",
       "summary": "One factual sentence that names the company or insurer.",
       "topic": "suncorp" }]
    ```

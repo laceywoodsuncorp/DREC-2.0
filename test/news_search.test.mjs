@@ -1,7 +1,7 @@
 /* The scheduled web search's results are checked before the page sees them.
 
    Run: node test/news_search.test.mjs */
-import { checkCandidate, mergeSearchResults, KEEP_HOURS } from '../scripts/lib/news-search.mjs';
+import { checkCandidate, mergeSearchResults, dateFromUrl, KEEP_HOURS } from '../scripts/lib/news-search.mjs';
 
 let pass = 0, fail = 0;
 const ck = (n, c, x) => {
@@ -19,13 +19,31 @@ console.log('== a candidate is checked ==');
   ck('a good one becomes an article', r.article && r.article.domain === 'abc.net.au' && r.article.pubMs === NOW - 3 * 3600e3, r);
   ck('its URL loses the fragment', r.article.url === 'https://www.abc.net.au/news/2026-12-18/suncorp-premiums/1');
   ck('and keeps its topic', r.article.topic === 'suncorp' && checkCandidate(good({ topic: 'x' }), NOW).article.topic === 'insurance');
-  ck('no publication time: rejected, never guessed', /no publication time/.test(checkCandidate(good({ published: 'recently' }), NOW).reject));
+  ck('no publication time and none in its address: rejected, never guessed',
+    /no publication time, and none in its address/.test(checkCandidate(good({ published: 'recently', url: 'https://www.news.com.au/finance/suncorp-story/news-story/abc123' }), NOW).reject));
   ck('in the future: rejected', /future/.test(checkCandidate(good({ published: iso(-5) }), NOW).reject));
   ck('older than the window: rejected', /older than/.test(checkCandidate(good({ published: iso(KEEP_HOURS + 1) }), NOW).reject));
   ck('a search page is not an article', /search or social/.test(checkCandidate(good({ url: 'https://news.google.com/articles/abc' }), NOW).reject));
   ck('nor a social post', /search or social/.test(checkCandidate(good({ url: 'https://www.linkedin.com/posts/x' }), NOW).reject));
   ck('a non-web link is rejected', /not a web URL/.test(checkCandidate(good({ url: 'javascript:alert(1)' }), NOW).reject));
   ck('no headline is rejected', /no headline/.test(checkCandidate(good({ title: '' }), NOW).reject));
+}
+
+console.log('\n== a date from the article\'s own address ==');
+{
+  const at = (u) => { const ms = dateFromUrl(u); return ms ? new Date(ms).toISOString() : null; };
+  ck('ABC: /news/2026-12-17/', at('https://www.abc.net.au/news/2026-12-17/suncorp-claims/105') === '2026-12-17T02:00:00.000Z');
+  ck('Guardian: /2026/dec/17/', at('https://www.theguardian.com/australia-news/2026/dec/17/suncorp-x') === '2026-12-17T02:00:00.000Z');
+  ck('/2026/12/17/', at('https://www.insurancenews.com.au/2026/12/17/story') === '2026-12-17T02:00:00.000Z');
+  ck('Nine mastheads: -20261217-p5abcd.html', at('https://www.smh.com.au/business/companies/suncorp-x-20261217-p5qrst.html') === '2026-12-17T02:00:00.000Z');
+  ck('an impossible date is no date', dateFromUrl('https://x.com.au/2026-02-31/a') === null);
+  ck('no date in the address is no date', dateFromUrl('https://www.news.com.au/finance/news-story/abc') === null);
+  const r = checkCandidate(good({ published: '', url: 'https://www.abc.net.au/news/2026-12-17/suncorp-claims/105' }), NOW);
+  ck('used when no time was found, and marked as a date only', r.article && r.article.dateOnly === true && r.article.pubMs === Date.parse('2026-12-17T02:00:00Z'), r);
+  const today = checkCandidate(good({ published: '', url: 'https://www.abc.net.au/news/2026-12-18/suncorp-today/1' }), Date.parse('2026-12-17T22:00:00Z'));
+  ck('a date of today, before midday, is not put in the future', today.article && today.article.pubMs === Date.parse('2026-12-17T22:00:00Z'), today);
+  ck('a real time always wins over the address', checkCandidate(good(), NOW).article.dateOnly === undefined);
+  ck('an old date in the address is still too old', /older than/.test(checkCandidate(good({ published: '', url: 'https://www.abc.net.au/news/2026-12-10/x/1' }), NOW).reject));
 }
 
 console.log('\n== runs are merged ==');

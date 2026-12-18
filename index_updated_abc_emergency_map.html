@@ -1693,7 +1693,7 @@
       /* `group` must survive here -- it's what the source filter's group
          options key off. Rebuilding the object without it silently put every
          article in "Other" and made every group count zero. */
-      out.push({title:a.title,url:a.url,domain:a.domain||'',source:a.source||'',group:a.group||'other',summary:a.summary||'',pubMs:a.pubMs,cats,subs,viaSearch:!!a.viaSearch});
+      out.push({title:a.title,url:a.url,domain:a.domain||'',source:a.source||'',group:a.group||'other',summary:a.summary||'',pubMs:a.pubMs,cats,subs,viaSearch:!!a.viaSearch,dateOnly:!!a.dateOnly});
     });
     out.sort((x,y)=>y.pubMs-x.pubMs);
     return out;
@@ -1837,7 +1837,11 @@
         '<h4><a class="headline-link" href="'+safeUrl+'" target="_blank" rel="noopener">'+escapeHtml(a.title)+'</a></h4>'+
         summaryHtml+
         '<div class="foot"><span class="src-pill">'+escapeHtml(a.source||a.domain||'source')+'</span>'+
-        (a.viaSearch?'<span class="via-search" title="Found by the scheduled web search">🔎 web search</span>':'')+'<span>'+agoText(a.pubMs)+'</span></div></div>';
+        (a.viaSearch?'<span class="via-search" title="Found by the scheduled web search">🔎 web search</span>':'')+
+        /* A search find dated only by the day in its address shows that
+           day, not an hour it does not know. */
+        '<span'+(a.dateOnly?' title="Date from the article’s address; time not known"':'')+'>'+
+        (a.dateOnly?new Date(a.pubMs).toLocaleDateString('en-AU',{day:'numeric',month:'short',timeZone:'Australia/Brisbane'}):agoText(a.pubMs))+'</span></div></div>';
       feed.insertBefore(el,empty);
     });
     shown.textContent=visible.length;total.textContent=currentArticles.length;

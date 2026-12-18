@@ -294,6 +294,8 @@ const server = http.createServer((req, res) => {
         domain: 'theguardian.com', source: 'Guardian Australia', summary: 'Suncorp Group announced the appointment on Thursday.', pubMs: now - 8 * H, topic: 'suncorp' },
       { title: 'AAMI lifts car insurance premiums for Queensland drivers', url: 'https://example.test/aami-again',
         domain: 'example.test', source: 'Somewhere', summary: 'Duplicate of a feed headline.', pubMs: now - 3 * H, topic: 'suncorp' },
+      { title: 'GIO customers wait months for flood repairs, ombudsman says', url: 'https://www.abc.net.au/news/2026-12-17/gio-flood-repairs/105',
+        domain: 'abc.net.au', source: 'ABC News', summary: 'GIO, a Suncorp brand, faces complaints over repair delays.', pubMs: now - 20 * H, dateOnly: true, topic: 'suncorp' },
       { title: 'Youi expands home insurance in regional NSW', url: 'https://www.insurancebusinessmag.com/au/youi',
         domain: 'insurancebusinessmag.com', source: 'Insurance Business', summary: 'The insurer is adding cover in flood-prone towns.', pubMs: now - 20 * H, topic: 'insurance' }
     ] });
