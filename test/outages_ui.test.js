@@ -508,6 +508,61 @@ const check = (n, c, x) => {
     await p.close();
   }
 
+  console.log('\n== the tab counts new stories ==');
+  {
+    /* Asked for 18 Dec: the browser tab shows a number for new articles.
+       Stories that arrive while the tab is not being looked at are counted
+       in its title; coming back clears it; new ones are marked NEW. The feed
+       is served by a route here so its contents can change between loads. */
+    const H = 3600e3;
+    const story = (id, h, title) => ({ title, url: 'https://example.test/tab-' + id, domain: 'abc.net.au', source: 'ABC News', group: 'national',
+      summary: 'Suncorp Group said so on Thursday.', pubMs: Date.now() - h * H });
+    let articles = [story('a', 2, 'Suncorp names new claims chief'), story('b', 3, 'AAMI changes car insurance excess')];
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.route('**/api/news*', r => r.fulfill({ contentType: 'application/json',
+      body: JSON.stringify({ build: 'test', feeds: [{ name: 'ABC News', ok: true }], articles }) }));
+    await p.goto('http://localhost:' + (process.env.MOCK_PORT || 8845) + '/index.html?view=suncorp', { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
+    await p.waitForTimeout(400);
+    const title = () => p.title();
+    check('first visit: no number, and nothing marked new', /^Suncorp News/.test(await title()) && (await p.$$('#feed .new-pill')).length === 0, await title());
+
+    /* Away from the tab: two stories come in. */
+    await p.evaluate(() => { document.hasFocus = () => false; });
+    articles = articles.concat([story('c', 0.2, 'Suncorp lifts home insurance premiums'), story('d', 0.1, 'GIO opens storm claims hub')]);
+    await p.evaluate(() => document.getElementById('newsRefresh').click());
+    await p.waitForTimeout(1200);
+    check('two stories arriving while away: the tab says (2)', /^\(2\) Suncorp News/.test(await title()), await title());
+    const marked = await p.$$eval('#feed .item.is-new h4', es => es.map(e => e.innerText));
+    check('and they are marked NEW on their cards', marked.length === 2 && marked.every(t => /premiums|storm claims/.test(t)), marked);
+
+    /* Back on the tab. */
+    await p.evaluate(() => { document.hasFocus = () => true; window.dispatchEvent(new Event('focus')); });
+    await p.waitForTimeout(200);
+    check('coming back clears the number', /^Suncorp News/.test(await title()), await title());
+    check('the NEW marks stay for this visit', (await p.$$('#feed .new-pill')).length === 2);
+    check('without breaking the page', errs.length === 0, errs);
+    /* The feed's own ten-minute cache would stand in for the next visit's
+       fetch; the list of stories seen is what is being tested, so it stays. */
+    await p.evaluate(() => localStorage.removeItem('newsradar_news_cache_v6'));
+    await p.close();
+
+    /* Next visit, one more story since: marked NEW on arrival; the tab only
+       counts what comes in while away, and you are looking. */
+    articles = articles.concat([story('e', 0.05, 'Vero launches cyber cover for small business')]);
+    const q = await ctx.newPage();
+    await q.route('**/api/news*', r => r.fulfill({ contentType: 'application/json',
+      body: JSON.stringify({ build: 'test', feeds: [{ name: 'ABC News', ok: true }], articles }) }));
+    await q.goto('http://localhost:' + (process.env.MOCK_PORT || 8845) + '/index.html?view=suncorp&fresh=1', { waitUntil: 'domcontentloaded' });
+    await q.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
+    await q.waitForTimeout(400);
+    const nm = await q.$$eval('#feed .item.is-new h4', es => es.map(e => e.innerText));
+    check('next visit: only the story since the last visit is marked NEW', nm.length === 1 && /Vero/.test(nm[0]), nm);
+    await q.evaluate(() => localStorage.clear());
+    await q.close();
+  }
+
   console.log('\n== news about Suncorp reaches the page ==');
   {
     /* Reported: a big ABC story about Suncorp never reached the site. The

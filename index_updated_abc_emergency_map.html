@@ -561,6 +561,7 @@
   /* ---- /suncorp: Suncorp and general-insurance news only ---- */
   .view-suncorp main>.tile,.view-suncorp .layout>.tile:not(#section-news){display:none}
   .view-suncorp .layout{grid-template-columns:1fr}
+  .item .foot .new-pill{font-size:.66rem;font-weight:800;letter-spacing:.04em;color:var(--true-white);background:var(--heritage-green);padding:1px 7px;border-radius:999px}
   .item .foot .via-search{font-size:.68rem;font-weight:700;color:#5a4a00;background:#fff4c2;padding:1px 7px;border-radius:999px}
   .view-suncorp .tile-news{min-height:80vh}
   .view-suncorp .section-nav a{display:none}
@@ -1813,15 +1814,66 @@
     });
   }
 
+  /* ---- New-story count in the browser tab (asked for 18 Dec) ----
+     Stories that come in while you are away from the tab -- another tab,
+     or another window -- are counted in its title, "(3) Suncorp News", and
+     the count clears when you come back. Stories new since your last visit,
+     or that arrive while you are looking, are marked NEW on their cards for
+     the rest of the visit. Each page keeps its own list of stories already
+     seen (this browser only), so the home page counts everything it shows
+     from the selected sources and /suncorp counts only its own stories. */
+  const SEEN_KEY='newsRadarSeen:'+(SUNCORP_VIEW?'suncorp':'home');
+  const SEEN_MAX=2000;
+  const storyKey=(a)=>a.url||normTitleKey(a.title);
+  function normTitleKey(t){return 't:'+String(t||'').toLowerCase().replace(/[^\w\s]/g,'').replace(/\s+/g,' ').trim();}
+  let seenStories=(()=>{try{const r=JSON.parse(localStorage.getItem(SEEN_KEY)||'null');return r&&Array.isArray(r.keys)?r.keys:null;}catch(e){return null;}})();
+  const seenSet=new Set(seenStories||[]);
+  const firstVisit=seenStories===null;
+  const newThisVisit=new Set(),unreadWhileAway=new Set();
+  const isAway=()=>document.visibilityState!=='visible'||!document.hasFocus();
+  function saveSeen(){
+    if(seenStories.length>SEEN_MAX){seenStories=seenStories.slice(-SEEN_MAX);seenSet.clear();seenStories.forEach(k=>seenSet.add(k));}
+    try{localStorage.setItem(SEEN_KEY,JSON.stringify({keys:seenStories,at:Date.now()}));}catch(e){}
+  }
+  function markSeen(k){if(!seenSet.has(k)){seenSet.add(k);seenStories.push(k);}}
+  function showTabCount(){
+    const base=document.title.replace(/^\(\d+\)\s*/,'');
+    document.title=unreadWhileAway.size?'('+unreadWhileAway.size+') '+base:base;
+  }
+  function noteNewStories(list){
+    const counted=list.filter(matchesSource);
+    if(seenStories===null)seenStories=[];
+    const away=isAway();let changed=false;
+    counted.forEach(a=>{
+      const k=storyKey(a);
+      if(seenSet.has(k)||unreadWhileAway.has(k))return;
+      /* First visit in this browser: what loads while you look is the
+         starting point, not news -- only what arrives while away counts. */
+      if(firstVisit&&!away){markSeen(k);changed=true;return;}
+      newThisVisit.add(k);
+      if(away)unreadWhileAway.add(k);else{markSeen(k);changed=true;}
+    });
+    if(changed)saveSeen();
+    showTabCount();
+  }
+  function backOnTab(){
+    if(isAway()||!unreadWhileAway.size)return;
+    unreadWhileAway.forEach(markSeen);unreadWhileAway.clear();saveSeen();showTabCount();
+  }
+  document.addEventListener('visibilitychange',backOnTab);
+  window.addEventListener('focus',backOnTab);
+
   function applyFilters(){
     if(!currentArticles)return;
+    noteNewStories(currentArticles);
     renderSubFilter();
     const loadingEl=document.getElementById('newsLoading');
     if(loadingEl)loadingEl.style.display='none';
     const visible=currentArticles.filter(a=>matchesSource(a)&&matchesCat(a));
     feed.querySelectorAll('.item').forEach(el=>el.remove());
     visible.forEach(a=>{
-      const el=document.createElement('div');el.className='item'+(isSuncorp(a)?' suncorp':'');el.dataset.cat=a.cats.join(' ');
+      const isNew=newThisVisit.has(storyKey(a));
+      const el=document.createElement('div');el.className='item'+(isSuncorp(a)?' suncorp':'')+(isNew?' is-new':'');el.dataset.cat=a.cats.join(' ');
       /* Articles that match none of CAT_KEYWORDS fall back to a "General"
          display tag -- they used to default to "World", which visually
          inflated the World tag on cards that had nothing to do with it and
@@ -1836,7 +1888,7 @@
         '<div class="tags">'+(isSuncorp(a)?'<span class="t sun">Suncorp Group</span>':'')+tagHtml+'</div>'+
         '<h4><a class="headline-link" href="'+safeUrl+'" target="_blank" rel="noopener">'+escapeHtml(a.title)+'</a></h4>'+
         summaryHtml+
-        '<div class="foot"><span class="src-pill">'+escapeHtml(a.source||a.domain||'source')+'</span>'+
+        '<div class="foot">'+(isNew?'<span class="new-pill" title="New since you last looked">NEW</span>':'')+'<span class="src-pill">'+escapeHtml(a.source||a.domain||'source')+'</span>'+
         (a.viaSearch?'<span class="via-search" title="Found by the scheduled web search">🔎 web search</span>':'')+
         /* A search find dated only by the day in its address shows that
            day, not an hour it does not know. */
