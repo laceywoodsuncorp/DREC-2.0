@@ -1,0 +1,58 @@
+{
+ "at": "2026-12-18T00:57:02.827Z",
+ "queries": [
+  {
+   "label": "suncorp brands",
+   "q": "(suncorp OR aami OR \"gio insurance\" OR \"apia insurance\" OR shannons OR \"bingle insurance\" OR \"vero insurance\")",
+   "status": 429,
+   "head": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newslet"
+  },
+  {
+   "label": "suncorp only",
+   "q": "suncorp",
+   "status": 200,
+   "count": 0,
+   "newestHoursAgo": null,
+   "domains": [],
+   "countries": [],
+   "languages": [],
+   "sample": []
+  },
+  {
+   "label": "general insurance AU",
+   "q": "(insurer OR insurers OR \"insurance claims\" OR \"insurance premiums\" OR \"home insurance\" OR \"car insurance\" OR \"general insurance\") sourcecountry:AS",
+   "status": 200,
+   "count": 1,
+   "newestHoursAgo": 41,
+   "domains": [
+    [
+     "afr.com",
+     1
+    ]
+   ],
+   "countries": [
+    "Australia"
+   ],
+   "languages": [
+    "English"
+   ],
+   "sample": [
+    {
+     "title": "Antony Catalano seeks $10 million in damages over $30 million luxury Saint Moritz apartment purchased from Tim Gurner",
+     "domain": "afr.com",
+     "seendate": "20261216T073000Z",
+     "url": "https://www.afr.com/property/residential/catalano-seeks-10m-in-damages-over-30m-luxury-gurner-apartment-20261216-p61mn2",
+     "country": "Australia",
+     "lang": "English"
+    }
+   ]
+  },
+  {
+   "label": "general insurance AU, health excluded",
+   "q": "(insurer OR insurers OR \"insurance claims\" OR \"insurance premiums\" OR \"home insurance\" OR \"car insurance\" OR \"general insurance\") sourcecountry:AS -health -medibank -bupa",
+   "status": 429,
+   "head": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newslet",
+   "error": "fetch failed"
+  }
+ ]
+}
