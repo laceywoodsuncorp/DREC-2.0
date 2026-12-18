@@ -26,6 +26,11 @@ jobs:
           page=$(grep -o "EXPECTED_WORKER_BUILD='[^']*'" index_updated_abc_emergency_map.html | sed "s/.*'\(.*\)'/\1/")
           echo "this branch: worker=$expected  page=$page"
 
+          # /suncorp must be served in place (200), not redirected away.
+          sun=$(curl -sS -m 25 -o /tmp/sun -w '%{http_code} %{redirect_url}' "$base/suncorp" || true)
+          echo "/suncorp: $sun  (page: $(grep -c 'SUNCORP_VIEW' /tmp/sun 2>/dev/null || echo 0) view refs)"
+          case "$sun" in 200*) ;; *) echo "::warning::/suncorp did not answer 200 in place: $sun" ;; esac
+
           hdrs=$(curl -sS -m 25 -o /tmp/body -D - "$base/api/outages/nsw" || true)
           status=$(echo "$hdrs" | head -1 | tr -d '\r')
           live=$(echo "$hdrs" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-worker-build"{print $2}')
