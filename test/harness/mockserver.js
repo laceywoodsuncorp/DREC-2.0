@@ -357,9 +357,9 @@ const server = http.createServer((req, res) => {
   }
   if (u.pathname === '/api/ica') {
     return send(200, { ok: true, complete: true, fetchedAt: Date.now(), declarations: [
-      { kind: 'catastrophe', code: 'CAT 261', name: 'Victoria Bushfire', about: 'Impacting Victoria in January 2026.',
+      { kind: 'catastrophe', code: 'CAT 261', name: 'Victoria Bushfire', pubMs: Date.now() - 3 * 3600e3, about: 'Impacting Victoria in January 2026.',
         url: 'https://insurancecouncil.com.au/news-hub/current-catastrophes/catastrophe-261-victoria-bushfires/' },
-      { kind: 'event', code: 'SE 264', name: 'Queensland flooding', about: '',
+      { kind: 'event', code: 'SE 264', name: 'Queensland flooding', about: '', pubMs: Date.now() - 36 * 3600e3,
         url: 'https://insurancecouncil.com.au/resource/significant-events-declared-for-nt-and-queensland-floods/' }
     ] });
   }

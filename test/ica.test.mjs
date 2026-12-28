@@ -21,6 +21,9 @@ const EVENTS = `<h4>Current Significant Events</h4><div><ul>
 
 let pages = { cats: CATS, events: EVENTS };
 globalThis.fetch = async (url) => {
+  if (String(url).includes('/resource/a/')) {
+    return new Response('{"datePublished":"2026-11-17T22:44:21+00:00"}', { status: 200 });
+  }
   const body = String(url).endsWith('significant-events/') ? pages.events : pages.cats;
   return body ? new Response(body, { status: 200 }) : new Response('no', { status: 503 });
 };
@@ -46,5 +49,9 @@ pages = { cats: CATS, events: EVENTS };
 body = await get();
 ck('a full answer is cached', body.complete === true && body.declarations.length === 3 && store.size === 1, body);
 
+ck('an event is dated by the page it links to', body.declarations[1].pubMs === Date.parse('2026-11-17T22:44:21+00:00'), body.declarations[1]);
+ck('one with no readable date carries none', !body.declarations[2].pubMs, body.declarations[2]);
+ck('the announcement for an escalated catastrophe is found',
+  mod.parseIcaEscalations('<a href="https://insurancecouncil.com.au/resource/b/">Cat. 261,</a>')['CAT 261'] === 'https://insurancecouncil.com.au/resource/b/');
 console.log('passed: ' + pass + '   failed: ' + fail);
 process.exit(fail ? 1 : 0);

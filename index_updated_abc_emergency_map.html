@@ -1610,7 +1610,7 @@
      hand, and a mismatch has repeatedly been mistaken for a code fault -- so
      the page checks and says so rather than silently running against an old
      Worker. */
-  const EXPECTED_WORKER_BUILD='2026-12-28-ica-tab';
+  const EXPECTED_WORKER_BUILD='2026-12-28-ica-24h';
   /* Which of the two is behind, rather than assuming.
   
      Both the page and the Worker carry a build stamp and the page warns when
@@ -1807,7 +1807,7 @@
     catChips.forEach(ch=>{
       const cat=ch.dataset.cat;
       if(cat==='ica'){
-        ch.innerHTML='🚨 ICA declarations'+(icaData&&icaData.ok?' <span class="n">('+icaData.declarations.length+')</span>':'');
+        ch.innerHTML='🚨 ICA declarations'+(icaData?' <span class="n">('+icaRecent().length+')</span>':'');
         return;
       }
       const base=(cat==='all')?'All':CAT_LABEL[cat];
@@ -1870,9 +1870,12 @@
   window.addEventListener('focus',backOnTab);
 
   /* The Insurance Council's declared catastrophes and significant events, on
-     both pages. Not articles: they have no age and no outlet to filter by. */
+     both pages, held to each page's own age rule. Not articles: there is no
+     outlet to filter by. */
   const ICA_ROUTE='/api/ica',ICA_REFRESH_MS=30*60*1000;
   let icaData=null,icaError='';
+  const icaRecent=()=>((icaData&&icaData.declarations)||[])
+    .filter(d=>d.pubMs&&(Date.now()-d.pubMs)/3600000<=MAX_ARTICLE_AGE_HOURS);
   async function loadIca(){
     try{
       const d=await fetchJsonWithTimeout(ICA_ROUTE,20000);
@@ -1887,7 +1890,7 @@
     if(loadingEl)loadingEl.style.display='none';
     feed.querySelectorAll('.item').forEach(el=>el.remove());
     hideWarming();
-    const list=(icaData&&icaData.declarations)||[];
+    const list=icaRecent();
     list.forEach(d=>{
       const el=document.createElement('div');el.className='item ica';
       const safeUrl=/^https:\/\/insurancecouncil\.com\.au\//.test(d.url||'')?escapeHtml(d.url):'#';
@@ -1895,12 +1898,13 @@
         '<div class="tags"><span class="t ins">'+(d.kind==='catastrophe'?'Insurance catastrophe':'Significant event')+'</span><span class="t">'+escapeHtml(d.code)+'</span></div>'+
         '<h4><a class="headline-link" href="'+safeUrl+'" target="_blank" rel="noopener">'+escapeHtml(d.name)+'</a></h4>'+
         (d.about?'<p>'+escapeHtml(d.about)+'</p>':'')+
-        '<div class="foot"><span class="src-pill">Insurance Council of Australia</span><span>Listed as current · checked '+agoText(icaData.fetchedAt)+'</span></div></div>';
+        '<div class="foot"><span class="src-pill">Insurance Council of Australia</span><span>'+agoText(d.pubMs)+'</span></div></div>';
       feed.insertBefore(el,empty);
     });
     shown.textContent=list.length;total.textContent=list.length;
     empty.style.display=list.length?'none':'block';
-    if(!list.length)empty.textContent=icaError?'Couldn’t read the ICA’s declarations just now — '+icaError+'.':'Loading the ICA’s declarations…';
+    if(!list.length)empty.textContent=icaData?'No ICA declarations in the last '+MAX_ARTICLE_AGE_HOURS+' hours.':
+      icaError?'Couldn’t read the ICA’s declarations just now — '+icaError+'.':'Loading the ICA’s declarations…';
     feed.scrollTop=0;
   }
 

@@ -483,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-12-28-ica-tab';
+const WORKER_BUILD = '2026-12-28-ica-24h';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -4798,13 +4798,13 @@ async function handleCaptureRefresh(request, env) {
 
 /* ---- Insurance Council of Australia declarations ----
    The catastrophes and significant events the ICA lists as current, read from
-   its two public pages. These are standing declarations, not news stories, so
-   they are not aged out with the feed: a card stays as long as the ICA lists
-   it. Nothing is dated here unless the ICA's own text says it. */
+   its two public pages. Each is dated by when the ICA published the page it
+   links to, so the dashboard can hold them to the same age rule as the news.
+   A declaration whose date cannot be read carries none. */
 const ICA_BASE = 'https://insurancecouncil.com.au';
 const ICA_CATASTROPHES_URL = ICA_BASE + '/news-hub/current-catastrophes/';
 const ICA_EVENTS_URL = ICA_CATASTROPHES_URL + 'significant-events/';
-const ICA_CACHE_URL = 'https://newsradar-internal-cache.example/ica';
+const ICA_CACHE_URL = 'https://newsradar-internal-cache.example/ica-dated';
 const ICA_REFRESH_S = 30 * 60;
 
 function icaText(html) {
@@ -4853,6 +4853,25 @@ export function parseIcaEvents(html) {
   return out;
 }
 
+/* The events page also links the announcement for some catastrophes that began
+   as significant events ("Cat. 261"). That is the declaration itself; the
+   catastrophe's own page can be created weeks later. */
+export function parseIcaEscalations(html) {
+  const out = {};
+  const link = /<a href="([^"]+)"[^>]*>\s*Cat\.\s*(\d+)\s*,?\s*<\/a>/gi;
+  let m;
+  while ((m = link.exec(String(html || '')))) {
+    const url = icaUrl(m[1], '');
+    if (url) out['CAT ' + m[2]] = url;
+  }
+  return out;
+}
+
+export function parseIcaPublished(html) {
+  const m = /"datePublished"\s*:\s*"([^"]+)"/.exec(String(html || ''));
+  return (m && Date.parse(m[1])) || null;
+}
+
 async function handleIca() {
   const reply = (body) => new Response(body, { status: 200, headers: {
     'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -4864,6 +4883,22 @@ async function handleIca() {
     fetchTextWithin(ICA_EVENTS_URL, 8000, init)
   ]);
   const declarations = parseIcaCatastrophes(cats).concat(parseIcaEvents(events));
+  const escalated = parseIcaEscalations(events);
+  /* A date already read is kept if this round cannot read it again. */
+  const known = new Map();
+  if (cached) {
+    for (const d of (await cached.response.clone().json()).declarations) known.set(d.code, d);
+  }
+  const pages = new Map();
+  await Promise.all(declarations.map(async (d) => {
+    const from = escalated[d.code] || d.url;
+    if (from !== ICA_CATASTROPHES_URL && from !== ICA_EVENTS_URL) {
+      if (!pages.has(from)) pages.set(from, fetchTextWithin(from, 8000, init));
+      d.pubMs = parseIcaPublished(await pages.get(from));
+    }
+    const before = known.get(d.code);
+    if (!d.pubMs && before && before.url === d.url) d.pubMs = before.pubMs;
+  }));
   /* Either page unreadable or no longer the shape expected: keep the last full
      list rather than show half of one as though the rest had been lifted. */
   const complete = declarations.some(d => d.kind === 'catastrophe') &&
