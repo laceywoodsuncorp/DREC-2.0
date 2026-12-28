@@ -444,7 +444,7 @@ const check = (n, c, x) => {
     check('headed as Suncorp news', /Suncorp News/.test(await p.$eval('#section-news h2', e => e.innerText)));
     check('with a way back to the full dashboard', await visible('.section-nav a.view-back') && !(await visible('.section-nav a.view-sun')));
     const chips = await p.$$eval('#filters .chip', es => es.map(e => [e.dataset.cat, e.innerText.replace(/\s+/g, ' '), e.classList.contains('active')]));
-    check('two categories: Suncorp Group (first, selected) and general insurance', chips.length === 2 && chips[0][0] === 'suncorp' && chips[0][2] && chips[1][0] === 'geninsurance', chips);
+    check('two news categories: Suncorp Group (first, selected) and general insurance, then ICA', chips.length === 3 && chips[2][0] === 'ica' && chips[0][0] === 'suncorp' && chips[0][2] && chips[1][0] === 'geninsurance', chips);
     const titles = async () => p.$$eval('#feed .item h4', es => es.map(e => e.innerText));
     let t = await titles();
     check('Suncorp Group shows Suncorp and its brands', t.some(x => /AAMI lifts/.test(x)) && t.some(x => /making a mockery/.test(x)), t);
@@ -501,7 +501,7 @@ const check = (n, c, x) => {
     /* The home page is unchanged by it. */
     const p = await open('news=insurance');
     await p.waitForSelector('#feed .item', { timeout: 15000 }).catch(() => {});
-    check('the home page keeps every section and its 15 chips', (await p.$$('#filters .chip')).length === 15 &&
+    check('the home page keeps every section and its 16 chips', (await p.$$('#filters .chip')).length === 16 &&
       await p.$eval('#section-outages', e => e.offsetParent !== null));
     check('and links to the Suncorp page', await p.$eval('.section-nav a.view-sun', a => /\/suncorp$/.test(a.href)));
     await p.evaluate(() => localStorage.clear());

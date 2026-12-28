@@ -483,7 +483,7 @@ const NEWS_FEEDS = [
    versa) has repeatedly looked like a code bug from the outside -- the page
    can now say which it is instead. Bump this whenever the news pipeline
    changes in a way the page depends on. */
-const WORKER_BUILD = '2026-12-18-suncorp-route';
+const WORKER_BUILD = '2026-12-28-ica-tab';
 
 /* Deliberately much wider than the 24h the page prefers to display. The page
    falls back to older headlines when nothing recent is available rather than
@@ -4796,6 +4796,85 @@ async function handleCaptureRefresh(request, env) {
     started: { note: 'BOM river heights and electricity outages are being captured: about a minute, then a few more to deploy.' } });
 }
 
+/* ---- Insurance Council of Australia declarations ----
+   The catastrophes and significant events the ICA lists as current, read from
+   its two public pages. These are standing declarations, not news stories, so
+   they are not aged out with the feed: a card stays as long as the ICA lists
+   it. Nothing is dated here unless the ICA's own text says it. */
+const ICA_BASE = 'https://insurancecouncil.com.au';
+const ICA_CATASTROPHES_URL = ICA_BASE + '/news-hub/current-catastrophes/';
+const ICA_EVENTS_URL = ICA_CATASTROPHES_URL + 'significant-events/';
+const ICA_CACHE_URL = 'https://newsradar-internal-cache.example/ica';
+const ICA_REFRESH_S = 30 * 60;
+
+function icaText(html) {
+  return String(html || '').replace(/<[^>]+>/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
+}
+const icaUrl = (href, fallback) =>
+  String(href || '').indexOf(ICA_BASE + '/') === 0 ? href : fallback;
+
+export function parseIcaCatastrophes(html) {
+  const out = [];
+  const cards = String(html || '').split('class="card-lrg-content"').slice(1);
+  for (const card of cards) {
+    const code = /class="sub-heading">\s*CATASTROPHE\s+(\d+)\s*</i.exec(card);
+    const name = /class="heading">([\s\S]*?)<\/h2>/i.exec(card);
+    if (!code || !name) continue;
+    const about = /class="description">([\s\S]*?)<\/p>/i.exec(card);
+    const link = /<a href="([^"]+)"/i.exec(card);
+    out.push({ kind: 'catastrophe', code: 'CAT ' + code[1], name: icaText(name[1]),
+      about: about ? icaText(about[1]) : '', url: icaUrl(link && link[1], ICA_CATASTROPHES_URL) });
+  }
+  return out;
+}
+
+export function parseIcaEvents(html) {
+  const s = String(html || '');
+  const start = s.indexOf('Current Significant Events');
+  if (start === -1) return [];
+  const list = /<ul>([\s\S]*?)<\/ul>/i.exec(s.slice(start));
+  if (!list) return [];
+  const out = [];
+  const item = /<li[^>]*>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = item.exec(list[1]))) {
+    const parts = /^SE\s*(\d+)\s*[-\u2013:]\s*(.+)$/i.exec(icaText(m[2]));
+    if (!parts) continue;
+    /* The page's own paragraph under the event's heading, where it has one. */
+    const about = new RegExp('<h2[^>]*>\\s*<strong>\\s*SE\\s*' + parts[1] +
+      '\\b[\\s\\S]*?</h2>\\s*<p[^>]*>([\\s\\S]*?)</p>', 'i').exec(s);
+    out.push({ kind: 'event', code: 'SE ' + parts[1], name: parts[2],
+      about: about ? icaText(about[1]) : '', url: icaUrl(m[1], ICA_EVENTS_URL) });
+  }
+  return out;
+}
+
+async function handleIca() {
+  const reply = (body) => new Response(body, { status: 200, headers: {
+    'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  const cached = await readSharedCache(ICA_CACHE_URL);
+  if (cached && cached.ageSeconds < ICA_REFRESH_S) return reply(await cached.response.text());
+  const init = { headers: { 'User-Agent': 'NewsRadar/1.0', 'Accept': 'text/html' } };
+  const [cats, events] = await Promise.all([
+    fetchTextWithin(ICA_CATASTROPHES_URL, 8000, init),
+    fetchTextWithin(ICA_EVENTS_URL, 8000, init)
+  ]);
+  const declarations = parseIcaCatastrophes(cats).concat(parseIcaEvents(events));
+  /* Either page unreadable or no longer the shape expected: keep the last full
+     list rather than show half of one as though the rest had been lifted. */
+  const complete = declarations.some(d => d.kind === 'catastrophe') &&
+    declarations.some(d => d.kind === 'event');
+  if (!complete && cached) return reply(await cached.response.text());
+  const body = JSON.stringify({ ok: declarations.length > 0, complete,
+    fetchedAt: Date.now(), source: ICA_CATASTROPHES_URL, declarations });
+  if (complete) await writeSharedCache(ICA_CACHE_URL, body);
+  return reply(body);
+}
+
 /* The /api routes, split out so every one of them can be stamped with the
    build in one place rather than each handler remembering to. */
 async function handleApi(url, env, ctx, request) {
@@ -4850,6 +4929,7 @@ async function handleApi(url, env, ctx, request) {
   }
   if (url.pathname === '/api/news') return handleNews(env, ctx);
   if (url.pathname === '/api/gdelt') return handleGdelt();
+  if (url.pathname === '/api/ica') return handleIca();
 
   if (url.pathname === '/api/incidents' || url.pathname === '/api/incidents/') return handleIncidentsAll();
   if (url.pathname.startsWith('/api/incidents/')) {

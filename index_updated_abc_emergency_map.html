@@ -604,6 +604,7 @@
       <div class="filters" id="filters">
         <button class="chip active" data-cat="all">All</button>
         <button class="chip" data-cat="insurance">🛡️ Insurance</button>
+        <button class="chip" data-cat="ica">🚨 ICA declarations</button>
         <button class="chip" data-cat="fire">🔥 House Fires</button>
         <button class="chip" data-cat="bushfire">🌲 Bushfires</button>
         <button class="chip" data-cat="flood">🌊 Floods</button>
@@ -922,7 +923,8 @@
     }
     const filters=document.getElementById('filters');
     if(filters)filters.innerHTML='<button class="chip active" data-cat="suncorp">🟨 Suncorp Group</button>'+
-      '<button class="chip" data-cat="geninsurance">🛡️ General insurance</button>';
+      '<button class="chip" data-cat="geninsurance">🛡️ General insurance</button>'+
+      '<button class="chip" data-cat="ica">🚨 ICA declarations</button>';
   }
   /* GDELT's DOC API rejects overly-long query strings ("Your query was too
      short or too long") -- an earlier 17-domain OR-clause plus a
@@ -1213,7 +1215,7 @@
 
   const POLITICS_VETO=/\b(rugby union|credit union|european union|union jack|air ?strikes?|drone strikes?|missile strikes?|lightning strikes?|strike rate|hat-?trick|kitchen cabinet|filing cabinet|cabinet maker)\b/i;
 
-  const CAT_LABEL={insurance:'🛡️ Insurance',fire:'🔥 House Fires',bushfire:'🌲 Bushfires',
+  const CAT_LABEL={insurance:'🛡️ Insurance',ica:'🚨 ICA declarations',fire:'🔥 House Fires',bushfire:'🌲 Bushfires',
     flood:'🌊 Floods',peril:'⛈️ Other Natural Perils',environment:'🌱 Environment',ai:'🤖 AI',
     politics:'🏛️ Politics',economy:'💰 Economy',roads:'🚗 Road Accidents',crime:'🚔 Crime',
     health:'🩺 Health',sport:'🏅 Sport',world:'🌏 World',general:'📰 General',
@@ -1608,7 +1610,7 @@
      hand, and a mismatch has repeatedly been mistaken for a code fault -- so
      the page checks and says so rather than silently running against an old
      Worker. */
-  const EXPECTED_WORKER_BUILD='2026-12-18-suncorp-route';
+  const EXPECTED_WORKER_BUILD='2026-12-28-ica-tab';
   /* Which of the two is behind, rather than assuming.
   
      Both the page and the Worker carry a build stamp and the page warns when
@@ -1804,6 +1806,10 @@
   function renderCatCounts(){
     catChips.forEach(ch=>{
       const cat=ch.dataset.cat;
+      if(cat==='ica'){
+        ch.innerHTML='🚨 ICA declarations'+(icaData&&icaData.ok?' <span class="n">('+icaData.declarations.length+')</span>':'');
+        return;
+      }
       const base=(cat==='all')?'All':CAT_LABEL[cat];
       if(!currentArticles){ch.innerHTML=base;return;}
       const n=currentArticles.filter(a=>matchesSource(a)&&(cat==='all'||(SUNCORP_VIEW?viewCatsOf(a):a.cats).includes(cat))).length;
@@ -1863,8 +1869,44 @@
   document.addEventListener('visibilitychange',backOnTab);
   window.addEventListener('focus',backOnTab);
 
+  /* The Insurance Council's declared catastrophes and significant events, on
+     both pages. Not articles: they have no age and no outlet to filter by. */
+  const ICA_ROUTE='/api/ica',ICA_REFRESH_MS=30*60*1000;
+  let icaData=null,icaError='';
+  async function loadIca(){
+    try{
+      const d=await fetchJsonWithTimeout(ICA_ROUTE,20000);
+      if(!d.ok)throw new Error('the ICA pages could not be read');
+      icaData=d;icaError='';
+    }catch(err){icaError=err.message;}
+    if(currentCat==='ica')showIca();
+    renderCatCounts();
+  }
+  function showIca(){
+    const loadingEl=document.getElementById('newsLoading');
+    if(loadingEl)loadingEl.style.display='none';
+    feed.querySelectorAll('.item').forEach(el=>el.remove());
+    hideWarming();
+    const list=(icaData&&icaData.declarations)||[];
+    list.forEach(d=>{
+      const el=document.createElement('div');el.className='item ica';
+      const safeUrl=/^https:\/\/insurancecouncil\.com\.au\//.test(d.url||'')?escapeHtml(d.url):'#';
+      el.innerHTML='<div class="bar"></div><div class="body">'+
+        '<div class="tags"><span class="t ins">'+(d.kind==='catastrophe'?'Insurance catastrophe':'Significant event')+'</span><span class="t">'+escapeHtml(d.code)+'</span></div>'+
+        '<h4><a class="headline-link" href="'+safeUrl+'" target="_blank" rel="noopener">'+escapeHtml(d.name)+'</a></h4>'+
+        (d.about?'<p>'+escapeHtml(d.about)+'</p>':'')+
+        '<div class="foot"><span class="src-pill">Insurance Council of Australia</span><span>Listed as current · checked '+agoText(icaData.fetchedAt)+'</span></div></div>';
+      feed.insertBefore(el,empty);
+    });
+    shown.textContent=list.length;total.textContent=list.length;
+    empty.style.display=list.length?'none':'block';
+    if(!list.length)empty.textContent=icaError?'Couldn’t read the ICA’s declarations just now — '+icaError+'.':'Loading the ICA’s declarations…';
+    feed.scrollTop=0;
+  }
+
   function applyFilters(){
-    if(!currentArticles)return;
+    if(currentCat==='ica'){renderSubFilter();showIca();renderCatCounts();if(currentArticles)noteNewStories(currentArticles);return;}
+    if(!currentArticles){feed.querySelectorAll('.item.ica').forEach(el=>el.remove());return;}
     noteNewStories(currentArticles);
     renderSubFilter();
     const loadingEl=document.getElementById('newsLoading');
@@ -1971,7 +2013,7 @@
         warmSub=document.getElementById('newsWarmingSub');
 
   function showWarming(feeds){
-    if(!warmEl)return;
+    if(!warmEl||currentCat==='ica')return;
     /* Not named `total` -- that's the DOM counter in this scope, and shadowing
        it here silently breaks the header. */
     const srcTotal=(feeds||[]).length,pending=(feeds||[]).filter(f=>f.pending).length;
@@ -2096,6 +2138,7 @@
           :('Couldn’t reach the news service just now — '+(why||'no reason reported')+'. Try Refresh in a moment.');
         setCacheNote(routeMissing?'News service not deployed.':'No current headlines available.',true);
         renderCatCounts();
+        if(currentCat==='ica')showIca();
       }
     }finally{
       refreshBtn.classList.remove('loading');refreshBtn.textContent='🔄 Refresh now';
@@ -2181,6 +2224,8 @@
   refreshBtn.addEventListener('click',()=>loadNews(true));
 
   loadNews(false);
+  loadIca();
+  setInterval(loadIca,ICA_REFRESH_MS);
   setInterval(()=>loadNews(true),CACHE_TTL_MS); // background auto-refresh every 10 min
 })();
 

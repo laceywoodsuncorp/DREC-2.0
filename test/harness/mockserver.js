@@ -355,6 +355,14 @@ const server = http.createServer((req, res) => {
     }
     return send(200, snap);
   }
+  if (u.pathname === '/api/ica') {
+    return send(200, { ok: true, complete: true, fetchedAt: Date.now(), declarations: [
+      { kind: 'catastrophe', code: 'CAT 261', name: 'Victoria Bushfire', about: 'Impacting Victoria in January 2026.',
+        url: 'https://insurancecouncil.com.au/news-hub/current-catastrophes/catastrophe-261-victoria-bushfires/' },
+      { kind: 'event', code: 'SE 264', name: 'Queensland flooding', about: '',
+        url: 'https://insurancecouncil.com.au/resource/significant-events-declared-for-nt-and-queensland-floods/' }
+    ] });
+  }
   if (u.pathname === '/api/news') {
     /* ?news=suncorp: the reported miss. ABC's Suncorp story two days old,
        beside an ordinary story of the same age and a stadium that only

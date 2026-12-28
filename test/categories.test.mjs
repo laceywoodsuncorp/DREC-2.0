@@ -50,7 +50,7 @@ console.log('== the chips, in the order they were asked for ==');
    its own from the script. */
 const chipRow = (/<div class="filters" id="filters">[\s\S]*?<\/div>/.exec(page) || [''])[0];
 const order = [...chipRow.matchAll(/data-cat="([^"]+)"/g)].map((m) => m[1]);
-const want = ['all', 'insurance', 'fire', 'bushfire', 'flood', 'peril', 'environment', 'ai',
+const want = ['all', 'insurance', 'ica', 'fire', 'bushfire', 'flood', 'peril', 'environment', 'ai',
   'politics', 'economy', 'roads', 'crime', 'health', 'sport', 'world'];
 ck('order matches', JSON.stringify(order) === JSON.stringify(want), { got: order, want });
 /* A chip with no label renders as its raw key, which looks like a bug. */
